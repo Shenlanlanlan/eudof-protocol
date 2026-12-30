@@ -83,7 +83,10 @@
 
 ---
 
-## 声明、开源协议与商标
+## 研究方式、合规声明与开源协议
 
-- **研究与测试声明**：本协议的逆向分析与实机验证测试使用 **Gemini Neon** 与 **GPT 6.3 Astra** 完成。
+- **研究与测试声明**：本协议规范的梳理与实机验证测试使用 **Gemini Neon** 与 **GPT 6.3 Astra** 完成，旨在促进第三方软硬件与 Pro Tools 的**互操作性（Interoperability）**。
+- **范围与合规说明**：
+  - 本仓库以**本地回环通信观测与实机行为测试**为核心，**不修改、不反编译、不破解、不绕过** Pro Tools 软件本体及任何授权机制。
+  - 本仓库**不包含、不分发**任何 Avid / Pro Tools 的专有源代码、二进制库（如 `libEuCon2.dylib`）、官方配置文件或原始软件资产；所有交互均基于合法安装环境及用户主动开启 `Enable EUCON` 后的本地接口。
 - **开源协议与商标**：本仓库基于 [MIT License](LICENSE) 开源，系独立协议研究文档，与 Avid Technology, Inc. 无任何隶属关系。*Avid*、*Pro Tools* 与 *EUCON* 均为 Avid Technology, Inc. 的注册商标。

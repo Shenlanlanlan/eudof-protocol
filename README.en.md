@@ -83,7 +83,10 @@ This repository combines bilingual technical specifications with machine-readabl
 
 ---
 
-## Attribution, License & Trademarks
+## Methodology, Compliance & License
 
-- **Research & Testing Statement**: The reverse-engineering analysis and live verification testing of this protocol were completed using **Gemini Neon** and **GPT 6.3 Astra**.
+- **Research & Testing Statement**: The protocol documentation and live verification testing in this repository were completed using **Gemini Neon** and **GPT 6.3 Astra**, with the goal of enabling **interoperability** between third-party software/hardware and Pro Tools.
+- **Scope & Compliance**:
+  - This work is based on **local loopback communication observation and live behavioral testing**; it does **not** modify, decompile, crack, or bypass Pro Tools or any licensing mechanism.
+  - This repository contains and distributes **no** proprietary Avid / Pro Tools source code, binaries (such as `libEuCon2.dylib`), official configuration files, or copyrighted software assets. All documented interactions rely solely on a legally installed environment where the user explicitly enables `Enable EUCON`.
 - **License & Trademarks**: Released under the [MIT License](LICENSE). This project documents independent protocol research and is not affiliated with Avid Technology, Inc. *Avid*, *Pro Tools*, and *EUCON* are registered trademarks of Avid Technology, Inc.

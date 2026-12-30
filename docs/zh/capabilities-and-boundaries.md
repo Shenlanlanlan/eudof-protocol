@@ -41,7 +41,7 @@
 
 - **`p23 = 63`（`meter_main`）**：轨道主电平表（dBFS）。**它同时承担 Pre-Fader 电平表功能**——在 Pro Tools 菜单切换 *Options → Pre-Fader Metering* 时，`p23 = 63` 的读数会立即在推子后与推子前之间切换。
 - **`p23 = 73`（`meter_gr`）**：动态插件压缩量表（`legs[0]` 实时反映压缩量 dB，插件旁通后归零至 `0.0 dB`；格式字中的其余分量尚未逐一实证）。
-- **`p23 = 111`（`meter_pec_direct`）**：**并非** Pre-Fader 表。经 `EuCon.bundle`（`updateBatchedPECDirMeters`）分析及实机对照证实，它是 Pro Tools Ultimate / HDX 影视后期专属的 **PEC/Direct 双联表**（第 16 位置位使通道数翻倍）。在 Pro Tools Studio 下，无论如何切换 Pre-Fader、Input Monitor 或 Record Arm，Pro Tools 都不会为该角色发送数据。
+- **`p23 = 111`（`meter_pec_direct`）**：**并非** Pre-Fader 表，而是面向 Pro Tools Ultimate / HDX 影视后期工作流的 **PEC/Direct 双联表**（第 16 位置位使通道数翻倍）。在 Pro Tools Studio 2026.4 实机对照中，无论如何切换 Pre-Fader、Input Monitor 或 Record Arm，Pro Tools 均不会为该角色输出有效电平槽位数据。
 
 ---
 

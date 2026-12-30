@@ -41,7 +41,7 @@ Track processors expose three meter roles, whose exact semantics are often misun
 
 - **`p23 = 63` (`meter_main`)**: Primary track meter in dBFS. **This is also the Pre-Fader meter** — toggling Pro Tools' *Options → Pre-Fader Metering* switches `p23 = 63` immediately between Post-Fader and Pre-Fader readings.
 - **`p23 = 73` (`meter_gr`)**: Dynamics Gain Reduction meter (`legs[0]` tracks live compressor reduction in dB and drops to `0.0 dB` on plugin bypass; additional legs are present in the format word but unverified).
-- **`p23 = 111` (`meter_pec_direct`)**: **Not** a Pre-Fader meter. Binary inspection of `EuCon.bundle` (`updateBatchedPECDirMeters`) and live testing confirm it is Pro Tools Ultimate / HDX's **PEC/Direct dual-leg meter** (bit 16 doubles channel count). On Pro Tools Studio, Pro Tools returns no meter data for this role regardless of Pre-Fader, Input Monitor, or Record Arm state.
+- **`p23 = 111` (`meter_pec_direct`)**: **Not** a Pre-Fader meter; it corresponds to the **PEC/Direct dual-leg meter** role used in Pro Tools Ultimate / HDX post-production workflows (bit 16 doubles the channel count). In live testing on Pro Tools Studio 2026.4, Pro Tools outputs no active meter slot data for this role regardless of Pre-Fader, Input Monitor, or Record Arm state.
 
 ---
 
