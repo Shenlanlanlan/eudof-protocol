@@ -83,6 +83,7 @@ This repository combines bilingual technical specifications with machine-readabl
 
 ---
 
-## License & Trademarks
+## Attribution, License & Trademarks
 
-Released under the [MIT License](LICENSE). This project documents independent protocol research and is not affiliated with Avid Technology, Inc. *Avid*, *Pro Tools*, and *EUCON* are registered trademarks of Avid Technology, Inc.
+- **Research & Testing Statement**: The reverse-engineering analysis and live verification testing of this protocol were completed using **Gemini Neon** and **GPT 6.3 Astra**.
+- **License & Trademarks**: Released under the [MIT License](LICENSE). This project documents independent protocol research and is not affiliated with Avid Technology, Inc. *Avid*, *Pro Tools*, and *EUCON* are registered trademarks of Avid Technology, Inc.

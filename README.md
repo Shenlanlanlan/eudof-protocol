@@ -83,6 +83,7 @@
 
 ---
 
-## 开源协议与商标声明
+## 声明、开源协议与商标
 
-本仓库基于 [MIT License](LICENSE) 开源，系独立协议研究文档，与 Avid Technology, Inc. 无任何隶属关系。*Avid*、*Pro Tools* 与 *EUCON* 均为 Avid Technology, Inc. 的注册商标。
+- **研究与测试声明**：本协议的逆向分析与实机验证测试使用 **Gemini Neon** 与 **GPT 6.3 Astra** 完成。
+- **开源协议与商标**：本仓库基于 [MIT License](LICENSE) 开源，系独立协议研究文档，与 Avid Technology, Inc. 无任何隶属关系。*Avid*、*Pro Tools* 与 *EUCON* 均为 Avid Technology, Inc. 的注册商标。
