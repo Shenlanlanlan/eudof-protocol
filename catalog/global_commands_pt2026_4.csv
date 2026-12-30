@@ -1,0 +1,1212 @@
+id,category,path,control_type
+C0001,File Menu,File Menu/New Session,13
+C0002,File Menu,File Menu/Open Session,13
+C0003,File Menu,File Menu/Open Recent/Recent Session 1,13
+C0004,File Menu,File Menu/Open Recent/Recent Session 2,13
+C0005,File Menu,File Menu/Open Recent/Recent Session 3,13
+C0006,File Menu,File Menu/Open Recent/Recent Session 4,13
+C0007,File Menu,File Menu/Open Recent/Recent Session 5,13
+C0008,File Menu,File Menu/Open Recent/Recent Session 6,13
+C0009,File Menu,File Menu/Open Recent/Recent Session 7,13
+C0010,File Menu,File Menu/Open Recent/Recent Session 8,13
+C0011,File Menu,File Menu/Open Recent/Recent Session 9,13
+C0012,File Menu,File Menu/Open Recent/Recent Session 10,13
+C0013,File Menu,File Menu/Open Recent/Recent Session 11,13
+C0014,File Menu,File Menu/Open Recent/Clear Recent Sessions,13
+C0015,File Menu,File Menu/Close Session,13
+C0016,File Menu,File Menu/Save,13
+C0017,File Menu,File Menu/Save As,13
+C0018,File Menu,File Menu/Save Copy In,13
+C0019,File Menu,File Menu/Save As Template,13
+C0020,File Menu,File Menu/Revert,13
+C0021,File Menu,File Menu/Send via DigiDelivery,13
+C0022,File Menu,File Menu/Send to Sibelius,13
+C0023,File Menu,File Menu/Bounce/Bounce to Disk,13
+C0024,File Menu,File Menu/Import/Import Session Data,13
+C0025,File Menu,File Menu/Import/Import Audio,13
+C0026,File Menu,File Menu/Import/Import MIDI,13
+C0027,File Menu,File Menu/Import/Import Video,13
+C0028,File Menu,File Menu/Import/Import Clip Groups,13
+C0029,File Menu,File Menu/Import/Import VENUE Channel Names as Track Names,13
+C0030,File Menu,File Menu/Import/Import Sequence From Interplay,13
+C0031,File Menu,File Menu/Export/Export Selected Tracks as AAF/OMF,13
+C0032,File Menu,File Menu/Export/Export Selected Tracks as New Session,13
+C0033,File Menu,File Menu/Export/Export Selected Tracks to Interplay,13
+C0034,File Menu,File Menu/Export/Export MIDI,13
+C0035,File Menu,File Menu/Export/Export Sibelius,13
+C0036,File Menu,File Menu/Export/Export Session Info as Text,13
+C0037,File Menu,File Menu/Get Info,13
+C0038,File Menu,File Menu/Score Setup,13
+C0039,File Menu,File Menu/Print Score,13
+C0040,File Menu,File Menu/Quit,13
+C0041,Edit Menu,Edit Menu/Undo,13
+C0042,Edit Menu,Edit Menu/Redo,13
+C0043,Edit Menu,Edit Menu/Restore Last Selection,13
+C0044,Edit Menu,Edit Menu/Cut,13
+C0045,Edit Menu,Edit Menu/Copy,13
+C0046,Edit Menu,Edit Menu/Paste,13
+C0047,Edit Menu,Edit Menu/Clear,13
+C0048,Edit Menu,Edit Menu/Clear And Send To New Playlist,13
+C0049,Edit Menu,Edit Menu/Copy To Target Playlist,13
+C0050,Edit Menu,Edit Menu/Move To Target Playlist,13
+C0051,Edit Menu,Edit Menu/Cut Special/Cut Clip Gain,13
+C0052,Edit Menu,Edit Menu/Cut Special/Cut All Automation,13
+C0053,Edit Menu,Edit Menu/Cut Special/Cut Pan Automation,13
+C0054,Edit Menu,Edit Menu/Cut Special/Cut Plug-In Automation,13
+C0055,Edit Menu,Edit Menu/Copy Special/Copy Clip Gain,13
+C0056,Edit Menu,Edit Menu/Copy Special/Copy All Automation,13
+C0057,Edit Menu,Edit Menu/Copy Special/Copy Pan Automation,13
+C0058,Edit Menu,Edit Menu/Copy Special/Copy Plug-In Automation,13
+C0059,Edit Menu,Edit Menu/Paste Special/Merge MIDI,13
+C0060,Edit Menu,Edit Menu/Paste Special/Merge Markers,13
+C0061,Edit Menu,Edit Menu/Paste Special/Repeat to Fill Selection,13
+C0062,Edit Menu,Edit Menu/Paste Special/Paste to Current Automation Type,13
+C0063,Edit Menu,Edit Menu/Clear Special/Clear Clip Gain,13
+C0064,Edit Menu,Edit Menu/Clear Special/Clear All Automation,13
+C0065,Edit Menu,Edit Menu/Clear Special/Clear Pan Automation,13
+C0066,Edit Menu,Edit Menu/Clear Special/Clear Plug-In Automation,13
+C0067,Edit Menu,Edit Menu/Select All,13
+C0068,Edit Menu,Edit Menu/Selection/Change Timeline to Match Edit Selection,13
+C0069,Edit Menu,Edit Menu/Selection/Change Edit to Match Timeline Selection,13
+C0070,Edit Menu,Edit Menu/Selection/Play Edit Selection,13
+C0071,Edit Menu,Edit Menu/Selection/Play Timeline Selection,13
+C0072,Edit Menu,Edit Menu/Duplicate,13
+C0073,Edit Menu,Edit Menu/Repeat,13
+C0074,Edit Menu,Edit Menu/Shift Selection,13
+C0075,Edit Menu,Edit Menu/Insert Silence,13
+C0076,Edit Menu,Edit Menu/Snap to/Snap to Next,13
+C0077,Edit Menu,Edit Menu/Snap to/Snap to Previous,13
+C0078,Edit Menu,Edit Menu/Trim Clip/Trim Clip to Selection,13
+C0079,Edit Menu,Edit Menu/Trim Clip/Trim Clip Start to Insertion,13
+C0080,Edit Menu,Edit Menu/Trim Clip/Trim Clip End to Insertion,13
+C0081,Edit Menu,Edit Menu/Trim Clip/Trim Clip Start to Fill Selection,13
+C0082,Edit Menu,Edit Menu/Trim Clip/Trim Clip End to Fill Selection,13
+C0083,Edit Menu,Edit Menu/Trim Clip/Trim Clip to Fill Selection,13
+C0084,Edit Menu,Edit Menu/Separate Clip/Separate Clip at Selection,13
+C0085,Edit Menu,Edit Menu/Separate Clip/Separate Clip on Grid,13
+C0086,Edit Menu,Edit Menu/Separate Clip/Separate Clip at Transients,13
+C0087,Edit Menu,Edit Menu/Heal Separation,13
+C0088,Edit Menu,Edit Menu/Consolidate Clip,13
+C0089,Edit Menu,Edit Menu/Mute/Unmute Clip,13
+C0090,Edit Menu,Edit Menu/Copy Selection to/Copy Selection to Main Playlist,13
+C0091,Edit Menu,Edit Menu/Copy Selection to/Copy Selection to New Playlist,13
+C0092,Edit Menu,Edit Menu/Copy Selection to/Copy Selection to Duplicate Playlist,13
+C0093,Edit Menu,Edit Menu/Strip Silence,13
+C0094,Edit Menu,Edit Menu/TCE Edit to Timeline Selection,13
+C0095,Edit Menu,Edit Menu/Automation/Copy to Send,13
+C0096,Edit Menu,Edit Menu/Automation/Thin,13
+C0097,Edit Menu,Edit Menu/Automation/Thin All,13
+C0098,Edit Menu,Edit Menu/Automation/Convert Clip Gain to Volume Automation,13
+C0099,Edit Menu,Edit Menu/Automation/Coalesce Clip Gain to Volume Automation,13
+C0100,Edit Menu,Edit Menu/Automation/Convert Volume Automation to Clip Gain,13
+C0101,Edit Menu,Edit Menu/Automation/Coalesce Volume Automation to Clip Gain,13
+C0102,Edit Menu,Edit Menu/Automation/Write to Current,13
+C0103,Edit Menu,Edit Menu/Automation/Write to All Enabled,13
+C0104,Edit Menu,Edit Menu/Automation/Trim to Current,13
+C0105,Edit Menu,Edit Menu/Automation/Trim to All Enabled,13
+C0106,Edit Menu,Edit Menu/Automation/Glide to Current,13
+C0107,Edit Menu,Edit Menu/Automation/Glide to All Enabled,13
+C0108,Edit Menu,Edit Menu/Fades/Create Fades,13
+C0109,Edit Menu,Edit Menu/Fades/Delete Fades,13
+C0110,Edit Menu,Edit Menu/Fades/Fade to Start,13
+C0111,Edit Menu,Edit Menu/Fades/Fade to End,13
+C0112,View Menu,View Menu/Mix Window Views/Mic Preamps,13
+C0113,View Menu,View Menu/Mix Window Views/Instrument,13
+C0114,View Menu,View Menu/Mix Window Views/Inserts A-E,13
+C0115,View Menu,View Menu/Mix Window Views/Inserts F-J,13
+C0116,View Menu,View Menu/Mix Window Views/Sends A-E,13
+C0117,View Menu,View Menu/Mix Window Views/Sends F-J,13
+C0118,View Menu,View Menu/Mix Window Views/EQ Curve,13
+C0119,View Menu,View Menu/Mix Window Views/Meters and Faders,13
+C0120,View Menu,View Menu/Mix Window Views/I|O,13
+C0121,View Menu,View Menu/Mix Window Views/Object,13
+C0122,View Menu,View Menu/Mix Window Views/Delay Compensation,13
+C0123,View Menu,View Menu/Mix Window Views/Track Color,13
+C0124,View Menu,View Menu/Mix Window Views/Comments,13
+C0125,View Menu,View Menu/Mix Window Views/All,13
+C0126,View Menu,View Menu/Mix Window Views/Minimal,13
+C0127,View Menu,View Menu/Narrow Mix,13
+C0128,View Menu,View Menu/Edit Window Views/Comments,13
+C0129,View Menu,View Menu/Edit Window Views/Mic Preamps,13
+C0130,View Menu,View Menu/Edit Window Views/Instrument,13
+C0131,View Menu,View Menu/Edit Window Views/Inserts A-E,13
+C0132,View Menu,View Menu/Edit Window Views/Inserts F-J,13
+C0133,View Menu,View Menu/Edit Window Views/Sends A-E,13
+C0134,View Menu,View Menu/Edit Window Views/Sends F-J,13
+C0135,View Menu,View Menu/Edit Window Views/I/O,13
+C0136,View Menu,View Menu/Edit Window Views/Real-Time Properties,13
+C0137,View Menu,View Menu/Edit Window Views/Track Color,13
+C0138,View Menu,View Menu/Edit Window Views/All,13
+C0139,View Menu,View Menu/Edit Window Views/Minimal,13
+C0140,View Menu,View Menu/Edit Window Views/Pinned Tracks,13
+C0141,View Menu,View Menu/Rulers/Bars|Beats,13
+C0142,View Menu,View Menu/Rulers/Minutes:Seconds,13
+C0143,View Menu,View Menu/Rulers/Timecode,13
+C0144,View Menu,View Menu/Rulers/Timecode 2,13
+C0145,View Menu,View Menu/Rulers/Feet+Frames,13
+C0146,View Menu,View Menu/Rulers/Samples,13
+C0147,View Menu,View Menu/Rulers/Markers,13
+C0148,View Menu,View Menu/Rulers/Tempo,13
+C0149,View Menu,View Menu/Rulers/Tempo Editor,13
+C0150,View Menu,View Menu/Rulers/Meter,13
+C0151,View Menu,View Menu/Rulers/Key Signature,13
+C0152,View Menu,View Menu/Rulers/Key Signature Staff,13
+C0153,View Menu,View Menu/Rulers/Chord Symbols,13
+C0154,View Menu,View Menu/Rulers/All,13
+C0155,View Menu,View Menu/Rulers/Minimal,13
+C0156,View Menu,View Menu/Other Displays/Universe,13
+C0157,View Menu,View Menu/Other Displays/Track List,13
+C0158,View Menu,View Menu/Other Displays/Clips List,13
+C0159,View Menu,View Menu/Other Displays/MIDI Editor,13
+C0160,View Menu,View Menu/Clip/Sync Point,13
+C0161,View Menu,View Menu/Clip/Processing State,13
+C0162,View Menu,View Menu/Clip/Name,13
+C0163,View Menu,View Menu/Clip/Channel Name,13
+C0164,View Menu,View Menu/Clip/Scene And Take,13
+C0165,View Menu,View Menu/Clip/Rating,13
+C0166,View Menu,View Menu/Clip/Overlap,13
+C0167,View Menu,View Menu/Clip/Clip Gain Line,13
+C0168,View Menu,View Menu/Clip/Clip Gain Info,13
+C0169,View Menu,View Menu/Clip/Current Time,13
+C0170,View Menu,View Menu/Clip/Original Time Stamp,13
+C0171,View Menu,View Menu/Clip/User Time Stamp,13
+C0172,View Menu,View Menu/Clip/No Time,13
+C0173,View Menu,View Menu/Clip/Display on All Channels,13
+C0174,View Menu,View Menu/Waveforms/Peak,13
+C0175,View Menu,View Menu/Waveforms/Power,13
+C0176,View Menu,View Menu/Waveforms/Rectified,13
+C0177,View Menu,View Menu/Waveforms/Outlines,13
+C0178,View Menu,View Menu/Automation/Trim Playlist,13
+C0179,View Menu,View Menu/Automation/Composite Playlist,13
+C0180,View Menu,View Menu/Expanded Sends/All Sends,13
+C0181,View Menu,View Menu/Expanded Sends/No Sends,13
+C0182,View Menu,View Menu/Expanded Sends/Send A,13
+C0183,View Menu,View Menu/Expanded Sends/Send B,13
+C0184,View Menu,View Menu/Expanded Sends/Send C,13
+C0185,View Menu,View Menu/Expanded Sends/Send D,13
+C0186,View Menu,View Menu/Expanded Sends/Send E,13
+C0187,View Menu,View Menu/Expanded Sends/Send F,13
+C0188,View Menu,View Menu/Expanded Sends/Send G,13
+C0189,View Menu,View Menu/Expanded Sends/Send H,13
+C0190,View Menu,View Menu/Expanded Sends/Send I,13
+C0191,View Menu,View Menu/Expanded Sends/Send J,13
+C0192,View Menu,View Menu/Track Number,13
+C0193,View Menu,View Menu/Transport/Counters,13
+C0194,View Menu,View Menu/Transport/MIDI Controls,13
+C0195,View Menu,View Menu/Transport/Synchronization,13
+C0196,View Menu,View Menu/Transport/Expanded,13
+C0197,View Menu,View Menu/Main Counter/Bars|Beats,13
+C0198,View Menu,View Menu/Main Counter/Minutes:Seconds,13
+C0199,View Menu,View Menu/Main Counter/Timecode,13
+C0200,View Menu,View Menu/Main Counter/Feet+Frames,13
+C0201,View Menu,View Menu/Main Counter/Samples,13
+C0202,Track Menu,Track Menu/New Track,13
+C0203,Track Menu,Track Menu/Duplicate Tracks,13
+C0204,Track Menu,Track Menu/Split into Mono,13
+C0205,Track Menu,Track Menu/Make Tracks Active/Inactive,13
+C0206,Track Menu,Track Menu/Delete Tracks,13
+C0207,Track Menu,Track Menu/Write MIDI Real-Time Properties,13
+C0208,Track Menu,Track Menu/Set Record Tracks to Input Only,13
+C0209,Track Menu,Track Menu/Scroll to Track,13
+C0210,Track Menu,Track Menu/Clear Clip Indicators,13
+C0211,Track Menu,Track Menu/Coalesce Trim Automation,13
+C0212,Track Menu,Track Menu/Coalesce VCA Automation,13
+C0213,Track Menu,Track Menu/Clear Trim Automation,13
+C0214,Track Menu,Track Menu/Create Click Track,13
+C0215,Track Menu,Track Menu/Bypass All Inserts,13
+C0216,Track Menu,Track Menu/Bypass Inserts A-E,13
+C0217,Track Menu,Track Menu/Bypass Inserts F-J,13
+C0218,Track Menu,Track Menu/Bypass All EQ,13
+C0219,Track Menu,Track Menu/Bypass All Dynamics,13
+C0220,Track Menu,Track Menu/Bypass All Reverb,13
+C0221,Track Menu,Track Menu/Bypass All Delay,13
+C0222,Track Menu,Track Menu/Bypass All Modulation,13
+C0223,Track Menu,Track Menu/Mute All Sends,13
+C0224,Track Menu,Track Menu/Mute Sends A-E,13
+C0225,Track Menu,Track Menu/Mute Sends F-J,13
+C0226,Track Menu,Track Menu/Commit Track,13
+C0227,Track Menu,Track Menu/Bounce Track,13
+C0228,Track Menu,Track Menu/Freeze Track,13
+C0229,Clip Menu,Clip Menu/Edit Lock/Unlock,13
+C0230,Clip Menu,Clip Menu/Time Lock/Unlock,13
+C0231,Clip Menu,Clip Menu/Send to Back,13
+C0232,Clip Menu,Clip Menu/Bring to Front,13
+C0233,Clip Menu,Clip Menu/Rating/None,13
+C0234,Clip Menu,Clip Menu/Rating/1,13
+C0235,Clip Menu,Clip Menu/Rating/2,13
+C0236,Clip Menu,Clip Menu/Rating/3,13
+C0237,Clip Menu,Clip Menu/Rating/4,13
+C0238,Clip Menu,Clip Menu/Rating/5,13
+C0239,Clip Menu,Clip Menu/Group Clips,13
+C0240,Clip Menu,Clip Menu/Ungroup Clips,13
+C0241,Clip Menu,Clip Menu/Ungroup All Clips,13
+C0242,Clip Menu,Clip Menu/Regroup Clips,13
+C0243,Clip Menu,Clip Menu/Loop Clip,13
+C0244,Clip Menu,Clip Menu/Unloop Clip,13
+C0245,Clip Menu,Clip Menu/Capture Clip,13
+C0246,Clip Menu,Clip Menu/Rename Clips,13
+C0247,Clip Menu,Clip Menu/Identify/Remove Sync Point,13
+C0248,Clip Menu,Clip Menu/Quantize to Grid,13
+C0249,Clip Menu,Clip Menu/Clip Gain/Bypass Clip Gain,13
+C0250,Clip Menu,Clip Menu/Clip Gain/Render Clip Gain,13
+C0251,Clip Menu,Clip Menu/Elastic Properties,13
+C0252,Clip Menu,Clip Menu/Conform to Tempo,13
+C0253,Clip Menu,Clip Menu/Remove Warp,13
+C0254,Clip Menu,Clip Menu/Remove Pitch Shift,13
+C0255,Event Menu,Event Menu/Time Operations/Time Operations Window,13
+C0256,Event Menu,Event Menu/Time Operations/Change Meter,13
+C0257,Event Menu,Event Menu/Time Operations/Insert Time,13
+C0258,Event Menu,Event Menu/Time Operations/Cut Time,13
+C0259,Event Menu,Event Menu/Time Operations/Move Song Start,13
+C0260,Event Menu,Event Menu/Tempo Operations/Tempo Operations Window,13
+C0261,Event Menu,Event Menu/Tempo Operations/Constant,13
+C0262,Event Menu,Event Menu/Tempo Operations/Linear,13
+C0263,Event Menu,Event Menu/Tempo Operations/Parabolic,13
+C0264,Event Menu,Event Menu/Tempo Operations/S-Curve,13
+C0265,Event Menu,Event Menu/Tempo Operations/Scale,13
+C0266,Event Menu,Event Menu/Tempo Operations/Stretch,13
+C0267,Event Menu,Event Menu/Event Operations/Event Operations Window,13
+C0268,Event Menu,Event Menu/Event Operations/Quantize,13
+C0269,Event Menu,Event Menu/Event Operations/Change Velocity,13
+C0270,Event Menu,Event Menu/Event Operations/Change Duration,13
+C0271,Event Menu,Event Menu/Event Operations/Transpose,13
+C0272,Event Menu,Event Menu/Event Operations/Select/Split Notes,13
+C0273,Event Menu,Event Menu/Event Operations/Input Quantize,13
+C0274,Event Menu,Event Menu/Event Operations/Step Input,13
+C0275,Event Menu,Event Menu/Event Operations/Restore Performance,13
+C0276,Event Menu,Event Menu/Event Operations/Flatten Performance,13
+C0277,Event Menu,Event Menu/MIDI Track Offsets,13
+C0278,Event Menu,Event Menu/MIDI Real-Time Properties,13
+C0279,Event Menu,Event Menu/Remove Duplicate Notes,13
+C0280,Event Menu,Event Menu/Add Key Change,13
+C0281,Event Menu,Event Menu/Beat Detective,13
+C0282,Event Menu,Event Menu/Identify Beat,13
+C0283,Event Menu,Event Menu/Renumber Bars,13
+C0284,Event Menu,Event Menu/All MIDI Notes Off,13
+C0285,Event Menu,Event Menu/Capture MIDI performance,13
+C0286,Options Menu,Options Menu/Destructive Record,13
+C0287,Options Menu,Options Menu/Loop Record,13
+C0288,Options Menu,Options Menu/Quick Punch,13
+C0289,Options Menu,Options Menu/Track Punch,13
+C0290,Options Menu,Options Menu/Destructive Punch,13
+C0291,Options Menu,Options Menu/Prepare DPE Tracks,13
+C0292,Options Menu,Options Menu/Transport Online,13
+C0293,Options Menu,Options Menu/Video Track Online,13
+C0294,Options Menu,Options Menu/Video out FireWire,13
+C0295,Options Menu,Options Menu/Video out PCIe,13
+C0296,Options Menu,Options Menu/Scrub in Video Window,13
+C0297,Options Menu,Options Menu/Pre/Post-Roll,13
+C0298,Options Menu,Options Menu/Loop Playback,13
+C0299,Options Menu,Options Menu/Dynamic Transport,13
+C0300,Options Menu,Options Menu/Edit Window Scrolling/No Scrolling,13
+C0301,Options Menu,Options Menu/Edit Window Scrolling/After Playback,13
+C0302,Options Menu,Options Menu/Edit Window Scrolling/Page,13
+C0303,Options Menu,Options Menu/Edit Window Scrolling/Continuous,13
+C0304,Options Menu,Options Menu/Edit Window Scrolling/Center Playhead,13
+C0305,Options Menu,Options Menu/Link Timeline and Edit Selection,13
+C0306,Options Menu,Options Menu/Link Track and Edit Selection,13
+C0307,Options Menu,Options Menu/Insertion Follows Playback,13
+C0308,Options Menu,Options Menu/Mirror MIDI Editing,13
+C0309,Options Menu,Options Menu/Automation Follows Edit,13
+C0310,Options Menu,Options Menu/Markers Follow Edit,13
+C0311,Options Menu,Options Menu/Layered Editing,13
+C0312,Options Menu,Options Menu/Click,13
+C0313,Options Menu,Options Menu/MIDI Thru,13
+C0314,Options Menu,Options Menu/Auto-Spot Clips,13
+C0315,Options Menu,Options Menu/Pre-Fader Metering,13
+C0316,Options Menu,Options Menu/Solo Mode/SIP (Solo In Place),13
+C0317,Options Menu,Options Menu/Solo Mode/AFL (After Fader Listen),13
+C0318,Options Menu,Options Menu/Solo Mode/PFL (Pre Fader Listen),13
+C0319,Options Menu,Options Menu/Solo Latch Mode/Latch,13
+C0320,Options Menu,Options Menu/Solo Latch Mode/X-OR (Cancels Previous Solo),13
+C0321,Options Menu,Options Menu/Solo Latch Mode/Momentary,13
+C0322,Options Menu,Options Menu/Edit/Tool Mode Keyboard Lock,13
+C0323,Options Menu,Options Menu/Calibration Mode,13
+C0324,Options Menu,Options Menu/Delay Compensation,13
+C0325,Options Menu,Options Menu/MIDI Live Delay Compensation,13
+C0326,Options Menu,Options Menu/Activate HEAT,13
+C0327,Options Menu,Options Menu/Low Latency Monitoring,13
+C0328,Setup Menu,Setup Menu/Hardware Setup,13
+C0329,Setup Menu,Setup Menu/Playback Engine,13
+C0330,Setup Menu,Setup Menu/Disk Allocation,13
+C0331,Setup Menu,Setup Menu/Peripherals,13
+C0332,Setup Menu,Setup Menu/I/O Setup,13
+C0333,Setup Menu,Setup Menu/Machine Track Arming Profiles,13
+C0334,Setup Menu,Setup Menu/Video Sync Offset,13
+C0335,Setup Menu,Setup Menu/Session Setup,13
+C0336,Setup Menu,Setup Menu/Current Feet+Frames Position,13
+C0337,Setup Menu,Setup Menu/Current Timecode Position,13
+C0338,Setup Menu,Setup Menu/External Timecode Offset,13
+C0339,Setup Menu,Setup Menu/Transcription Settings,13
+C0340,Setup Menu,Setup Menu/MIDI/MIDI Studio,13
+C0341,Setup Menu,Setup Menu/MIDI/MIDI Beat Clock,13
+C0342,Setup Menu,Setup Menu/MIDI/Input Filter,13
+C0343,Setup Menu,Setup Menu/MIDI/Input Devices,13
+C0344,Setup Menu,Setup Menu/Click/Countoff,13
+C0345,Setup Menu,Setup Menu/Preferences,13
+C0346,Window Menu,Window Menu/Window Configurations/Window Configuration List,13
+C0347,Window Menu,Window Menu/Window Configurations/New Window Configuration,13
+C0348,Window Menu,Window Menu/Window Configurations/Update Window Configuration,13
+C0349,Window Menu,Window Menu/Window Configurations/Auto-Update Active Configuration,13
+C0350,Window Menu,Window Menu/Window Configurations/Edit Window Configuration,13
+C0351,Window Menu,Window Menu/Window Configurations/Clear Window Configuration,13
+C0352,Window Menu,Window Menu/Window Configurations/<Win Cfg 8>,13
+C0353,Window Menu,Window Menu/Window Configurations/<Win Cfg 9>,13
+C0354,Window Menu,Window Menu/Window Configurations/<Win Cfg 10>,13
+C0355,Window Menu,Window Menu/Window Configurations/<Win Cfg 11>,13
+C0356,Window Menu,Window Menu/Window Configurations/<Win Cfg 12>,13
+C0357,Window Menu,Window Menu/Window Configurations/<Win Cfg 13>,13
+C0358,Window Menu,Window Menu/Window Configurations/<Win Cfg 14>,13
+C0359,Window Menu,Window Menu/Window Configurations/<Win Cfg 15>,13
+C0360,Window Menu,Window Menu/Window Configurations/<Win Cfg 16>,13
+C0361,Window Menu,Window Menu/Window Configurations/<Win Cfg 17>,13
+C0362,Window Menu,Window Menu/Window Configurations/<Win Cfg 18>,13
+C0363,Window Menu,Window Menu/Window Configurations/<Win Cfg 19>,13
+C0364,Window Menu,Window Menu/Window Configurations/<Win Cfg 20>,13
+C0365,Window Menu,Window Menu/Window Configurations/<Win Cfg 21>,13
+C0366,Window Menu,Window Menu/Window Configurations/<Win Cfg 22>,13
+C0367,Window Menu,Window Menu/Window Configurations/<Win Cfg 23>,13
+C0368,Window Menu,Window Menu/Window Configurations/<Win Cfg 24>,13
+C0369,Window Menu,Window Menu/Window Configurations/<Win Cfg 25>,13
+C0370,Window Menu,Window Menu/Window Configurations/<Win Cfg 26>,13
+C0371,Window Menu,Window Menu/Window Configurations/<Win Cfg 27>,13
+C0372,Window Menu,Window Menu/Window Configurations/<Win Cfg 28>,13
+C0373,Window Menu,Window Menu/Window Configurations/<Win Cfg 29>,13
+C0374,Window Menu,Window Menu/Window Configurations/<Win Cfg 30>,13
+C0375,Window Menu,Window Menu/Window Configurations/<Win Cfg 31>,13
+C0376,Window Menu,Window Menu/Window Configurations/<Win Cfg 32>,13
+C0377,Window Menu,Window Menu/Window Configurations/<Win Cfg 33>,13
+C0378,Window Menu,Window Menu/Window Configurations/<Win Cfg 34>,13
+C0379,Window Menu,Window Menu/Window Configurations/<Win Cfg 35>,13
+C0380,Window Menu,Window Menu/Window Configurations/<Win Cfg 36>,13
+C0381,Window Menu,Window Menu/Window Configurations/<Win Cfg 37>,13
+C0382,Window Menu,Window Menu/Window Configurations/<Win Cfg 38>,13
+C0383,Window Menu,Window Menu/Window Configurations/<Win Cfg 39>,13
+C0384,Window Menu,Window Menu/Window Configurations/<Win Cfg 40>,13
+C0385,Window Menu,Window Menu/Window Configurations/<Win Cfg 41>,13
+C0386,Window Menu,Window Menu/Window Configurations/<Win Cfg 42>,13
+C0387,Window Menu,Window Menu/Window Configurations/<Win Cfg 43>,13
+C0388,Window Menu,Window Menu/Window Configurations/<Win Cfg 44>,13
+C0389,Window Menu,Window Menu/Window Configurations/<Win Cfg 45>,13
+C0390,Window Menu,Window Menu/Window Configurations/<Win Cfg 46>,13
+C0391,Window Menu,Window Menu/Window Configurations/<Win Cfg 47>,13
+C0392,Window Menu,Window Menu/Window Configurations/<Win Cfg 48>,13
+C0393,Window Menu,Window Menu/Window Configurations/<Win Cfg 49>,13
+C0394,Window Menu,Window Menu/Window Configurations/<Win Cfg 50>,13
+C0395,Window Menu,Window Menu/Window Configurations/<Win Cfg 51>,13
+C0396,Window Menu,Window Menu/Window Configurations/<Win Cfg 52>,13
+C0397,Window Menu,Window Menu/Window Configurations/<Win Cfg 53>,13
+C0398,Window Menu,Window Menu/Window Configurations/<Win Cfg 54>,13
+C0399,Window Menu,Window Menu/Window Configurations/<Win Cfg 55>,13
+C0400,Window Menu,Window Menu/Window Configurations/<Win Cfg 56>,13
+C0401,Window Menu,Window Menu/Window Configurations/<Win Cfg 57>,13
+C0402,Window Menu,Window Menu/Window Configurations/<Win Cfg 58>,13
+C0403,Window Menu,Window Menu/Window Configurations/<Win Cfg 59>,13
+C0404,Window Menu,Window Menu/Window Configurations/<Win Cfg 60>,13
+C0405,Window Menu,Window Menu/Window Configurations/<Win Cfg 61>,13
+C0406,Window Menu,Window Menu/Window Configurations/<Win Cfg 62>,13
+C0407,Window Menu,Window Menu/Window Configurations/<Win Cfg 63>,13
+C0408,Window Menu,Window Menu/Window Configurations/<Win Cfg 64>,13
+C0409,Window Menu,Window Menu/Window Configurations/<Win Cfg 65>,13
+C0410,Window Menu,Window Menu/Window Configurations/<Win Cfg 66>,13
+C0411,Window Menu,Window Menu/Window Configurations/<Win Cfg 67>,13
+C0412,Window Menu,Window Menu/Window Configurations/<Win Cfg 68>,13
+C0413,Window Menu,Window Menu/Window Configurations/<Win Cfg 69>,13
+C0414,Window Menu,Window Menu/Window Configurations/<Win Cfg 70>,13
+C0415,Window Menu,Window Menu/Window Configurations/<Win Cfg 71>,13
+C0416,Window Menu,Window Menu/Window Configurations/<Win Cfg 72>,13
+C0417,Window Menu,Window Menu/Window Configurations/<Win Cfg 73>,13
+C0418,Window Menu,Window Menu/Window Configurations/<Win Cfg 74>,13
+C0419,Window Menu,Window Menu/Window Configurations/<Win Cfg 75>,13
+C0420,Window Menu,Window Menu/Window Configurations/<Win Cfg 76>,13
+C0421,Window Menu,Window Menu/Window Configurations/<Win Cfg 77>,13
+C0422,Window Menu,Window Menu/Window Configurations/<Win Cfg 78>,13
+C0423,Window Menu,Window Menu/Window Configurations/<Win Cfg 79>,13
+C0424,Window Menu,Window Menu/Window Configurations/<Win Cfg 80>,13
+C0425,Window Menu,Window Menu/Window Configurations/<Win Cfg 81>,13
+C0426,Window Menu,Window Menu/Window Configurations/<Win Cfg 82>,13
+C0427,Window Menu,Window Menu/Window Configurations/<Win Cfg 83>,13
+C0428,Window Menu,Window Menu/Window Configurations/<Win Cfg 84>,13
+C0429,Window Menu,Window Menu/Window Configurations/<Win Cfg 85>,13
+C0430,Window Menu,Window Menu/Window Configurations/<Win Cfg 86>,13
+C0431,Window Menu,Window Menu/Window Configurations/<Win Cfg 87>,13
+C0432,Window Menu,Window Menu/Window Configurations/<Win Cfg 88>,13
+C0433,Window Menu,Window Menu/Window Configurations/<Win Cfg 89>,13
+C0434,Window Menu,Window Menu/Window Configurations/<Win Cfg 90>,13
+C0435,Window Menu,Window Menu/Window Configurations/<Win Cfg 91>,13
+C0436,Window Menu,Window Menu/Window Configurations/<Win Cfg 92>,13
+C0437,Window Menu,Window Menu/Window Configurations/<Win Cfg 93>,13
+C0438,Window Menu,Window Menu/Window Configurations/<Win Cfg 94>,13
+C0439,Window Menu,Window Menu/Window Configurations/<Win Cfg 95>,13
+C0440,Window Menu,Window Menu/Window Configurations/<Win Cfg 96>,13
+C0441,Window Menu,Window Menu/Window Configurations/<Win Cfg 97>,13
+C0442,Window Menu,Window Menu/Window Configurations/<Win Cfg 98>,13
+C0443,Window Menu,Window Menu/Window Configurations/<Win Cfg 99>,13
+C0444,Window Menu,Window Menu/Window Configurations/<Win Cfg 100>,13
+C0445,Window Menu,Window Menu/Window Configurations/<Win Cfg 101>,13
+C0446,Window Menu,Window Menu/Window Configurations/<Win Cfg 102>,13
+C0447,Window Menu,Window Menu/Window Configurations/<Win Cfg 103>,13
+C0448,Window Menu,Window Menu/Window Configurations/<Win Cfg 104>,13
+C0449,Window Menu,Window Menu/Window Configurations/<Win Cfg 105>,13
+C0450,Window Menu,Window Menu/Window Configurations/<Win Cfg 106>,13
+C0451,Window Menu,Window Menu/Arrange/Tile,13
+C0452,Window Menu,Window Menu/Arrange/Tile Horizontal,13
+C0453,Window Menu,Window Menu/Arrange/Tile Vertical,13
+C0454,Window Menu,Window Menu/Arrange/Cascade,13
+C0455,Window Menu,Window Menu/Hide All Floating Windows,13
+C0456,Window Menu,Window Menu/Close Window,13
+C0457,Window Menu,Window Menu/Mix,13
+C0458,Window Menu,Window Menu/Edit,13
+C0459,Window Menu,Window Menu/Mix/Edit Window Toggle,13
+C0460,Window Menu,Window Menu/MIDI Editor,13
+C0461,Window Menu,Window Menu/Score Editor,13
+C0462,Window Menu,Window Menu/MIDI Event List,13
+C0463,Window Menu,Window Menu/Task Manager,13
+C0464,Window Menu,Window Menu/Workspace,13
+C0465,Window Menu,Window Menu/Transport,13
+C0466,Window Menu,Window Menu/Big Counter,13
+C0467,Window Menu,Window Menu/Automation,13
+C0468,Window Menu,Window Menu/Memory Locations,13
+C0469,Window Menu,Window Menu/Machine Track Arming,13
+C0470,Window Menu,Window Menu/Video Universe,13
+C0471,Window Menu,Window Menu/Video,13
+C0472,Window Menu,Window Menu/Color Palette,13
+C0473,Window Menu,Window Menu/Undo History,13
+C0474,Window Menu,Window Menu/Disk Space,13
+C0475,Window Menu,Window Menu/System Usage,13
+C0476,LeftEditControl,LeftEditControl/533,17
+C0477,LeftEditControl,LeftEditControl/Jog,13
+C0478,LeftEditControl,LeftEditControl/Shuttle,13
+C0479,LeftEditControl,LeftEditControl/Zoom Horiz,13
+C0480,LeftEditControl,LeftEditControl/Zoom Vert,13
+C0481,LeftEditControl,LeftEditControl/Nudge Forward,13
+C0482,LeftEditControl,LeftEditControl/Nudge Backward,13
+C0483,LeftEditControl,LeftEditControl/Zoom Amplitude,13
+C0484,LeftEditControl,LeftEditControl/Scroll Horiz,13
+C0485,LeftEditControl,LeftEditControl/Scroll Vert,13
+C0486,LeftEditControl,LeftEditControl/Mark In,13
+C0487,LeftEditControl,LeftEditControl/Mark Out,13
+C0488,LeftEditControl,LeftEditControl/Move Selection,13
+C0489,RightEditControl,RightEditControl/547,17
+C0490,RightEditControl,RightEditControl/Jog,13
+C0491,RightEditControl,RightEditControl/Shuttle,13
+C0492,RightEditControl,RightEditControl/Zoom Horiz,13
+C0493,RightEditControl,RightEditControl/Zoom Vert,13
+C0494,RightEditControl,RightEditControl/Nudge Forward,13
+C0495,RightEditControl,RightEditControl/Nudge Backward,13
+C0496,RightEditControl,RightEditControl/Zoom Amplitude,13
+C0497,RightEditControl,RightEditControl/Scroll Horiz,13
+C0498,RightEditControl,RightEditControl/Scroll Vert,13
+C0499,RightEditControl,RightEditControl/Mark In,13
+C0500,RightEditControl,RightEditControl/Mark Out,13
+C0501,RightEditControl,RightEditControl/Move Selection,13
+C0502,Transport,Transport/Playback/Play,13
+C0503,Transport,Transport/Playback/Stop,13
+C0504,Transport,Transport/Playback/Play/Stop,13
+C0505,Transport,Transport/Playback/FF,13
+C0506,Transport,Transport/Playback/Rewind,13
+C0507,Transport,Transport/Playback/Pause,13
+C0508,Transport,Transport/Playback/Half-Speed Play,13
+C0509,Transport,Transport/Playback/Count Off,13
+C0510,Transport,Transport/Playback/Loop Playback,13
+C0511,Transport,Transport/Record/Record,13
+C0512,Transport,Transport/Record/Half-Speed Record,13
+C0513,Transport,Transport/Record/Next Record Mode,13
+C0514,Transport,Transport/Record/MIDI Merge,13
+C0515,Transport,Transport/Record/Wait for Note,13
+C0516,Transport,Transport/Record/Abort Recording,13
+C0517,Transport,Transport/Record/Record Arm Tracks With Selection,13
+C0518,Transport,Transport/Record/Input Monitor Tracks With Selection,13
+C0519,Transport,Transport/Record/Master Record,13
+C0520,Transport,Transport/Record/Master Input Monitor,13
+C0521,Transport,Transport/Record/Loop Record,13
+C0522,Transport,Transport/Record/Transport Record Lock,13
+C0523,Transport,Transport/Locate/RTZ,13
+C0524,Transport,Transport/Locate/Go to End of Session,13
+C0525,Transport,Transport/Locate/Go to Song Start,13
+C0526,Transport,Transport/Locate/Back,13
+C0527,Transport,Transport/Locate/Forward,13
+C0528,Transport,Transport/Locate/Back and Play,13
+C0529,Transport,Transport/Locate/Forward and Play,13
+C0530,Transport,Transport/Locate/Enable Tab to Transients,13
+C0531,Transport,Transport/Locate/Prev,13
+C0532,Transport,Transport/Locate/Next,13
+C0533,Transport,Transport/Locate/Pre-Roll,13
+C0534,Transport,Transport/Locate/Post-Roll,13
+C0535,Transport,Transport/Locate/Go to Edit Start,13
+C0536,Transport,Transport/Locate/Go to Edit End,13
+C0537,Transport,Transport/Machine Control/Toggle Transport Master,13
+C0538,Transport,Transport/Machine Control/9-Pin Remote,13
+C0539,Transport,Transport/Machine Control/Auto Ins Punch,13
+C0540,Transport,Transport/Machine Control/Ins Assem,13
+C0541,Transport,Transport/Satellites/<Satellite 1>,13
+C0542,Transport,Transport/Satellites/<Satellite 2>,13
+C0543,Transport,Transport/Satellites/<Satellite 3>,13
+C0544,Transport,Transport/Satellites/<Satellite 4>,13
+C0545,Transport,Transport/Satellites/<Satellite 5>,13
+C0546,Transport,Transport/Satellites/<Satellite 6>,13
+C0547,Transport,Transport/Satellites/<Satellite 7>,13
+C0548,Transport,Transport/Satellites/<Satellite 8>,13
+C0549,Transport,Transport/Satellites/<Satellite 9>,13
+C0550,Transport,Transport/Satellites/<Satellite 10>,13
+C0551,Transport,Transport/Satellites/<Satellite 11>,13
+C0552,Transport,Transport/Satellites/<Satellite 12>,13
+C0553,Transport,Transport/Satellites/Send Solo,13
+C0554,Transport,Transport/561,15
+C0555,Transport,Transport/562,15
+C0556,Transport,Transport/563,15
+C0557,Transport,Transport/564,15
+C0558,Editing,Editing/Edit Modes/Shuffle,13
+C0559,Editing,Editing/Edit Modes/Slip,13
+C0560,Editing,Editing/Edit Modes/Spot,13
+C0561,Editing,Editing/Edit Modes/Grid,13
+C0562,Editing,Editing/Edit Modes/Absolute Grid,13
+C0563,Editing,Editing/Edit Modes/Relative Grid,13
+C0564,Editing,Editing/Edit Modes/Next Edit Mode,13
+C0565,Editing,Editing/Edit Tools/Zoom Tool,13
+C0566,Editing,Editing/Edit Tools/Trim Tool,13
+C0567,Editing,Editing/Edit Tools/Selector Tool,13
+C0568,Editing,Editing/Edit Tools/Grabber Tool,13
+C0569,Editing,Editing/Edit Tools/Scrubber Tool,13
+C0570,Editing,Editing/Edit Tools/Pencil Tool,13
+C0571,Editing,Editing/Edit Tools/Next Edit Tool,13
+C0572,Editing,Editing/Selection/Edit Selection Start,13
+C0573,Editing,Editing/Selection/Edit Selection End,13
+C0574,Editing,Editing/Selection/Edit Selection Length,13
+C0575,Editing,Editing/Selection/Extend Selection Back,13
+C0576,Editing,Editing/Selection/Extend Selection Forward,13
+C0577,Editing,Editing/Selection/Extend Selection Back and Play,13
+C0578,Editing,Editing/Selection/Extend Selection Forward and Play,13
+C0579,Editing,Editing/Selection/Extend Selection to Prev Edit,13
+C0580,Editing,Editing/Selection/Extend Selection to Next Edit,13
+C0581,Editing,Editing/Selection/Extend Selection to Prev Clip,13
+C0582,Editing,Editing/Selection/Extend Selection to Next Clip,13
+C0583,Editing,Editing/Selection/Extend Selection to Song Start,13
+C0584,Editing,Editing/Selection/Extend Selection to Session Start,13
+C0585,Editing,Editing/Selection/Extend Selection to Session End,13
+C0586,Editing,Editing/Selection/Move Selection Forward by Sel Amount,13
+C0587,Editing,Editing/Selection/Move Selection Back by Sel Amount,13
+C0588,Editing,Editing/Selection/Double Edit,13
+C0589,Editing,Editing/Selection/Halve Edit,13
+C0590,Editing,Editing/Selection/Duplicate and Extend Edit,13
+C0591,Editing,Editing/Selection/Nudge Selection Back,13
+C0592,Editing,Editing/Selection/Nudge Selection Forward,13
+C0593,Editing,Editing/Selection/Nudge Selection Start Back,13
+C0594,Editing,Editing/Selection/Nudge Selection Start Forward,13
+C0595,Editing,Editing/Selection/Nudge Selection End Back,13
+C0596,Editing,Editing/Selection/Nudge Selection End Forward,13
+C0597,Editing,Editing/Selection/Move Selection Up,13
+C0598,Editing,Editing/Selection/Move Selection Down,13
+C0599,Editing,Editing/Selection/Extend Selection Up,13
+C0600,Editing,Editing/Selection/Extend Selection Down,13
+C0601,Editing,Editing/Nudging & Trimming/Nudge Clip Back,13
+C0602,Editing,Editing/Nudging & Trimming/Nudge Clip Forward,13
+C0603,Editing,Editing/Nudging & Trimming/Nudge Clip Contents Back,13
+C0604,Editing,Editing/Nudging & Trimming/Nudge Clip Contents Forward,13
+C0605,Editing,Editing/Nudging & Trimming/Trim Clip Start Back,13
+C0606,Editing,Editing/Nudging & Trimming/Trim Clip Start Forward,13
+C0607,Editing,Editing/Nudging & Trimming/Trim Clip End Back,13
+C0608,Editing,Editing/Nudging & Trimming/Trim Clip End Forward,13
+C0609,Editing,Editing/Playlist/New Playlist,13
+C0610,Editing,Editing/Playlist/Duplicate Playlist,13
+C0611,Editing,Editing/Playlist/Delete Unused Audio Playlists,13
+C0612,Editing,Editing/Playlist/Delete Unused MIDI Playlists,13
+C0613,Editing,Editing/Playlist/Show Previous Playlist,13
+C0614,Editing,Editing/Playlist/Show Next Playlist,13
+C0615,Editing,Editing/Playlist/Show First Playlist,13
+C0616,Editing,Editing/Playlist/Show Last Playlist,13
+C0617,Editing,Editing/Playlist/Jump Back 5 Playlists,13
+C0618,Editing,Editing/Playlist/Jump Ahead 5 Playlists,13
+C0619,Editing,Editing/Playlist/Promote to Main Playlist,13
+C0620,Editing,Editing/Clips/User Time Stamp,13
+C0621,Editing,Editing/Clips/Timeline Drop Order,13
+C0622,Editing,Editing/Clips/Export Clips as Files,13
+C0623,Editing,Editing/Clips/Nudge Clip Gain Up,13
+C0624,Editing,Editing/Clips/Nudge Clip Gain Down,13
+C0625,Editing,Editing/Fades/Apply Last Fade,13
+C0626,Editing,Editing/Fades/Apply Fade Preset 1,13
+C0627,Editing,Editing/Fades/Apply Fade Preset 2,13
+C0628,Editing,Editing/Fades/Apply Fade Preset 3,13
+C0629,Editing,Editing/Fades/Apply Fade Preset 4,13
+C0630,Editing,Editing/Fades/Apply Fade Preset 5,13
+C0631,Editing,Editing/Fades/Select FadeIn,13
+C0632,Editing,Editing/Fades/Select FadeOut,13
+C0633,Editing,Editing/Fades/Select Crossfade,13
+C0634,Editing,Editing/Fades/Select Batchfade,13
+C0635,Editing,Editing/Tab To Transient,13
+C0636,Editing,Editing/Inc Grid Value,13
+C0637,Editing,Editing/Dec Grid Value,13
+C0638,Editing,Editing/Inc Nudge Value,13
+C0639,Editing,Editing/Dec Nudge Value,13
+C0640,Editing,Editing/Track Pinning/<Pin or Unpin Selected>,13
+C0641,Editing,Editing/Track Pinning/Pin and Replace,13
+C0642,Mixing,Mixing/Solo Tracks with Selection,13
+C0643,Mixing,Mixing/Mute Tracks with Selection,13
+C0644,Groups,Groups/Suspend All Groups,13
+C0645,Groups,Groups/Create Mix Group,13
+C0646,Groups,Groups/Create Edit Group,13
+C0647,Groups,Groups/Create Edit/Mix Group,13
+C0648,Groups,Groups/Modify Group,13
+C0649,Groups,Groups/Duplicate Group,13
+C0650,Groups,Groups/Delete Group,13
+C0651,Groups,Groups/Show Only Tracks In Group,13
+C0652,Groups,Groups/Hide Tracks In Group,13
+C0653,Groups,Groups/Select Tracks In Group,13
+C0654,Groups,Groups/Group List/!:<All>,13
+C0655,Groups,Groups/Group List/<Group 1>,13
+C0656,Groups,Groups/Group List/<Group 2>,13
+C0657,Groups,Groups/Group List/<Group 3>,13
+C0658,Groups,Groups/Group List/<Group 4>,13
+C0659,Groups,Groups/Group List/<Group 5>,13
+C0660,Groups,Groups/Group List/<Group 6>,13
+C0661,Groups,Groups/Group List/<Group 7>,13
+C0662,Groups,Groups/Group List/<Group 8>,13
+C0663,Groups,Groups/Group List/<Group 9>,13
+C0664,Groups,Groups/Group List/<Group 10>,13
+C0665,Groups,Groups/Group List/<Group 11>,13
+C0666,Groups,Groups/Group List/<Group 12>,13
+C0667,Groups,Groups/Group List/<Group 13>,13
+C0668,Groups,Groups/Group List/<Group 14>,13
+C0669,Groups,Groups/Group List/<Group 15>,13
+C0670,Groups,Groups/Group List/<Group 16>,13
+C0671,Groups,Groups/Group List/<Group 17>,13
+C0672,Groups,Groups/Group List/<Group 18>,13
+C0673,Groups,Groups/Group List/<Group 19>,13
+C0674,Groups,Groups/Group List/<Group 20>,13
+C0675,Groups,Groups/Group List/<Group 21>,13
+C0676,Groups,Groups/Group List/<Group 22>,13
+C0677,Groups,Groups/Group List/<Group 23>,13
+C0678,Groups,Groups/Group List/<Group 24>,13
+C0679,Groups,Groups/Group List/<Group 25>,13
+C0680,Groups,Groups/Group List/<Group 26>,13
+C0681,Groups,Groups/Group List/<Group 27>,13
+C0682,Groups,Groups/Group List/<Group 28>,13
+C0683,Groups,Groups/Group List/<Group 29>,13
+C0684,Groups,Groups/Group List/<Group 30>,13
+C0685,Groups,Groups/Group List/<Group 31>,13
+C0686,Groups,Groups/Group List/<Group 32>,13
+C0687,Groups,Groups/Group List/<Group 33>,13
+C0688,Groups,Groups/Group List/<Group 34>,13
+C0689,Groups,Groups/Group List/<Group 35>,13
+C0690,Groups,Groups/Group List/<Group 36>,13
+C0691,Groups,Groups/Group List/<Group 37>,13
+C0692,Groups,Groups/Group List/<Group 38>,13
+C0693,Groups,Groups/Group List/<Group 39>,13
+C0694,Groups,Groups/Group List/<Group 40>,13
+C0695,Groups,Groups/Group List/<Group 41>,13
+C0696,Groups,Groups/Group List/<Group 42>,13
+C0697,Groups,Groups/Group List/<Group 43>,13
+C0698,Groups,Groups/Group List/<Group 44>,13
+C0699,Groups,Groups/Group List/<Group 45>,13
+C0700,Groups,Groups/Group List/<Group 46>,13
+C0701,Groups,Groups/Group List/<Group 47>,13
+C0702,Groups,Groups/Group List/<Group 48>,13
+C0703,Groups,Groups/Group List/<Group 49>,13
+C0704,Groups,Groups/Group List/<Group 50>,13
+C0705,Groups,Groups/Group List/<Group 51>,13
+C0706,Groups,Groups/Group List/<Group 52>,13
+C0707,Groups,Groups/Group List/<Group 53>,13
+C0708,Groups,Groups/Group List/<Group 54>,13
+C0709,Groups,Groups/Group List/<Group 55>,13
+C0710,Groups,Groups/Group List/<Group 56>,13
+C0711,Groups,Groups/Group List/<Group 57>,13
+C0712,Groups,Groups/Group List/<Group 58>,13
+C0713,Groups,Groups/Group List/<Group 59>,13
+C0714,Groups,Groups/Group List/<Group 60>,13
+C0715,Groups,Groups/Group List/<Group 61>,13
+C0716,Groups,Groups/Group List/<Group 62>,13
+C0717,Groups,Groups/Group List/<Group 63>,13
+C0718,Groups,Groups/Group List/<Group 64>,13
+C0719,Groups,Groups/Group List/<Group 65>,13
+C0720,Groups,Groups/Group List/<Group 66>,13
+C0721,Groups,Groups/Group List/<Group 67>,13
+C0722,Groups,Groups/Group List/<Group 68>,13
+C0723,Groups,Groups/Group List/<Group 69>,13
+C0724,Groups,Groups/Group List/<Group 70>,13
+C0725,Groups,Groups/Group List/<Group 71>,13
+C0726,Groups,Groups/Group List/<Group 72>,13
+C0727,Groups,Groups/Group List/<Group 73>,13
+C0728,Groups,Groups/Group List/<Group 74>,13
+C0729,Groups,Groups/Group List/<Group 75>,13
+C0730,Groups,Groups/Group List/<Group 76>,13
+C0731,Groups,Groups/Group List/<Group 77>,13
+C0732,Groups,Groups/Group List/<Group 78>,13
+C0733,Groups,Groups/Group List/<Group 79>,13
+C0734,Groups,Groups/Group List/<Group 80>,13
+C0735,Groups,Groups/Group List/<Group 81>,13
+C0736,Groups,Groups/Group List/<Group 82>,13
+C0737,Groups,Groups/Group List/<Group 83>,13
+C0738,Groups,Groups/Group List/<Group 84>,13
+C0739,Groups,Groups/Group List/<Group 85>,13
+C0740,Groups,Groups/Group List/<Group 86>,13
+C0741,Groups,Groups/Group List/<Group 87>,13
+C0742,Groups,Groups/Group List/<Group 88>,13
+C0743,Groups,Groups/Group List/<Group 89>,13
+C0744,Groups,Groups/Group List/<Group 90>,13
+C0745,Groups,Groups/Group List/<Group 91>,13
+C0746,Groups,Groups/Group List/<Group 92>,13
+C0747,Groups,Groups/Group List/<Group 93>,13
+C0748,Groups,Groups/Group List/<Group 94>,13
+C0749,Groups,Groups/Group List/<Group 95>,13
+C0750,Groups,Groups/Group List/<Group 96>,13
+C0751,Groups,Groups/Group List/<Group 97>,13
+C0752,Groups,Groups/Group List/<Group 98>,13
+C0753,Groups,Groups/Group List/<Group 99>,13
+C0754,Groups,Groups/Group List/<Group 100>,13
+C0755,Groups,Groups/Group List/<Group 101>,13
+C0756,Groups,Groups/Group List/<Group 102>,13
+C0757,Groups,Groups/Group List/<Group 103>,13
+C0758,Groups,Groups/Group List/<Group 104>,13
+C0759,Navigation,Navigation/Tracks/Show All Tracks,13
+C0760,Navigation,Navigation/Tracks/Show Selected Tracks,13
+C0761,Navigation,Navigation/Tracks/Show Inactive Tracks,13
+C0762,Navigation,Navigation/Tracks/Show Frozen Tracks,13
+C0763,Navigation,Navigation/Tracks/Hide All Tracks,13
+C0764,Navigation,Navigation/Tracks/Hide Selected Tracks,13
+C0765,Navigation,Navigation/Tracks/Hide Inactive Tracks,13
+C0766,Navigation,Navigation/Tracks/Hide Frozen Tracks,13
+C0767,Navigation,Navigation/Tracks/Show Audio Tracks,13
+C0768,Navigation,Navigation/Tracks/Show MIDI Tracks,13
+C0769,Navigation,Navigation/Tracks/Show Aux Tracks,13
+C0770,Navigation,Navigation/Tracks/Show Master Tracks,13
+C0771,Navigation,Navigation/Tracks/Show Instrument Tracks,13
+C0772,Navigation,Navigation/Tracks/Show VCA Masters,13
+C0773,Navigation,Navigation/Tracks/Hide Audio Tracks,13
+C0774,Navigation,Navigation/Tracks/Hide MIDI Tracks,13
+C0775,Navigation,Navigation/Tracks/Hide Aux Tracks,13
+C0776,Navigation,Navigation/Tracks/Hide Master Tracks,13
+C0777,Navigation,Navigation/Tracks/Hide Instrument Tracks,13
+C0778,Navigation,Navigation/Tracks/Hide VCA Masters,13
+C0779,Navigation,Navigation/Tracks/Hide and Make Inactive,13
+C0780,Navigation,Navigation/Tracks/Restore Previously Shown Tracks,13
+C0781,Navigation,Navigation/Folders/Open Folder,13
+C0782,Navigation,Navigation/Folders/Open Sibling Folders,13
+C0783,Navigation,Navigation/Folders/Open Child Folders,13
+C0784,Navigation,Navigation/Folders/Close Folder,13
+C0785,Navigation,Navigation/Folders/Close Sibling Folders,13
+C0786,Navigation,Navigation/Folders/Close Child Folders,13
+C0787,Navigation,Navigation/Folders/Toggle Folder,13
+C0788,Navigation,Navigation/Folders/Toggle Sibling Folders,13
+C0789,Navigation,Navigation/Folders/Toggle Child Folders,13
+C0790,Navigation,Navigation/Zoom/Track Size Up,13
+C0791,Navigation,Navigation/Zoom/Track Size Down,13
+C0792,Navigation,Navigation/Zoom/Fit All Tracks in Edit Window,13
+C0793,Navigation,Navigation/Zoom/Zoom Toggle,13
+C0794,Navigation,Navigation/Zoom/Cancel Zoom Toggle,13
+C0795,Navigation,Navigation/Zoom/Zoom Preset 1,13
+C0796,Navigation,Navigation/Zoom/Zoom Preset 2,13
+C0797,Navigation,Navigation/Zoom/Zoom Preset 3,13
+C0798,Navigation,Navigation/Zoom/Zoom Preset 4,13
+C0799,Navigation,Navigation/Zoom/Zoom Preset 5,13
+C0800,Navigation,Navigation/Zoom/Horizontal Zoom In,13
+C0801,Navigation,Navigation/Zoom/Horizontal Zoom Out,13
+C0802,Navigation,Navigation/Zoom/Horizontal Zoom to Session,13
+C0803,Navigation,Navigation/Zoom/Horizontal Zoom to Selection,13
+C0804,Navigation,Navigation/Zoom/Horizontal Zoom to Overview Scale,13
+C0805,Navigation,Navigation/Zoom/Audio Zoom In,13
+C0806,Navigation,Navigation/Zoom/Audio Zoom Out,13
+C0807,Navigation,Navigation/Zoom/Reset Audio Zoom,13
+C0808,Navigation,Navigation/Zoom/MIDI Zoom In,13
+C0809,Navigation,Navigation/Zoom/MIDI Zoom Out,13
+C0810,Navigation,Navigation/Zoom/MIDI Zoom to Show All Notes,13
+C0811,Navigation,Navigation/Zoom/Previous Zoom,13
+C0812,Navigation,Navigation/Zoom/Horizontal Zoom to Session & Reset Amplitude,13
+C0813,Navigation,Navigation/Windows/Pan Window,13
+C0814,Navigation,Navigation/Windows/Send Window,13
+C0815,Navigation,Navigation/Windows/Plug-In Window,13
+C0816,Navigation,Navigation/Windows/Mic Pre Window,13
+C0817,Automation,Automation/Modes/Write,13
+C0818,Automation,Automation/Modes/Latch,13
+C0819,Automation,Automation/Modes/Touch/Latch,13
+C0820,Automation,Automation/Modes/Touch,13
+C0821,Automation,Automation/Modes/Read,13
+C0822,Automation,Automation/Modes/Off,13
+C0823,Automation,Automation/Modes/Trim,13
+C0824,Automation,Automation/Suspend Automation,13
+C0825,Automation,Automation/Suspend Trim Automation,13
+C0826,Automation,Automation/Write Enable/Enable Plug-In Automation,13
+C0827,Automation,Automation/Write Enable/Enable Volume Automation,13
+C0828,Automation,Automation/Write Enable/Enable Pan Automation,13
+C0829,Automation,Automation/Write Enable/Enable Mute Automation,13
+C0830,Automation,Automation/Write Enable/Enable Object/Bus Automation,13
+C0831,Automation,Automation/Write Enable/Enable Send Volume Automation,13
+C0832,Automation,Automation/Write Enable/Enable Send Pan Automation,13
+C0833,Automation,Automation/Write Enable/Enable Send Mute Automation,13
+C0834,Automation,Automation/Manual Write/Write Automation to Selection Start,13
+C0835,Automation,Automation/Manual Write/Write Automation to Selection,13
+C0836,Automation,Automation/Manual Write/Write Automation to Selection End,13
+C0837,Automation,Automation/Manual Write/Write Automation to Punch Point,13
+C0838,Automation,Automation/Manual Write/Write Automation to Next Breakpoint,13
+C0839,Automation,Automation/Write On Stop/Write Automation to Selection Start on Stop,13
+C0840,Automation,Automation/Write On Stop/Write Automation to Selection on Stop,13
+C0841,Automation,Automation/Write On Stop/Write Automation to Selection End on Stop,13
+C0842,Automation,Automation/Write On Stop/Write Automation to Punch Point on Stop,13
+C0843,Automation,Automation/Write On Stop/Write Automation to Next Breakpoint on Stop,13
+C0844,Automation,Automation/Auto Join,13
+C0845,Automation,Automation/Join,13
+C0846,Automation,Automation/Auto Match,13
+C0847,Automation,Automation/Capture,13
+C0848,Automation,Automation/Capture All,13
+C0849,Automation,Automation/Punch Capture,13
+C0850,Automation,Automation/Preview,13
+C0851,Automation,Automation/Suspend Preview,13
+C0852,Automation,Automation/Punch Preview,13
+C0853,Automation,Automation/Trim All,13
+C0854,Automation,Automation/Snap Back,13
+C0855,Automation,Automation/Auto Enable Plug-In Controls,13
+C0856,Automation,Automation/Toggle Track View on Tracks with Selection,13
+C0857,Automation,Automation/Toggle Track View on All Tracks,13
+C0858,Automation,Automation/Prev Track View on Tracks with Selection,13
+C0859,Automation,Automation/Next Track View on Tracks with Selection,13
+C0860,Automation,Automation/Prev Track View on All Tracks,13
+C0861,Automation,Automation/Next Track View on All Tracks,13
+C0862,Automation,Automation/Save Snapshot,13
+C0863,Automation,Automation/Rename Snapshot,13
+C0864,Automation,Automation/Clear Snapshot,13
+C0865,Automation,Automation/Snapshots/Snap1,13
+C0866,Automation,Automation/Snapshots/Snap2,13
+C0867,Automation,Automation/Snapshots/Snap3,13
+C0868,Automation,Automation/Snapshots/Snap4,13
+C0869,Automation,Automation/Snapshots/Snap5,13
+C0870,Automation,Automation/Snapshots/Snap6,13
+C0871,Automation,Automation/Snapshots/Snap7,13
+C0872,Automation,Automation/Snapshots/Snap8,13
+C0873,Automation,Automation/Snapshots/Snap9,13
+C0874,Automation,Automation/Snapshots/Snap10,13
+C0875,Automation,Automation/Snapshots/Snap11,13
+C0876,Automation,Automation/Snapshots/Snap12,13
+C0877,Automation,Automation/Snapshots/Snap13,13
+C0878,Automation,Automation/Snapshots/Snap14,13
+C0879,Automation,Automation/Snapshots/Snap15,13
+C0880,Automation,Automation/Snapshots/Snap16,13
+C0881,Automation,Automation/Snapshots/Snap17,13
+C0882,Automation,Automation/Snapshots/Snap18,13
+C0883,Automation,Automation/Snapshots/Snap19,13
+C0884,Automation,Automation/Snapshots/Snap20,13
+C0885,Automation,Automation/Snapshots/Snap21,13
+C0886,Automation,Automation/Snapshots/Snap22,13
+C0887,Automation,Automation/Snapshots/Snap23,13
+C0888,Automation,Automation/Snapshots/Snap24,13
+C0889,Automation,Automation/Snapshots/Snap25,13
+C0890,Automation,Automation/Snapshots/Snap26,13
+C0891,Automation,Automation/Snapshots/Snap27,13
+C0892,Automation,Automation/Snapshots/Snap28,13
+C0893,Automation,Automation/Snapshots/Snap29,13
+C0894,Automation,Automation/Snapshots/Snap30,13
+C0895,Automation,Automation/Snapshots/Snap31,13
+C0896,Automation,Automation/Snapshots/Snap32,13
+C0897,Automation,Automation/Snapshots/Snap33,13
+C0898,Automation,Automation/Snapshots/Snap34,13
+C0899,Automation,Automation/Snapshots/Snap35,13
+C0900,Automation,Automation/Snapshots/Snap36,13
+C0901,Automation,Automation/Snapshots/Snap37,13
+C0902,Automation,Automation/Snapshots/Snap38,13
+C0903,Automation,Automation/Snapshots/Snap39,13
+C0904,Automation,Automation/Snapshots/Snap40,13
+C0905,Automation,Automation/Snapshots/Snap41,13
+C0906,Automation,Automation/Snapshots/Snap42,13
+C0907,Automation,Automation/Snapshots/Snap43,13
+C0908,Automation,Automation/Snapshots/Snap44,13
+C0909,Automation,Automation/Snapshots/Snap45,13
+C0910,Automation,Automation/Snapshots/Snap46,13
+C0911,Automation,Automation/Snapshots/Snap47,13
+C0912,Automation,Automation/Snapshots/Snap48,13
+C0913,Preferences,Preferences/Mixing/Smooth and Thin Data After Pass,13
+C0914,Preferences,Preferences/Mixing/Plug-In Controls Default to Auto-Enabled,13
+C0915,Preferences,"Preferences/Mixing/Suppress Automation ""Write To All"" Warnings",13
+C0916,Preferences,Preferences/Mixing/Latching Behavior for Switch Controls in Touch,13
+C0917,Preferences,Preferences/Mixing/Allow Latch Prime in Stop,13
+C0918,Preferences,Preferences/Mixing/Coalesce when Removing Slaves from VCA Group,13
+C0919,Preferences,Preferences/Mixing/Standard VCA Logic for Group Attributes,13
+C0920,Preferences,Preferences/Mixing/Include Sends in Trim Mode,13
+C0921,Preferences,Preferences/Mixing/Include Control Changes in Undo Queue,13
+C0922,Preferences,Preferences/Meter Scale/Sample Peak,13
+C0923,Preferences,Preferences/Meter Scale/PPM Digital,13
+C0924,Preferences,Preferences/Meter Scale/PPM BBC,13
+C0925,Preferences,Preferences/Meter Scale/PPM Nordic,13
+C0926,Preferences,Preferences/Meter Scale/PPM EBU,13
+C0927,Preferences,Preferences/Meter Scale/PPM DIN,13
+C0928,Preferences,Preferences/Meter Scale/VU,13
+C0929,Preferences,Preferences/Meter Scale/RMS,13
+C0930,Preferences,Preferences/Meter Scale/K12,13
+C0931,Preferences,Preferences/Meter Scale/K14,13
+C0932,Preferences,Preferences/Meter Scale/K20,13
+C0933,Preferences,Preferences/Meter Scale/Linear,13
+C0934,Preferences,Preferences/Meter Scale/PT Classic,13
+C0935,Preferences,Preferences/Meter Scale/Linear (Extended),13
+C0936,Preferences,Preferences/Meter Scale/Digital VU,13
+C0937,Preferences,Preferences/Meter Scale/VENUE Peak,13
+C0938,Preferences,Preferences/Meter Scale/VENUE RMS,13
+C0939,Preferences,Preferences/Meter Scale/Previous Meter Scale,13
+C0940,Preferences,Preferences/Meter Scale/Next Meter Scale,13
+C0941,Preferences,Preferences/Master Scale/Master Sample Peak,13
+C0942,Preferences,Preferences/Master Scale/Master PPM Digital,13
+C0943,Preferences,Preferences/Master Scale/Master PPM BBC,13
+C0944,Preferences,Preferences/Master Scale/Master PPM Nordic,13
+C0945,Preferences,Preferences/Master Scale/Master PPM EBU,13
+C0946,Preferences,Preferences/Master Scale/Master PPM DIN,13
+C0947,Preferences,Preferences/Master Scale/Master VU,13
+C0948,Preferences,Preferences/Master Scale/Master RMS,13
+C0949,Preferences,Preferences/Master Scale/Master K12,13
+C0950,Preferences,Preferences/Master Scale/Master K14,13
+C0951,Preferences,Preferences/Master Scale/Master K20,13
+C0952,Preferences,Preferences/Master Scale/Master Linear,13
+C0953,Preferences,Preferences/Master Scale/Master PT Classic,13
+C0954,Preferences,Preferences/Master Scale/Master Linear (Extended),13
+C0955,Preferences,Preferences/Master Scale/Master Digital VU,13
+C0956,Preferences,Preferences/Master Scale/Master VENUE Peak,13
+C0957,Preferences,Preferences/Master Scale/Master VENUE RMS,13
+C0958,Preferences,Preferences/Master Scale/Previous Master  Scale,13
+C0959,Preferences,Preferences/Master Scale/Next Master Scale,13
+C0960,Preferences,Preferences/Gain Reduction Meter Mode/GR Meter Compressor,13
+C0961,Preferences,Preferences/Gain Reduction Meter Mode/GR Meter Expander,13
+C0962,Preferences,Preferences/Gain Reduction Meter Mode/GR Meter Priority Compressor,13
+C0963,Preferences,Preferences/Gain Reduction Meter Mode/GR Meter Priority Expander,13
+C0964,Preferences,Preferences/Gain Reduction Meter Mode/GR Meter All,13
+C0965,Preferences,Preferences/Operation/Enable DSP Mode For HW Inputs,13
+C0966,OS Modifiers,OS Modifiers/Shift,13
+C0967,OS Modifiers,OS Modifiers/Option,13
+C0968,OS Modifiers,OS Modifiers/Command,13
+C0969,OS Modifiers,OS Modifiers/Control,13
+C0970,Rulers,Rulers/Tempo Change,13
+C0971,Rulers,Rulers/Meter Change,13
+C0972,Rulers,Rulers/Main Counter Mode,13
+C0973,Rulers,Rulers/Sub Counter Mode,13
+C0974,Global,Global/Clear Mute,13
+C0975,Global,Global/Clear Solo,13
+C0976,Global,Global/Escape,13
+C0977,Global,Global/Enter,13
+C0978,Global,Global/Faders Off,13
+C0979,Global,Global/Do To All,13
+C0980,Global,Global/Do To All Latched,13
+C0981,Global,Global/Do To All One Time,13
+C0982,Global,Global/Do To Selected,13
+C0983,Global,Global/Do To Sel Latched,13
+C0984,Global,Global/Do To Sel One Time,13
+C0985,1082,1082/1083,7
+C0986,Project,Project/Create Mem Loc,13
+C0987,Project,Project/Edit Mem Loc,13
+C0988,Project,Project/Delete Mem Loc,13
+C0989,Project,Project/Memory Locations/<Mem Loc 1>,13
+C0990,Project,Project/Memory Locations/<Mem Loc 2>,13
+C0991,Project,Project/Memory Locations/<Mem Loc 3>,13
+C0992,Project,Project/Memory Locations/<Mem Loc 4>,13
+C0993,Project,Project/Memory Locations/<Mem Loc 5>,13
+C0994,Project,Project/Memory Locations/<Mem Loc 6>,13
+C0995,Project,Project/Memory Locations/<Mem Loc 7>,13
+C0996,Project,Project/Memory Locations/<Mem Loc 8>,13
+C0997,Project,Project/Memory Locations/<Mem Loc 9>,13
+C0998,Project,Project/Memory Locations/<Mem Loc 10>,13
+C0999,Project,Project/Memory Locations/<Mem Loc 11>,13
+C1000,Project,Project/Memory Locations/<Mem Loc 12>,13
+C1001,Project,Project/Memory Locations/<Mem Loc 13>,13
+C1002,Project,Project/Memory Locations/<Mem Loc 14>,13
+C1003,Project,Project/Memory Locations/<Mem Loc 15>,13
+C1004,Project,Project/Memory Locations/<Mem Loc 16>,13
+C1005,Project,Project/Memory Locations/<Mem Loc 17>,13
+C1006,Project,Project/Memory Locations/<Mem Loc 18>,13
+C1007,Project,Project/Memory Locations/<Mem Loc 19>,13
+C1008,Project,Project/Memory Locations/<Mem Loc 20>,13
+C1009,Project,Project/Memory Locations/<Mem Loc 21>,13
+C1010,Project,Project/Memory Locations/<Mem Loc 22>,13
+C1011,Project,Project/Memory Locations/<Mem Loc 23>,13
+C1012,Project,Project/Memory Locations/<Mem Loc 24>,13
+C1013,Project,Project/Memory Locations/<Mem Loc 25>,13
+C1014,Project,Project/Memory Locations/<Mem Loc 26>,13
+C1015,Project,Project/Memory Locations/<Mem Loc 27>,13
+C1016,Project,Project/Memory Locations/<Mem Loc 28>,13
+C1017,Project,Project/Memory Locations/<Mem Loc 29>,13
+C1018,Project,Project/Memory Locations/<Mem Loc 30>,13
+C1019,Project,Project/Memory Locations/<Mem Loc 31>,13
+C1020,Project,Project/Memory Locations/<Mem Loc 32>,13
+C1021,Project,Project/Memory Locations/<Mem Loc 33>,13
+C1022,Project,Project/Memory Locations/<Mem Loc 34>,13
+C1023,Project,Project/Memory Locations/<Mem Loc 35>,13
+C1024,Project,Project/Memory Locations/<Mem Loc 36>,13
+C1025,Project,Project/Memory Locations/<Mem Loc 37>,13
+C1026,Project,Project/Memory Locations/<Mem Loc 38>,13
+C1027,Project,Project/Memory Locations/<Mem Loc 39>,13
+C1028,Project,Project/Memory Locations/<Mem Loc 40>,13
+C1029,Project,Project/Memory Locations/<Mem Loc 41>,13
+C1030,Project,Project/Memory Locations/<Mem Loc 42>,13
+C1031,Project,Project/Memory Locations/<Mem Loc 43>,13
+C1032,Project,Project/Memory Locations/<Mem Loc 44>,13
+C1033,Project,Project/Memory Locations/<Mem Loc 45>,13
+C1034,Project,Project/Memory Locations/<Mem Loc 46>,13
+C1035,Project,Project/Memory Locations/<Mem Loc 47>,13
+C1036,Project,Project/Memory Locations/<Mem Loc 48>,13
+C1037,Project,Project/Memory Locations/<Mem Loc 49>,13
+C1038,Project,Project/Memory Locations/<Mem Loc 50>,13
+C1039,Project,Project/Memory Locations/<Mem Loc 51>,13
+C1040,Project,Project/Memory Locations/<Mem Loc 52>,13
+C1041,Project,Project/Memory Locations/<Mem Loc 53>,13
+C1042,Project,Project/Memory Locations/<Mem Loc 54>,13
+C1043,Project,Project/Memory Locations/<Mem Loc 55>,13
+C1044,Project,Project/Memory Locations/<Mem Loc 56>,13
+C1045,Project,Project/Memory Locations/<Mem Loc 57>,13
+C1046,Project,Project/Memory Locations/<Mem Loc 58>,13
+C1047,Project,Project/Memory Locations/<Mem Loc 59>,13
+C1048,Project,Project/Memory Locations/<Mem Loc 60>,13
+C1049,Project,Project/Memory Locations/<Mem Loc 61>,13
+C1050,Project,Project/Memory Locations/<Mem Loc 62>,13
+C1051,Project,Project/Memory Locations/<Mem Loc 63>,13
+C1052,Project,Project/Memory Locations/<Mem Loc 64>,13
+C1053,Project,Project/Memory Locations/<Mem Loc 65>,13
+C1054,Project,Project/Memory Locations/<Mem Loc 66>,13
+C1055,Project,Project/Memory Locations/<Mem Loc 67>,13
+C1056,Project,Project/Memory Locations/<Mem Loc 68>,13
+C1057,Project,Project/Memory Locations/<Mem Loc 69>,13
+C1058,Project,Project/Memory Locations/<Mem Loc 70>,13
+C1059,Project,Project/Memory Locations/<Mem Loc 71>,13
+C1060,Project,Project/Memory Locations/<Mem Loc 72>,13
+C1061,Project,Project/Memory Locations/<Mem Loc 73>,13
+C1062,Project,Project/Memory Locations/<Mem Loc 74>,13
+C1063,Project,Project/Memory Locations/<Mem Loc 75>,13
+C1064,Project,Project/Memory Locations/<Mem Loc 76>,13
+C1065,Project,Project/Memory Locations/<Mem Loc 77>,13
+C1066,Project,Project/Memory Locations/<Mem Loc 78>,13
+C1067,Project,Project/Memory Locations/<Mem Loc 79>,13
+C1068,Project,Project/Memory Locations/<Mem Loc 80>,13
+C1069,Project,Project/Memory Locations/<Mem Loc 81>,13
+C1070,Project,Project/Memory Locations/<Mem Loc 82>,13
+C1071,Project,Project/Memory Locations/<Mem Loc 83>,13
+C1072,Project,Project/Memory Locations/<Mem Loc 84>,13
+C1073,Project,Project/Memory Locations/<Mem Loc 85>,13
+C1074,Project,Project/Memory Locations/<Mem Loc 86>,13
+C1075,Project,Project/Memory Locations/<Mem Loc 87>,13
+C1076,Project,Project/Memory Locations/<Mem Loc 88>,13
+C1077,Project,Project/Memory Locations/<Mem Loc 89>,13
+C1078,Project,Project/Memory Locations/<Mem Loc 90>,13
+C1079,Project,Project/Memory Locations/<Mem Loc 91>,13
+C1080,Project,Project/Memory Locations/<Mem Loc 92>,13
+C1081,Project,Project/Memory Locations/<Mem Loc 93>,13
+C1082,Project,Project/Memory Locations/<Mem Loc 94>,13
+C1083,Project,Project/Memory Locations/<Mem Loc 95>,13
+C1084,Project,Project/Memory Locations/<Mem Loc 96>,13
+C1085,Project,Project/Memory Locations/<Mem Loc 97>,13
+C1086,Project,Project/Memory Locations/<Mem Loc 98>,13
+C1087,Project,Project/Memory Locations/<Mem Loc 99>,13
+C1088,Project,Project/Memory Locations/<Mem Loc 100>,13
+C1089,Project,Project/Memory Locations/<Mem Loc 101>,13
+C1090,Project,Project/Memory Locations/<Mem Loc 102>,13
+C1091,Project,Project/Memory Locations/<Mem Loc 103>,13
+C1092,Project,Project/Memory Locations/<Mem Loc 104>,13
+C1093,Project,Project/Memory Locations/<Mem Loc 105>,13
+C1094,Project,Project/Memory Locations/<Mem Loc 106>,13
+C1095,Project,Project/Memory Locations/<Mem Loc 107>,13
+C1096,Project,Project/Memory Locations/<Mem Loc 108>,13
+C1097,Project,Project/Memory Locations/<Mem Loc 109>,13
+C1098,Project,Project/Memory Locations/<Mem Loc 110>,13
+C1099,Project,Project/Memory Locations/<Mem Loc 111>,13
+C1100,Project,Project/Memory Locations/<Mem Loc 112>,13
+C1101,Project,Project/Memory Locations/<Mem Loc 113>,13
+C1102,Project,Project/Memory Locations/<Mem Loc 114>,13
+C1103,Project,Project/Memory Locations/<Mem Loc 115>,13
+C1104,Project,Project/Memory Locations/<Mem Loc 116>,13
+C1105,Project,Project/Memory Locations/<Mem Loc 117>,13
+C1106,Project,Project/Memory Locations/<Mem Loc 118>,13
+C1107,Project,Project/Memory Locations/<Mem Loc 119>,13
+C1108,Project,Project/Memory Locations/<Mem Loc 120>,13
+C1109,Project,Project/Memory Locations/<Mem Loc 121>,13
+C1110,Project,Project/Memory Locations/<Mem Loc 122>,13
+C1111,Project,Project/Memory Locations/<Mem Loc 123>,13
+C1112,Project,Project/Memory Locations/<Mem Loc 124>,13
+C1113,Project,Project/Memory Locations/<Mem Loc 125>,13
+C1114,Project,Project/Memory Locations/<Mem Loc 126>,13
+C1115,Project,Project/Memory Locations/<Mem Loc 127>,13
+C1116,Project,Project/Memory Locations/<Mem Loc 128>,13
+C1117,Project,Project/Memory Locations/<Mem Loc 129>,13
+C1118,Project,Project/Memory Locations/<Mem Loc 130>,13
+C1119,Project,Project/Memory Locations/<Mem Loc 131>,13
+C1120,Project,Project/Memory Locations/<Mem Loc 132>,13
+C1121,Project,Project/Memory Locations/<Mem Loc 133>,13
+C1122,Project,Project/Memory Locations/<Mem Loc 134>,13
+C1123,Project,Project/Memory Locations/<Mem Loc 135>,13
+C1124,Project,Project/Memory Locations/<Mem Loc 136>,13
+C1125,Project,Project/Memory Locations/<Mem Loc 137>,13
+C1126,Project,Project/Memory Locations/<Mem Loc 138>,13
+C1127,Project,Project/Memory Locations/<Mem Loc 139>,13
+C1128,Project,Project/Memory Locations/<Mem Loc 140>,13
+C1129,Project,Project/Memory Locations/<Mem Loc 141>,13
+C1130,Project,Project/Memory Locations/<Mem Loc 142>,13
+C1131,Project,Project/Memory Locations/<Mem Loc 143>,13
+C1132,Project,Project/Memory Locations/<Mem Loc 144>,13
+C1133,Project,Project/Memory Locations/<Mem Loc 145>,13
+C1134,Project,Project/Memory Locations/<Mem Loc 146>,13
+C1135,Project,Project/Memory Locations/<Mem Loc 147>,13
+C1136,Project,Project/Memory Locations/<Mem Loc 148>,13
+C1137,Project,Project/Memory Locations/<Mem Loc 149>,13
+C1138,Project,Project/Memory Locations/<Mem Loc 150>,13
+C1139,Project,Project/Memory Locations/<Mem Loc 151>,13
+C1140,Project,Project/Memory Locations/<Mem Loc 152>,13
+C1141,Project,Project/Memory Locations/<Mem Loc 153>,13
+C1142,Project,Project/Memory Locations/<Mem Loc 154>,13
+C1143,Project,Project/Memory Locations/<Mem Loc 155>,13
+C1144,Project,Project/Memory Locations/<Mem Loc 156>,13
+C1145,Project,Project/Memory Locations/<Mem Loc 157>,13
+C1146,Project,Project/Memory Locations/<Mem Loc 158>,13
+C1147,Project,Project/Memory Locations/<Mem Loc 159>,13
+C1148,Project,Project/Memory Locations/<Mem Loc 160>,13
+C1149,Project,Project/Memory Locations/<Mem Loc 161>,13
+C1150,Project,Project/Memory Locations/<Mem Loc 162>,13
+C1151,Project,Project/Memory Locations/<Mem Loc 163>,13
+C1152,Project,Project/Memory Locations/<Mem Loc 164>,13
+C1153,Project,Project/Memory Locations/<Mem Loc 165>,13
+C1154,Project,Project/Memory Locations/<Mem Loc 166>,13
+C1155,Project,Project/Memory Locations/<Mem Loc 167>,13
+C1156,Project,Project/Memory Locations/<Mem Loc 168>,13
+C1157,Project,Project/Memory Locations/<Mem Loc 169>,13
+C1158,Project,Project/Memory Locations/<Mem Loc 170>,13
+C1159,Project,Project/Memory Locations/<Mem Loc 171>,13
+C1160,Project,Project/Memory Locations/<Mem Loc 172>,13
+C1161,Project,Project/Memory Locations/<Mem Loc 173>,13
+C1162,Project,Project/Memory Locations/<Mem Loc 174>,13
+C1163,Project,Project/Memory Locations/<Mem Loc 175>,13
+C1164,Project,Project/Memory Locations/<Mem Loc 176>,13
+C1165,Project,Project/Memory Locations/<Mem Loc 177>,13
+C1166,Project,Project/Memory Locations/<Mem Loc 178>,13
+C1167,Project,Project/Memory Locations/<Mem Loc 179>,13
+C1168,Project,Project/Memory Locations/<Mem Loc 180>,13
+C1169,Project,Project/Memory Locations/<Mem Loc 181>,13
+C1170,Project,Project/Memory Locations/<Mem Loc 182>,13
+C1171,Project,Project/Memory Locations/<Mem Loc 183>,13
+C1172,Project,Project/Memory Locations/<Mem Loc 184>,13
+C1173,Project,Project/Memory Locations/<Mem Loc 185>,13
+C1174,Project,Project/Memory Locations/<Mem Loc 186>,13
+C1175,Project,Project/Memory Locations/<Mem Loc 187>,13
+C1176,Project,Project/Memory Locations/<Mem Loc 188>,13
+C1177,Project,Project/Memory Locations/<Mem Loc 189>,13
+C1178,Project,Project/Memory Locations/<Mem Loc 190>,13
+C1179,Project,Project/Memory Locations/<Mem Loc 191>,13
+C1180,Project,Project/Memory Locations/<Mem Loc 192>,13
+C1181,Project,Project/Memory Locations/<Mem Loc 193>,13
+C1182,Project,Project/Memory Locations/<Mem Loc 194>,13
+C1183,Project,Project/Memory Locations/<Mem Loc 195>,13
+C1184,Project,Project/Memory Locations/<Mem Loc 196>,13
+C1185,Project,Project/Memory Locations/<Mem Loc 197>,13
+C1186,Project,Project/Memory Locations/<Mem Loc 198>,13
+C1187,Project,Project/Memory Locations/<Mem Loc 199>,13
+C1188,Project,Project/Memory Locations/<Mem Loc 200>,13
+C1189,1289,1289/1290,13
+C1190,1289,1289/1291,13
+C1191,1289,1289/1292,13
+C1192,1289,1289/1293,13
+C1193,1289,1289/1294,13
+C1194,1289,1289/1295,13
+C1195,1289,1289/1296,13
+C1196,1289,1289/1297,13
+C1197,1289,1289/1298,13
+C1198,1289,1289/1299,13
+C1199,1289,1289/1300,13
+C1200,1289,1289/1301,13
+C1201,1289,1289/1302,13
+C1202,1289,1289/1303,13
+C1203,1289,1289/1304,13
+C1204,1289,1289/1305,13
+C1205,1289,1289/1306,13
+C1206,1289,1289/1307,13
+C1207,1289,1289/1308,13
+C1208,1289,1289/1309,13
+C1209,1289,1289/1310,13
+C1210,1289,1289/1311,13
+C1211,1289,1289/1312,13

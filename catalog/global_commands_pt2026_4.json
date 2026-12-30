@@ -1,0 +1,7300 @@
+{
+  "schema_version": "1.0",
+  "pro_tools_version": "2026.4",
+  "total_commands": 1211,
+  "categories": {
+    "1082": 1,
+    "1289": 23,
+    "Automation": 96,
+    "Clip Menu": 26,
+    "Edit Menu": 71,
+    "Editing": 84,
+    "Event Menu": 31,
+    "File Menu": 40,
+    "Global": 11,
+    "Groups": 115,
+    "LeftEditControl": 13,
+    "Mixing": 2,
+    "Navigation": 58,
+    "OS Modifiers": 4,
+    "Options Menu": 42,
+    "Preferences": 53,
+    "Project": 203,
+    "RightEditControl": 13,
+    "Rulers": 4,
+    "Setup Menu": 18,
+    "Track Menu": 27,
+    "Transport": 56,
+    "View Menu": 90,
+    "Window Menu": 130
+  },
+  "note": "Command handles are assigned dynamically per Pro Tools session; resolve handles by enumerating the command tree at runtime and matching on path.",
+  "commands": [
+    {
+      "id": "C0001",
+      "category": "File Menu",
+      "path": "File Menu/New Session",
+      "control_type": 13
+    },
+    {
+      "id": "C0002",
+      "category": "File Menu",
+      "path": "File Menu/Open Session",
+      "control_type": 13
+    },
+    {
+      "id": "C0003",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 1",
+      "control_type": 13
+    },
+    {
+      "id": "C0004",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 2",
+      "control_type": 13
+    },
+    {
+      "id": "C0005",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 3",
+      "control_type": 13
+    },
+    {
+      "id": "C0006",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 4",
+      "control_type": 13
+    },
+    {
+      "id": "C0007",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 5",
+      "control_type": 13
+    },
+    {
+      "id": "C0008",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 6",
+      "control_type": 13
+    },
+    {
+      "id": "C0009",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 7",
+      "control_type": 13
+    },
+    {
+      "id": "C0010",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 8",
+      "control_type": 13
+    },
+    {
+      "id": "C0011",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 9",
+      "control_type": 13
+    },
+    {
+      "id": "C0012",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 10",
+      "control_type": 13
+    },
+    {
+      "id": "C0013",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Recent Session 11",
+      "control_type": 13
+    },
+    {
+      "id": "C0014",
+      "category": "File Menu",
+      "path": "File Menu/Open Recent/Clear Recent Sessions",
+      "control_type": 13
+    },
+    {
+      "id": "C0015",
+      "category": "File Menu",
+      "path": "File Menu/Close Session",
+      "control_type": 13
+    },
+    {
+      "id": "C0016",
+      "category": "File Menu",
+      "path": "File Menu/Save",
+      "control_type": 13
+    },
+    {
+      "id": "C0017",
+      "category": "File Menu",
+      "path": "File Menu/Save As",
+      "control_type": 13
+    },
+    {
+      "id": "C0018",
+      "category": "File Menu",
+      "path": "File Menu/Save Copy In",
+      "control_type": 13
+    },
+    {
+      "id": "C0019",
+      "category": "File Menu",
+      "path": "File Menu/Save As Template",
+      "control_type": 13
+    },
+    {
+      "id": "C0020",
+      "category": "File Menu",
+      "path": "File Menu/Revert",
+      "control_type": 13
+    },
+    {
+      "id": "C0021",
+      "category": "File Menu",
+      "path": "File Menu/Send via DigiDelivery",
+      "control_type": 13
+    },
+    {
+      "id": "C0022",
+      "category": "File Menu",
+      "path": "File Menu/Send to Sibelius",
+      "control_type": 13
+    },
+    {
+      "id": "C0023",
+      "category": "File Menu",
+      "path": "File Menu/Bounce/Bounce to Disk",
+      "control_type": 13
+    },
+    {
+      "id": "C0024",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import Session Data",
+      "control_type": 13
+    },
+    {
+      "id": "C0025",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import Audio",
+      "control_type": 13
+    },
+    {
+      "id": "C0026",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import MIDI",
+      "control_type": 13
+    },
+    {
+      "id": "C0027",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import Video",
+      "control_type": 13
+    },
+    {
+      "id": "C0028",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import Clip Groups",
+      "control_type": 13
+    },
+    {
+      "id": "C0029",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import VENUE Channel Names as Track Names",
+      "control_type": 13
+    },
+    {
+      "id": "C0030",
+      "category": "File Menu",
+      "path": "File Menu/Import/Import Sequence From Interplay",
+      "control_type": 13
+    },
+    {
+      "id": "C0031",
+      "category": "File Menu",
+      "path": "File Menu/Export/Export Selected Tracks as AAF/OMF",
+      "control_type": 13
+    },
+    {
+      "id": "C0032",
+      "category": "File Menu",
+      "path": "File Menu/Export/Export Selected Tracks as New Session",
+      "control_type": 13
+    },
+    {
+      "id": "C0033",
+      "category": "File Menu",
+      "path": "File Menu/Export/Export Selected Tracks to Interplay",
+      "control_type": 13
+    },
+    {
+      "id": "C0034",
+      "category": "File Menu",
+      "path": "File Menu/Export/Export MIDI",
+      "control_type": 13
+    },
+    {
+      "id": "C0035",
+      "category": "File Menu",
+      "path": "File Menu/Export/Export Sibelius",
+      "control_type": 13
+    },
+    {
+      "id": "C0036",
+      "category": "File Menu",
+      "path": "File Menu/Export/Export Session Info as Text",
+      "control_type": 13
+    },
+    {
+      "id": "C0037",
+      "category": "File Menu",
+      "path": "File Menu/Get Info",
+      "control_type": 13
+    },
+    {
+      "id": "C0038",
+      "category": "File Menu",
+      "path": "File Menu/Score Setup",
+      "control_type": 13
+    },
+    {
+      "id": "C0039",
+      "category": "File Menu",
+      "path": "File Menu/Print Score",
+      "control_type": 13
+    },
+    {
+      "id": "C0040",
+      "category": "File Menu",
+      "path": "File Menu/Quit",
+      "control_type": 13
+    },
+    {
+      "id": "C0041",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Undo",
+      "control_type": 13
+    },
+    {
+      "id": "C0042",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Redo",
+      "control_type": 13
+    },
+    {
+      "id": "C0043",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Restore Last Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0044",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Cut",
+      "control_type": 13
+    },
+    {
+      "id": "C0045",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy",
+      "control_type": 13
+    },
+    {
+      "id": "C0046",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Paste",
+      "control_type": 13
+    },
+    {
+      "id": "C0047",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Clear",
+      "control_type": 13
+    },
+    {
+      "id": "C0048",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Clear And Send To New Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0049",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy To Target Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0050",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Move To Target Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0051",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Cut Special/Cut Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0052",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Cut Special/Cut All Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0053",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Cut Special/Cut Pan Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0054",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Cut Special/Cut Plug-In Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0055",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Special/Copy Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0056",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Special/Copy All Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0057",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Special/Copy Pan Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0058",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Special/Copy Plug-In Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0059",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Paste Special/Merge MIDI",
+      "control_type": 13
+    },
+    {
+      "id": "C0060",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Paste Special/Merge Markers",
+      "control_type": 13
+    },
+    {
+      "id": "C0061",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Paste Special/Repeat to Fill Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0062",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Paste Special/Paste to Current Automation Type",
+      "control_type": 13
+    },
+    {
+      "id": "C0063",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Clear Special/Clear Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0064",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Clear Special/Clear All Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0065",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Clear Special/Clear Pan Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0066",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Clear Special/Clear Plug-In Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0067",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Select All",
+      "control_type": 13
+    },
+    {
+      "id": "C0068",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Selection/Change Timeline to Match Edit Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0069",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Selection/Change Edit to Match Timeline Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0070",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Selection/Play Edit Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0071",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Selection/Play Timeline Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0072",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Duplicate",
+      "control_type": 13
+    },
+    {
+      "id": "C0073",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Repeat",
+      "control_type": 13
+    },
+    {
+      "id": "C0074",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Shift Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0075",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Insert Silence",
+      "control_type": 13
+    },
+    {
+      "id": "C0076",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Snap to/Snap to Next",
+      "control_type": 13
+    },
+    {
+      "id": "C0077",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Snap to/Snap to Previous",
+      "control_type": 13
+    },
+    {
+      "id": "C0078",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Trim Clip/Trim Clip to Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0079",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Trim Clip/Trim Clip Start to Insertion",
+      "control_type": 13
+    },
+    {
+      "id": "C0080",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Trim Clip/Trim Clip End to Insertion",
+      "control_type": 13
+    },
+    {
+      "id": "C0081",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Trim Clip/Trim Clip Start to Fill Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0082",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Trim Clip/Trim Clip End to Fill Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0083",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Trim Clip/Trim Clip to Fill Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0084",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Separate Clip/Separate Clip at Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0085",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Separate Clip/Separate Clip on Grid",
+      "control_type": 13
+    },
+    {
+      "id": "C0086",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Separate Clip/Separate Clip at Transients",
+      "control_type": 13
+    },
+    {
+      "id": "C0087",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Heal Separation",
+      "control_type": 13
+    },
+    {
+      "id": "C0088",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Consolidate Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0089",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Mute/Unmute Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0090",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Selection to/Copy Selection to Main Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0091",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Selection to/Copy Selection to New Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0092",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Copy Selection to/Copy Selection to Duplicate Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0093",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Strip Silence",
+      "control_type": 13
+    },
+    {
+      "id": "C0094",
+      "category": "Edit Menu",
+      "path": "Edit Menu/TCE Edit to Timeline Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0095",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Copy to Send",
+      "control_type": 13
+    },
+    {
+      "id": "C0096",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Thin",
+      "control_type": 13
+    },
+    {
+      "id": "C0097",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Thin All",
+      "control_type": 13
+    },
+    {
+      "id": "C0098",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Convert Clip Gain to Volume Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0099",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Coalesce Clip Gain to Volume Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0100",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Convert Volume Automation to Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0101",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Coalesce Volume Automation to Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0102",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Write to Current",
+      "control_type": 13
+    },
+    {
+      "id": "C0103",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Write to All Enabled",
+      "control_type": 13
+    },
+    {
+      "id": "C0104",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Trim to Current",
+      "control_type": 13
+    },
+    {
+      "id": "C0105",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Trim to All Enabled",
+      "control_type": 13
+    },
+    {
+      "id": "C0106",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Glide to Current",
+      "control_type": 13
+    },
+    {
+      "id": "C0107",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Automation/Glide to All Enabled",
+      "control_type": 13
+    },
+    {
+      "id": "C0108",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Fades/Create Fades",
+      "control_type": 13
+    },
+    {
+      "id": "C0109",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Fades/Delete Fades",
+      "control_type": 13
+    },
+    {
+      "id": "C0110",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Fades/Fade to Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0111",
+      "category": "Edit Menu",
+      "path": "Edit Menu/Fades/Fade to End",
+      "control_type": 13
+    },
+    {
+      "id": "C0112",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Mic Preamps",
+      "control_type": 13
+    },
+    {
+      "id": "C0113",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Instrument",
+      "control_type": 13
+    },
+    {
+      "id": "C0114",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Inserts A-E",
+      "control_type": 13
+    },
+    {
+      "id": "C0115",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Inserts F-J",
+      "control_type": 13
+    },
+    {
+      "id": "C0116",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Sends A-E",
+      "control_type": 13
+    },
+    {
+      "id": "C0117",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Sends F-J",
+      "control_type": 13
+    },
+    {
+      "id": "C0118",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/EQ Curve",
+      "control_type": 13
+    },
+    {
+      "id": "C0119",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Meters and Faders",
+      "control_type": 13
+    },
+    {
+      "id": "C0120",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/I|O",
+      "control_type": 13
+    },
+    {
+      "id": "C0121",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Object",
+      "control_type": 13
+    },
+    {
+      "id": "C0122",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Delay Compensation",
+      "control_type": 13
+    },
+    {
+      "id": "C0123",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Track Color",
+      "control_type": 13
+    },
+    {
+      "id": "C0124",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Comments",
+      "control_type": 13
+    },
+    {
+      "id": "C0125",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/All",
+      "control_type": 13
+    },
+    {
+      "id": "C0126",
+      "category": "View Menu",
+      "path": "View Menu/Mix Window Views/Minimal",
+      "control_type": 13
+    },
+    {
+      "id": "C0127",
+      "category": "View Menu",
+      "path": "View Menu/Narrow Mix",
+      "control_type": 13
+    },
+    {
+      "id": "C0128",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Comments",
+      "control_type": 13
+    },
+    {
+      "id": "C0129",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Mic Preamps",
+      "control_type": 13
+    },
+    {
+      "id": "C0130",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Instrument",
+      "control_type": 13
+    },
+    {
+      "id": "C0131",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Inserts A-E",
+      "control_type": 13
+    },
+    {
+      "id": "C0132",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Inserts F-J",
+      "control_type": 13
+    },
+    {
+      "id": "C0133",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Sends A-E",
+      "control_type": 13
+    },
+    {
+      "id": "C0134",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Sends F-J",
+      "control_type": 13
+    },
+    {
+      "id": "C0135",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/I/O",
+      "control_type": 13
+    },
+    {
+      "id": "C0136",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Real-Time Properties",
+      "control_type": 13
+    },
+    {
+      "id": "C0137",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Track Color",
+      "control_type": 13
+    },
+    {
+      "id": "C0138",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/All",
+      "control_type": 13
+    },
+    {
+      "id": "C0139",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Minimal",
+      "control_type": 13
+    },
+    {
+      "id": "C0140",
+      "category": "View Menu",
+      "path": "View Menu/Edit Window Views/Pinned Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0141",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Bars|Beats",
+      "control_type": 13
+    },
+    {
+      "id": "C0142",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Minutes:Seconds",
+      "control_type": 13
+    },
+    {
+      "id": "C0143",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Timecode",
+      "control_type": 13
+    },
+    {
+      "id": "C0144",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Timecode 2",
+      "control_type": 13
+    },
+    {
+      "id": "C0145",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Feet+Frames",
+      "control_type": 13
+    },
+    {
+      "id": "C0146",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Samples",
+      "control_type": 13
+    },
+    {
+      "id": "C0147",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Markers",
+      "control_type": 13
+    },
+    {
+      "id": "C0148",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Tempo",
+      "control_type": 13
+    },
+    {
+      "id": "C0149",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Tempo Editor",
+      "control_type": 13
+    },
+    {
+      "id": "C0150",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Meter",
+      "control_type": 13
+    },
+    {
+      "id": "C0151",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Key Signature",
+      "control_type": 13
+    },
+    {
+      "id": "C0152",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Key Signature Staff",
+      "control_type": 13
+    },
+    {
+      "id": "C0153",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Chord Symbols",
+      "control_type": 13
+    },
+    {
+      "id": "C0154",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/All",
+      "control_type": 13
+    },
+    {
+      "id": "C0155",
+      "category": "View Menu",
+      "path": "View Menu/Rulers/Minimal",
+      "control_type": 13
+    },
+    {
+      "id": "C0156",
+      "category": "View Menu",
+      "path": "View Menu/Other Displays/Universe",
+      "control_type": 13
+    },
+    {
+      "id": "C0157",
+      "category": "View Menu",
+      "path": "View Menu/Other Displays/Track List",
+      "control_type": 13
+    },
+    {
+      "id": "C0158",
+      "category": "View Menu",
+      "path": "View Menu/Other Displays/Clips List",
+      "control_type": 13
+    },
+    {
+      "id": "C0159",
+      "category": "View Menu",
+      "path": "View Menu/Other Displays/MIDI Editor",
+      "control_type": 13
+    },
+    {
+      "id": "C0160",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Sync Point",
+      "control_type": 13
+    },
+    {
+      "id": "C0161",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Processing State",
+      "control_type": 13
+    },
+    {
+      "id": "C0162",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Name",
+      "control_type": 13
+    },
+    {
+      "id": "C0163",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Channel Name",
+      "control_type": 13
+    },
+    {
+      "id": "C0164",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Scene And Take",
+      "control_type": 13
+    },
+    {
+      "id": "C0165",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Rating",
+      "control_type": 13
+    },
+    {
+      "id": "C0166",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Overlap",
+      "control_type": 13
+    },
+    {
+      "id": "C0167",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Clip Gain Line",
+      "control_type": 13
+    },
+    {
+      "id": "C0168",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Clip Gain Info",
+      "control_type": 13
+    },
+    {
+      "id": "C0169",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Current Time",
+      "control_type": 13
+    },
+    {
+      "id": "C0170",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Original Time Stamp",
+      "control_type": 13
+    },
+    {
+      "id": "C0171",
+      "category": "View Menu",
+      "path": "View Menu/Clip/User Time Stamp",
+      "control_type": 13
+    },
+    {
+      "id": "C0172",
+      "category": "View Menu",
+      "path": "View Menu/Clip/No Time",
+      "control_type": 13
+    },
+    {
+      "id": "C0173",
+      "category": "View Menu",
+      "path": "View Menu/Clip/Display on All Channels",
+      "control_type": 13
+    },
+    {
+      "id": "C0174",
+      "category": "View Menu",
+      "path": "View Menu/Waveforms/Peak",
+      "control_type": 13
+    },
+    {
+      "id": "C0175",
+      "category": "View Menu",
+      "path": "View Menu/Waveforms/Power",
+      "control_type": 13
+    },
+    {
+      "id": "C0176",
+      "category": "View Menu",
+      "path": "View Menu/Waveforms/Rectified",
+      "control_type": 13
+    },
+    {
+      "id": "C0177",
+      "category": "View Menu",
+      "path": "View Menu/Waveforms/Outlines",
+      "control_type": 13
+    },
+    {
+      "id": "C0178",
+      "category": "View Menu",
+      "path": "View Menu/Automation/Trim Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0179",
+      "category": "View Menu",
+      "path": "View Menu/Automation/Composite Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0180",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/All Sends",
+      "control_type": 13
+    },
+    {
+      "id": "C0181",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/No Sends",
+      "control_type": 13
+    },
+    {
+      "id": "C0182",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send A",
+      "control_type": 13
+    },
+    {
+      "id": "C0183",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send B",
+      "control_type": 13
+    },
+    {
+      "id": "C0184",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send C",
+      "control_type": 13
+    },
+    {
+      "id": "C0185",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send D",
+      "control_type": 13
+    },
+    {
+      "id": "C0186",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send E",
+      "control_type": 13
+    },
+    {
+      "id": "C0187",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send F",
+      "control_type": 13
+    },
+    {
+      "id": "C0188",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send G",
+      "control_type": 13
+    },
+    {
+      "id": "C0189",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send H",
+      "control_type": 13
+    },
+    {
+      "id": "C0190",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send I",
+      "control_type": 13
+    },
+    {
+      "id": "C0191",
+      "category": "View Menu",
+      "path": "View Menu/Expanded Sends/Send J",
+      "control_type": 13
+    },
+    {
+      "id": "C0192",
+      "category": "View Menu",
+      "path": "View Menu/Track Number",
+      "control_type": 13
+    },
+    {
+      "id": "C0193",
+      "category": "View Menu",
+      "path": "View Menu/Transport/Counters",
+      "control_type": 13
+    },
+    {
+      "id": "C0194",
+      "category": "View Menu",
+      "path": "View Menu/Transport/MIDI Controls",
+      "control_type": 13
+    },
+    {
+      "id": "C0195",
+      "category": "View Menu",
+      "path": "View Menu/Transport/Synchronization",
+      "control_type": 13
+    },
+    {
+      "id": "C0196",
+      "category": "View Menu",
+      "path": "View Menu/Transport/Expanded",
+      "control_type": 13
+    },
+    {
+      "id": "C0197",
+      "category": "View Menu",
+      "path": "View Menu/Main Counter/Bars|Beats",
+      "control_type": 13
+    },
+    {
+      "id": "C0198",
+      "category": "View Menu",
+      "path": "View Menu/Main Counter/Minutes:Seconds",
+      "control_type": 13
+    },
+    {
+      "id": "C0199",
+      "category": "View Menu",
+      "path": "View Menu/Main Counter/Timecode",
+      "control_type": 13
+    },
+    {
+      "id": "C0200",
+      "category": "View Menu",
+      "path": "View Menu/Main Counter/Feet+Frames",
+      "control_type": 13
+    },
+    {
+      "id": "C0201",
+      "category": "View Menu",
+      "path": "View Menu/Main Counter/Samples",
+      "control_type": 13
+    },
+    {
+      "id": "C0202",
+      "category": "Track Menu",
+      "path": "Track Menu/New Track",
+      "control_type": 13
+    },
+    {
+      "id": "C0203",
+      "category": "Track Menu",
+      "path": "Track Menu/Duplicate Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0204",
+      "category": "Track Menu",
+      "path": "Track Menu/Split into Mono",
+      "control_type": 13
+    },
+    {
+      "id": "C0205",
+      "category": "Track Menu",
+      "path": "Track Menu/Make Tracks Active/Inactive",
+      "control_type": 13
+    },
+    {
+      "id": "C0206",
+      "category": "Track Menu",
+      "path": "Track Menu/Delete Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0207",
+      "category": "Track Menu",
+      "path": "Track Menu/Write MIDI Real-Time Properties",
+      "control_type": 13
+    },
+    {
+      "id": "C0208",
+      "category": "Track Menu",
+      "path": "Track Menu/Set Record Tracks to Input Only",
+      "control_type": 13
+    },
+    {
+      "id": "C0209",
+      "category": "Track Menu",
+      "path": "Track Menu/Scroll to Track",
+      "control_type": 13
+    },
+    {
+      "id": "C0210",
+      "category": "Track Menu",
+      "path": "Track Menu/Clear Clip Indicators",
+      "control_type": 13
+    },
+    {
+      "id": "C0211",
+      "category": "Track Menu",
+      "path": "Track Menu/Coalesce Trim Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0212",
+      "category": "Track Menu",
+      "path": "Track Menu/Coalesce VCA Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0213",
+      "category": "Track Menu",
+      "path": "Track Menu/Clear Trim Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0214",
+      "category": "Track Menu",
+      "path": "Track Menu/Create Click Track",
+      "control_type": 13
+    },
+    {
+      "id": "C0215",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass All Inserts",
+      "control_type": 13
+    },
+    {
+      "id": "C0216",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass Inserts A-E",
+      "control_type": 13
+    },
+    {
+      "id": "C0217",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass Inserts F-J",
+      "control_type": 13
+    },
+    {
+      "id": "C0218",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass All EQ",
+      "control_type": 13
+    },
+    {
+      "id": "C0219",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass All Dynamics",
+      "control_type": 13
+    },
+    {
+      "id": "C0220",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass All Reverb",
+      "control_type": 13
+    },
+    {
+      "id": "C0221",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass All Delay",
+      "control_type": 13
+    },
+    {
+      "id": "C0222",
+      "category": "Track Menu",
+      "path": "Track Menu/Bypass All Modulation",
+      "control_type": 13
+    },
+    {
+      "id": "C0223",
+      "category": "Track Menu",
+      "path": "Track Menu/Mute All Sends",
+      "control_type": 13
+    },
+    {
+      "id": "C0224",
+      "category": "Track Menu",
+      "path": "Track Menu/Mute Sends A-E",
+      "control_type": 13
+    },
+    {
+      "id": "C0225",
+      "category": "Track Menu",
+      "path": "Track Menu/Mute Sends F-J",
+      "control_type": 13
+    },
+    {
+      "id": "C0226",
+      "category": "Track Menu",
+      "path": "Track Menu/Commit Track",
+      "control_type": 13
+    },
+    {
+      "id": "C0227",
+      "category": "Track Menu",
+      "path": "Track Menu/Bounce Track",
+      "control_type": 13
+    },
+    {
+      "id": "C0228",
+      "category": "Track Menu",
+      "path": "Track Menu/Freeze Track",
+      "control_type": 13
+    },
+    {
+      "id": "C0229",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Edit Lock/Unlock",
+      "control_type": 13
+    },
+    {
+      "id": "C0230",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Time Lock/Unlock",
+      "control_type": 13
+    },
+    {
+      "id": "C0231",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Send to Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0232",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Bring to Front",
+      "control_type": 13
+    },
+    {
+      "id": "C0233",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rating/None",
+      "control_type": 13
+    },
+    {
+      "id": "C0234",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rating/1",
+      "control_type": 13
+    },
+    {
+      "id": "C0235",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rating/2",
+      "control_type": 13
+    },
+    {
+      "id": "C0236",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rating/3",
+      "control_type": 13
+    },
+    {
+      "id": "C0237",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rating/4",
+      "control_type": 13
+    },
+    {
+      "id": "C0238",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rating/5",
+      "control_type": 13
+    },
+    {
+      "id": "C0239",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Group Clips",
+      "control_type": 13
+    },
+    {
+      "id": "C0240",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Ungroup Clips",
+      "control_type": 13
+    },
+    {
+      "id": "C0241",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Ungroup All Clips",
+      "control_type": 13
+    },
+    {
+      "id": "C0242",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Regroup Clips",
+      "control_type": 13
+    },
+    {
+      "id": "C0243",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Loop Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0244",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Unloop Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0245",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Capture Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0246",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Rename Clips",
+      "control_type": 13
+    },
+    {
+      "id": "C0247",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Identify/Remove Sync Point",
+      "control_type": 13
+    },
+    {
+      "id": "C0248",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Quantize to Grid",
+      "control_type": 13
+    },
+    {
+      "id": "C0249",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Clip Gain/Bypass Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0250",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Clip Gain/Render Clip Gain",
+      "control_type": 13
+    },
+    {
+      "id": "C0251",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Elastic Properties",
+      "control_type": 13
+    },
+    {
+      "id": "C0252",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Conform to Tempo",
+      "control_type": 13
+    },
+    {
+      "id": "C0253",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Remove Warp",
+      "control_type": 13
+    },
+    {
+      "id": "C0254",
+      "category": "Clip Menu",
+      "path": "Clip Menu/Remove Pitch Shift",
+      "control_type": 13
+    },
+    {
+      "id": "C0255",
+      "category": "Event Menu",
+      "path": "Event Menu/Time Operations/Time Operations Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0256",
+      "category": "Event Menu",
+      "path": "Event Menu/Time Operations/Change Meter",
+      "control_type": 13
+    },
+    {
+      "id": "C0257",
+      "category": "Event Menu",
+      "path": "Event Menu/Time Operations/Insert Time",
+      "control_type": 13
+    },
+    {
+      "id": "C0258",
+      "category": "Event Menu",
+      "path": "Event Menu/Time Operations/Cut Time",
+      "control_type": 13
+    },
+    {
+      "id": "C0259",
+      "category": "Event Menu",
+      "path": "Event Menu/Time Operations/Move Song Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0260",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/Tempo Operations Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0261",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/Constant",
+      "control_type": 13
+    },
+    {
+      "id": "C0262",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/Linear",
+      "control_type": 13
+    },
+    {
+      "id": "C0263",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/Parabolic",
+      "control_type": 13
+    },
+    {
+      "id": "C0264",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/S-Curve",
+      "control_type": 13
+    },
+    {
+      "id": "C0265",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/Scale",
+      "control_type": 13
+    },
+    {
+      "id": "C0266",
+      "category": "Event Menu",
+      "path": "Event Menu/Tempo Operations/Stretch",
+      "control_type": 13
+    },
+    {
+      "id": "C0267",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Event Operations Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0268",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Quantize",
+      "control_type": 13
+    },
+    {
+      "id": "C0269",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Change Velocity",
+      "control_type": 13
+    },
+    {
+      "id": "C0270",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Change Duration",
+      "control_type": 13
+    },
+    {
+      "id": "C0271",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Transpose",
+      "control_type": 13
+    },
+    {
+      "id": "C0272",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Select/Split Notes",
+      "control_type": 13
+    },
+    {
+      "id": "C0273",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Input Quantize",
+      "control_type": 13
+    },
+    {
+      "id": "C0274",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Step Input",
+      "control_type": 13
+    },
+    {
+      "id": "C0275",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Restore Performance",
+      "control_type": 13
+    },
+    {
+      "id": "C0276",
+      "category": "Event Menu",
+      "path": "Event Menu/Event Operations/Flatten Performance",
+      "control_type": 13
+    },
+    {
+      "id": "C0277",
+      "category": "Event Menu",
+      "path": "Event Menu/MIDI Track Offsets",
+      "control_type": 13
+    },
+    {
+      "id": "C0278",
+      "category": "Event Menu",
+      "path": "Event Menu/MIDI Real-Time Properties",
+      "control_type": 13
+    },
+    {
+      "id": "C0279",
+      "category": "Event Menu",
+      "path": "Event Menu/Remove Duplicate Notes",
+      "control_type": 13
+    },
+    {
+      "id": "C0280",
+      "category": "Event Menu",
+      "path": "Event Menu/Add Key Change",
+      "control_type": 13
+    },
+    {
+      "id": "C0281",
+      "category": "Event Menu",
+      "path": "Event Menu/Beat Detective",
+      "control_type": 13
+    },
+    {
+      "id": "C0282",
+      "category": "Event Menu",
+      "path": "Event Menu/Identify Beat",
+      "control_type": 13
+    },
+    {
+      "id": "C0283",
+      "category": "Event Menu",
+      "path": "Event Menu/Renumber Bars",
+      "control_type": 13
+    },
+    {
+      "id": "C0284",
+      "category": "Event Menu",
+      "path": "Event Menu/All MIDI Notes Off",
+      "control_type": 13
+    },
+    {
+      "id": "C0285",
+      "category": "Event Menu",
+      "path": "Event Menu/Capture MIDI performance",
+      "control_type": 13
+    },
+    {
+      "id": "C0286",
+      "category": "Options Menu",
+      "path": "Options Menu/Destructive Record",
+      "control_type": 13
+    },
+    {
+      "id": "C0287",
+      "category": "Options Menu",
+      "path": "Options Menu/Loop Record",
+      "control_type": 13
+    },
+    {
+      "id": "C0288",
+      "category": "Options Menu",
+      "path": "Options Menu/Quick Punch",
+      "control_type": 13
+    },
+    {
+      "id": "C0289",
+      "category": "Options Menu",
+      "path": "Options Menu/Track Punch",
+      "control_type": 13
+    },
+    {
+      "id": "C0290",
+      "category": "Options Menu",
+      "path": "Options Menu/Destructive Punch",
+      "control_type": 13
+    },
+    {
+      "id": "C0291",
+      "category": "Options Menu",
+      "path": "Options Menu/Prepare DPE Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0292",
+      "category": "Options Menu",
+      "path": "Options Menu/Transport Online",
+      "control_type": 13
+    },
+    {
+      "id": "C0293",
+      "category": "Options Menu",
+      "path": "Options Menu/Video Track Online",
+      "control_type": 13
+    },
+    {
+      "id": "C0294",
+      "category": "Options Menu",
+      "path": "Options Menu/Video out FireWire",
+      "control_type": 13
+    },
+    {
+      "id": "C0295",
+      "category": "Options Menu",
+      "path": "Options Menu/Video out PCIe",
+      "control_type": 13
+    },
+    {
+      "id": "C0296",
+      "category": "Options Menu",
+      "path": "Options Menu/Scrub in Video Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0297",
+      "category": "Options Menu",
+      "path": "Options Menu/Pre/Post-Roll",
+      "control_type": 13
+    },
+    {
+      "id": "C0298",
+      "category": "Options Menu",
+      "path": "Options Menu/Loop Playback",
+      "control_type": 13
+    },
+    {
+      "id": "C0299",
+      "category": "Options Menu",
+      "path": "Options Menu/Dynamic Transport",
+      "control_type": 13
+    },
+    {
+      "id": "C0300",
+      "category": "Options Menu",
+      "path": "Options Menu/Edit Window Scrolling/No Scrolling",
+      "control_type": 13
+    },
+    {
+      "id": "C0301",
+      "category": "Options Menu",
+      "path": "Options Menu/Edit Window Scrolling/After Playback",
+      "control_type": 13
+    },
+    {
+      "id": "C0302",
+      "category": "Options Menu",
+      "path": "Options Menu/Edit Window Scrolling/Page",
+      "control_type": 13
+    },
+    {
+      "id": "C0303",
+      "category": "Options Menu",
+      "path": "Options Menu/Edit Window Scrolling/Continuous",
+      "control_type": 13
+    },
+    {
+      "id": "C0304",
+      "category": "Options Menu",
+      "path": "Options Menu/Edit Window Scrolling/Center Playhead",
+      "control_type": 13
+    },
+    {
+      "id": "C0305",
+      "category": "Options Menu",
+      "path": "Options Menu/Link Timeline and Edit Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0306",
+      "category": "Options Menu",
+      "path": "Options Menu/Link Track and Edit Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0307",
+      "category": "Options Menu",
+      "path": "Options Menu/Insertion Follows Playback",
+      "control_type": 13
+    },
+    {
+      "id": "C0308",
+      "category": "Options Menu",
+      "path": "Options Menu/Mirror MIDI Editing",
+      "control_type": 13
+    },
+    {
+      "id": "C0309",
+      "category": "Options Menu",
+      "path": "Options Menu/Automation Follows Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0310",
+      "category": "Options Menu",
+      "path": "Options Menu/Markers Follow Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0311",
+      "category": "Options Menu",
+      "path": "Options Menu/Layered Editing",
+      "control_type": 13
+    },
+    {
+      "id": "C0312",
+      "category": "Options Menu",
+      "path": "Options Menu/Click",
+      "control_type": 13
+    },
+    {
+      "id": "C0313",
+      "category": "Options Menu",
+      "path": "Options Menu/MIDI Thru",
+      "control_type": 13
+    },
+    {
+      "id": "C0314",
+      "category": "Options Menu",
+      "path": "Options Menu/Auto-Spot Clips",
+      "control_type": 13
+    },
+    {
+      "id": "C0315",
+      "category": "Options Menu",
+      "path": "Options Menu/Pre-Fader Metering",
+      "control_type": 13
+    },
+    {
+      "id": "C0316",
+      "category": "Options Menu",
+      "path": "Options Menu/Solo Mode/SIP (Solo In Place)",
+      "control_type": 13
+    },
+    {
+      "id": "C0317",
+      "category": "Options Menu",
+      "path": "Options Menu/Solo Mode/AFL (After Fader Listen)",
+      "control_type": 13
+    },
+    {
+      "id": "C0318",
+      "category": "Options Menu",
+      "path": "Options Menu/Solo Mode/PFL (Pre Fader Listen)",
+      "control_type": 13
+    },
+    {
+      "id": "C0319",
+      "category": "Options Menu",
+      "path": "Options Menu/Solo Latch Mode/Latch",
+      "control_type": 13
+    },
+    {
+      "id": "C0320",
+      "category": "Options Menu",
+      "path": "Options Menu/Solo Latch Mode/X-OR (Cancels Previous Solo)",
+      "control_type": 13
+    },
+    {
+      "id": "C0321",
+      "category": "Options Menu",
+      "path": "Options Menu/Solo Latch Mode/Momentary",
+      "control_type": 13
+    },
+    {
+      "id": "C0322",
+      "category": "Options Menu",
+      "path": "Options Menu/Edit/Tool Mode Keyboard Lock",
+      "control_type": 13
+    },
+    {
+      "id": "C0323",
+      "category": "Options Menu",
+      "path": "Options Menu/Calibration Mode",
+      "control_type": 13
+    },
+    {
+      "id": "C0324",
+      "category": "Options Menu",
+      "path": "Options Menu/Delay Compensation",
+      "control_type": 13
+    },
+    {
+      "id": "C0325",
+      "category": "Options Menu",
+      "path": "Options Menu/MIDI Live Delay Compensation",
+      "control_type": 13
+    },
+    {
+      "id": "C0326",
+      "category": "Options Menu",
+      "path": "Options Menu/Activate HEAT",
+      "control_type": 13
+    },
+    {
+      "id": "C0327",
+      "category": "Options Menu",
+      "path": "Options Menu/Low Latency Monitoring",
+      "control_type": 13
+    },
+    {
+      "id": "C0328",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Hardware Setup",
+      "control_type": 13
+    },
+    {
+      "id": "C0329",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Playback Engine",
+      "control_type": 13
+    },
+    {
+      "id": "C0330",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Disk Allocation",
+      "control_type": 13
+    },
+    {
+      "id": "C0331",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Peripherals",
+      "control_type": 13
+    },
+    {
+      "id": "C0332",
+      "category": "Setup Menu",
+      "path": "Setup Menu/I/O Setup",
+      "control_type": 13
+    },
+    {
+      "id": "C0333",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Machine Track Arming Profiles",
+      "control_type": 13
+    },
+    {
+      "id": "C0334",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Video Sync Offset",
+      "control_type": 13
+    },
+    {
+      "id": "C0335",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Session Setup",
+      "control_type": 13
+    },
+    {
+      "id": "C0336",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Current Feet+Frames Position",
+      "control_type": 13
+    },
+    {
+      "id": "C0337",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Current Timecode Position",
+      "control_type": 13
+    },
+    {
+      "id": "C0338",
+      "category": "Setup Menu",
+      "path": "Setup Menu/External Timecode Offset",
+      "control_type": 13
+    },
+    {
+      "id": "C0339",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Transcription Settings",
+      "control_type": 13
+    },
+    {
+      "id": "C0340",
+      "category": "Setup Menu",
+      "path": "Setup Menu/MIDI/MIDI Studio",
+      "control_type": 13
+    },
+    {
+      "id": "C0341",
+      "category": "Setup Menu",
+      "path": "Setup Menu/MIDI/MIDI Beat Clock",
+      "control_type": 13
+    },
+    {
+      "id": "C0342",
+      "category": "Setup Menu",
+      "path": "Setup Menu/MIDI/Input Filter",
+      "control_type": 13
+    },
+    {
+      "id": "C0343",
+      "category": "Setup Menu",
+      "path": "Setup Menu/MIDI/Input Devices",
+      "control_type": 13
+    },
+    {
+      "id": "C0344",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Click/Countoff",
+      "control_type": 13
+    },
+    {
+      "id": "C0345",
+      "category": "Setup Menu",
+      "path": "Setup Menu/Preferences",
+      "control_type": 13
+    },
+    {
+      "id": "C0346",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/Window Configuration List",
+      "control_type": 13
+    },
+    {
+      "id": "C0347",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/New Window Configuration",
+      "control_type": 13
+    },
+    {
+      "id": "C0348",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/Update Window Configuration",
+      "control_type": 13
+    },
+    {
+      "id": "C0349",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/Auto-Update Active Configuration",
+      "control_type": 13
+    },
+    {
+      "id": "C0350",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/Edit Window Configuration",
+      "control_type": 13
+    },
+    {
+      "id": "C0351",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/Clear Window Configuration",
+      "control_type": 13
+    },
+    {
+      "id": "C0352",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 8>",
+      "control_type": 13
+    },
+    {
+      "id": "C0353",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 9>",
+      "control_type": 13
+    },
+    {
+      "id": "C0354",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 10>",
+      "control_type": 13
+    },
+    {
+      "id": "C0355",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 11>",
+      "control_type": 13
+    },
+    {
+      "id": "C0356",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 12>",
+      "control_type": 13
+    },
+    {
+      "id": "C0357",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 13>",
+      "control_type": 13
+    },
+    {
+      "id": "C0358",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 14>",
+      "control_type": 13
+    },
+    {
+      "id": "C0359",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 15>",
+      "control_type": 13
+    },
+    {
+      "id": "C0360",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 16>",
+      "control_type": 13
+    },
+    {
+      "id": "C0361",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 17>",
+      "control_type": 13
+    },
+    {
+      "id": "C0362",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 18>",
+      "control_type": 13
+    },
+    {
+      "id": "C0363",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 19>",
+      "control_type": 13
+    },
+    {
+      "id": "C0364",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 20>",
+      "control_type": 13
+    },
+    {
+      "id": "C0365",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 21>",
+      "control_type": 13
+    },
+    {
+      "id": "C0366",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 22>",
+      "control_type": 13
+    },
+    {
+      "id": "C0367",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 23>",
+      "control_type": 13
+    },
+    {
+      "id": "C0368",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 24>",
+      "control_type": 13
+    },
+    {
+      "id": "C0369",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 25>",
+      "control_type": 13
+    },
+    {
+      "id": "C0370",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 26>",
+      "control_type": 13
+    },
+    {
+      "id": "C0371",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 27>",
+      "control_type": 13
+    },
+    {
+      "id": "C0372",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 28>",
+      "control_type": 13
+    },
+    {
+      "id": "C0373",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 29>",
+      "control_type": 13
+    },
+    {
+      "id": "C0374",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 30>",
+      "control_type": 13
+    },
+    {
+      "id": "C0375",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 31>",
+      "control_type": 13
+    },
+    {
+      "id": "C0376",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 32>",
+      "control_type": 13
+    },
+    {
+      "id": "C0377",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 33>",
+      "control_type": 13
+    },
+    {
+      "id": "C0378",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 34>",
+      "control_type": 13
+    },
+    {
+      "id": "C0379",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 35>",
+      "control_type": 13
+    },
+    {
+      "id": "C0380",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 36>",
+      "control_type": 13
+    },
+    {
+      "id": "C0381",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 37>",
+      "control_type": 13
+    },
+    {
+      "id": "C0382",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 38>",
+      "control_type": 13
+    },
+    {
+      "id": "C0383",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 39>",
+      "control_type": 13
+    },
+    {
+      "id": "C0384",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 40>",
+      "control_type": 13
+    },
+    {
+      "id": "C0385",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 41>",
+      "control_type": 13
+    },
+    {
+      "id": "C0386",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 42>",
+      "control_type": 13
+    },
+    {
+      "id": "C0387",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 43>",
+      "control_type": 13
+    },
+    {
+      "id": "C0388",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 44>",
+      "control_type": 13
+    },
+    {
+      "id": "C0389",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 45>",
+      "control_type": 13
+    },
+    {
+      "id": "C0390",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 46>",
+      "control_type": 13
+    },
+    {
+      "id": "C0391",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 47>",
+      "control_type": 13
+    },
+    {
+      "id": "C0392",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 48>",
+      "control_type": 13
+    },
+    {
+      "id": "C0393",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 49>",
+      "control_type": 13
+    },
+    {
+      "id": "C0394",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 50>",
+      "control_type": 13
+    },
+    {
+      "id": "C0395",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 51>",
+      "control_type": 13
+    },
+    {
+      "id": "C0396",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 52>",
+      "control_type": 13
+    },
+    {
+      "id": "C0397",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 53>",
+      "control_type": 13
+    },
+    {
+      "id": "C0398",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 54>",
+      "control_type": 13
+    },
+    {
+      "id": "C0399",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 55>",
+      "control_type": 13
+    },
+    {
+      "id": "C0400",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 56>",
+      "control_type": 13
+    },
+    {
+      "id": "C0401",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 57>",
+      "control_type": 13
+    },
+    {
+      "id": "C0402",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 58>",
+      "control_type": 13
+    },
+    {
+      "id": "C0403",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 59>",
+      "control_type": 13
+    },
+    {
+      "id": "C0404",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 60>",
+      "control_type": 13
+    },
+    {
+      "id": "C0405",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 61>",
+      "control_type": 13
+    },
+    {
+      "id": "C0406",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 62>",
+      "control_type": 13
+    },
+    {
+      "id": "C0407",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 63>",
+      "control_type": 13
+    },
+    {
+      "id": "C0408",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 64>",
+      "control_type": 13
+    },
+    {
+      "id": "C0409",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 65>",
+      "control_type": 13
+    },
+    {
+      "id": "C0410",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 66>",
+      "control_type": 13
+    },
+    {
+      "id": "C0411",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 67>",
+      "control_type": 13
+    },
+    {
+      "id": "C0412",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 68>",
+      "control_type": 13
+    },
+    {
+      "id": "C0413",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 69>",
+      "control_type": 13
+    },
+    {
+      "id": "C0414",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 70>",
+      "control_type": 13
+    },
+    {
+      "id": "C0415",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 71>",
+      "control_type": 13
+    },
+    {
+      "id": "C0416",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 72>",
+      "control_type": 13
+    },
+    {
+      "id": "C0417",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 73>",
+      "control_type": 13
+    },
+    {
+      "id": "C0418",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 74>",
+      "control_type": 13
+    },
+    {
+      "id": "C0419",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 75>",
+      "control_type": 13
+    },
+    {
+      "id": "C0420",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 76>",
+      "control_type": 13
+    },
+    {
+      "id": "C0421",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 77>",
+      "control_type": 13
+    },
+    {
+      "id": "C0422",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 78>",
+      "control_type": 13
+    },
+    {
+      "id": "C0423",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 79>",
+      "control_type": 13
+    },
+    {
+      "id": "C0424",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 80>",
+      "control_type": 13
+    },
+    {
+      "id": "C0425",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 81>",
+      "control_type": 13
+    },
+    {
+      "id": "C0426",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 82>",
+      "control_type": 13
+    },
+    {
+      "id": "C0427",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 83>",
+      "control_type": 13
+    },
+    {
+      "id": "C0428",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 84>",
+      "control_type": 13
+    },
+    {
+      "id": "C0429",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 85>",
+      "control_type": 13
+    },
+    {
+      "id": "C0430",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 86>",
+      "control_type": 13
+    },
+    {
+      "id": "C0431",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 87>",
+      "control_type": 13
+    },
+    {
+      "id": "C0432",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 88>",
+      "control_type": 13
+    },
+    {
+      "id": "C0433",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 89>",
+      "control_type": 13
+    },
+    {
+      "id": "C0434",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 90>",
+      "control_type": 13
+    },
+    {
+      "id": "C0435",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 91>",
+      "control_type": 13
+    },
+    {
+      "id": "C0436",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 92>",
+      "control_type": 13
+    },
+    {
+      "id": "C0437",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 93>",
+      "control_type": 13
+    },
+    {
+      "id": "C0438",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 94>",
+      "control_type": 13
+    },
+    {
+      "id": "C0439",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 95>",
+      "control_type": 13
+    },
+    {
+      "id": "C0440",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 96>",
+      "control_type": 13
+    },
+    {
+      "id": "C0441",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 97>",
+      "control_type": 13
+    },
+    {
+      "id": "C0442",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 98>",
+      "control_type": 13
+    },
+    {
+      "id": "C0443",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 99>",
+      "control_type": 13
+    },
+    {
+      "id": "C0444",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 100>",
+      "control_type": 13
+    },
+    {
+      "id": "C0445",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 101>",
+      "control_type": 13
+    },
+    {
+      "id": "C0446",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 102>",
+      "control_type": 13
+    },
+    {
+      "id": "C0447",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 103>",
+      "control_type": 13
+    },
+    {
+      "id": "C0448",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 104>",
+      "control_type": 13
+    },
+    {
+      "id": "C0449",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 105>",
+      "control_type": 13
+    },
+    {
+      "id": "C0450",
+      "category": "Window Menu",
+      "path": "Window Menu/Window Configurations/<Win Cfg 106>",
+      "control_type": 13
+    },
+    {
+      "id": "C0451",
+      "category": "Window Menu",
+      "path": "Window Menu/Arrange/Tile",
+      "control_type": 13
+    },
+    {
+      "id": "C0452",
+      "category": "Window Menu",
+      "path": "Window Menu/Arrange/Tile Horizontal",
+      "control_type": 13
+    },
+    {
+      "id": "C0453",
+      "category": "Window Menu",
+      "path": "Window Menu/Arrange/Tile Vertical",
+      "control_type": 13
+    },
+    {
+      "id": "C0454",
+      "category": "Window Menu",
+      "path": "Window Menu/Arrange/Cascade",
+      "control_type": 13
+    },
+    {
+      "id": "C0455",
+      "category": "Window Menu",
+      "path": "Window Menu/Hide All Floating Windows",
+      "control_type": 13
+    },
+    {
+      "id": "C0456",
+      "category": "Window Menu",
+      "path": "Window Menu/Close Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0457",
+      "category": "Window Menu",
+      "path": "Window Menu/Mix",
+      "control_type": 13
+    },
+    {
+      "id": "C0458",
+      "category": "Window Menu",
+      "path": "Window Menu/Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0459",
+      "category": "Window Menu",
+      "path": "Window Menu/Mix/Edit Window Toggle",
+      "control_type": 13
+    },
+    {
+      "id": "C0460",
+      "category": "Window Menu",
+      "path": "Window Menu/MIDI Editor",
+      "control_type": 13
+    },
+    {
+      "id": "C0461",
+      "category": "Window Menu",
+      "path": "Window Menu/Score Editor",
+      "control_type": 13
+    },
+    {
+      "id": "C0462",
+      "category": "Window Menu",
+      "path": "Window Menu/MIDI Event List",
+      "control_type": 13
+    },
+    {
+      "id": "C0463",
+      "category": "Window Menu",
+      "path": "Window Menu/Task Manager",
+      "control_type": 13
+    },
+    {
+      "id": "C0464",
+      "category": "Window Menu",
+      "path": "Window Menu/Workspace",
+      "control_type": 13
+    },
+    {
+      "id": "C0465",
+      "category": "Window Menu",
+      "path": "Window Menu/Transport",
+      "control_type": 13
+    },
+    {
+      "id": "C0466",
+      "category": "Window Menu",
+      "path": "Window Menu/Big Counter",
+      "control_type": 13
+    },
+    {
+      "id": "C0467",
+      "category": "Window Menu",
+      "path": "Window Menu/Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0468",
+      "category": "Window Menu",
+      "path": "Window Menu/Memory Locations",
+      "control_type": 13
+    },
+    {
+      "id": "C0469",
+      "category": "Window Menu",
+      "path": "Window Menu/Machine Track Arming",
+      "control_type": 13
+    },
+    {
+      "id": "C0470",
+      "category": "Window Menu",
+      "path": "Window Menu/Video Universe",
+      "control_type": 13
+    },
+    {
+      "id": "C0471",
+      "category": "Window Menu",
+      "path": "Window Menu/Video",
+      "control_type": 13
+    },
+    {
+      "id": "C0472",
+      "category": "Window Menu",
+      "path": "Window Menu/Color Palette",
+      "control_type": 13
+    },
+    {
+      "id": "C0473",
+      "category": "Window Menu",
+      "path": "Window Menu/Undo History",
+      "control_type": 13
+    },
+    {
+      "id": "C0474",
+      "category": "Window Menu",
+      "path": "Window Menu/Disk Space",
+      "control_type": 13
+    },
+    {
+      "id": "C0475",
+      "category": "Window Menu",
+      "path": "Window Menu/System Usage",
+      "control_type": 13
+    },
+    {
+      "id": "C0476",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/533",
+      "control_type": 17
+    },
+    {
+      "id": "C0477",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Jog",
+      "control_type": 13
+    },
+    {
+      "id": "C0478",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Shuttle",
+      "control_type": 13
+    },
+    {
+      "id": "C0479",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Zoom Horiz",
+      "control_type": 13
+    },
+    {
+      "id": "C0480",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Zoom Vert",
+      "control_type": 13
+    },
+    {
+      "id": "C0481",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Nudge Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0482",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Nudge Backward",
+      "control_type": 13
+    },
+    {
+      "id": "C0483",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Zoom Amplitude",
+      "control_type": 13
+    },
+    {
+      "id": "C0484",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Scroll Horiz",
+      "control_type": 13
+    },
+    {
+      "id": "C0485",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Scroll Vert",
+      "control_type": 13
+    },
+    {
+      "id": "C0486",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Mark In",
+      "control_type": 13
+    },
+    {
+      "id": "C0487",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Mark Out",
+      "control_type": 13
+    },
+    {
+      "id": "C0488",
+      "category": "LeftEditControl",
+      "path": "LeftEditControl/Move Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0489",
+      "category": "RightEditControl",
+      "path": "RightEditControl/547",
+      "control_type": 17
+    },
+    {
+      "id": "C0490",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Jog",
+      "control_type": 13
+    },
+    {
+      "id": "C0491",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Shuttle",
+      "control_type": 13
+    },
+    {
+      "id": "C0492",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Zoom Horiz",
+      "control_type": 13
+    },
+    {
+      "id": "C0493",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Zoom Vert",
+      "control_type": 13
+    },
+    {
+      "id": "C0494",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Nudge Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0495",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Nudge Backward",
+      "control_type": 13
+    },
+    {
+      "id": "C0496",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Zoom Amplitude",
+      "control_type": 13
+    },
+    {
+      "id": "C0497",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Scroll Horiz",
+      "control_type": 13
+    },
+    {
+      "id": "C0498",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Scroll Vert",
+      "control_type": 13
+    },
+    {
+      "id": "C0499",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Mark In",
+      "control_type": 13
+    },
+    {
+      "id": "C0500",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Mark Out",
+      "control_type": 13
+    },
+    {
+      "id": "C0501",
+      "category": "RightEditControl",
+      "path": "RightEditControl/Move Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0502",
+      "category": "Transport",
+      "path": "Transport/Playback/Play",
+      "control_type": 13
+    },
+    {
+      "id": "C0503",
+      "category": "Transport",
+      "path": "Transport/Playback/Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0504",
+      "category": "Transport",
+      "path": "Transport/Playback/Play/Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0505",
+      "category": "Transport",
+      "path": "Transport/Playback/FF",
+      "control_type": 13
+    },
+    {
+      "id": "C0506",
+      "category": "Transport",
+      "path": "Transport/Playback/Rewind",
+      "control_type": 13
+    },
+    {
+      "id": "C0507",
+      "category": "Transport",
+      "path": "Transport/Playback/Pause",
+      "control_type": 13
+    },
+    {
+      "id": "C0508",
+      "category": "Transport",
+      "path": "Transport/Playback/Half-Speed Play",
+      "control_type": 13
+    },
+    {
+      "id": "C0509",
+      "category": "Transport",
+      "path": "Transport/Playback/Count Off",
+      "control_type": 13
+    },
+    {
+      "id": "C0510",
+      "category": "Transport",
+      "path": "Transport/Playback/Loop Playback",
+      "control_type": 13
+    },
+    {
+      "id": "C0511",
+      "category": "Transport",
+      "path": "Transport/Record/Record",
+      "control_type": 13
+    },
+    {
+      "id": "C0512",
+      "category": "Transport",
+      "path": "Transport/Record/Half-Speed Record",
+      "control_type": 13
+    },
+    {
+      "id": "C0513",
+      "category": "Transport",
+      "path": "Transport/Record/Next Record Mode",
+      "control_type": 13
+    },
+    {
+      "id": "C0514",
+      "category": "Transport",
+      "path": "Transport/Record/MIDI Merge",
+      "control_type": 13
+    },
+    {
+      "id": "C0515",
+      "category": "Transport",
+      "path": "Transport/Record/Wait for Note",
+      "control_type": 13
+    },
+    {
+      "id": "C0516",
+      "category": "Transport",
+      "path": "Transport/Record/Abort Recording",
+      "control_type": 13
+    },
+    {
+      "id": "C0517",
+      "category": "Transport",
+      "path": "Transport/Record/Record Arm Tracks With Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0518",
+      "category": "Transport",
+      "path": "Transport/Record/Input Monitor Tracks With Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0519",
+      "category": "Transport",
+      "path": "Transport/Record/Master Record",
+      "control_type": 13
+    },
+    {
+      "id": "C0520",
+      "category": "Transport",
+      "path": "Transport/Record/Master Input Monitor",
+      "control_type": 13
+    },
+    {
+      "id": "C0521",
+      "category": "Transport",
+      "path": "Transport/Record/Loop Record",
+      "control_type": 13
+    },
+    {
+      "id": "C0522",
+      "category": "Transport",
+      "path": "Transport/Record/Transport Record Lock",
+      "control_type": 13
+    },
+    {
+      "id": "C0523",
+      "category": "Transport",
+      "path": "Transport/Locate/RTZ",
+      "control_type": 13
+    },
+    {
+      "id": "C0524",
+      "category": "Transport",
+      "path": "Transport/Locate/Go to End of Session",
+      "control_type": 13
+    },
+    {
+      "id": "C0525",
+      "category": "Transport",
+      "path": "Transport/Locate/Go to Song Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0526",
+      "category": "Transport",
+      "path": "Transport/Locate/Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0527",
+      "category": "Transport",
+      "path": "Transport/Locate/Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0528",
+      "category": "Transport",
+      "path": "Transport/Locate/Back and Play",
+      "control_type": 13
+    },
+    {
+      "id": "C0529",
+      "category": "Transport",
+      "path": "Transport/Locate/Forward and Play",
+      "control_type": 13
+    },
+    {
+      "id": "C0530",
+      "category": "Transport",
+      "path": "Transport/Locate/Enable Tab to Transients",
+      "control_type": 13
+    },
+    {
+      "id": "C0531",
+      "category": "Transport",
+      "path": "Transport/Locate/Prev",
+      "control_type": 13
+    },
+    {
+      "id": "C0532",
+      "category": "Transport",
+      "path": "Transport/Locate/Next",
+      "control_type": 13
+    },
+    {
+      "id": "C0533",
+      "category": "Transport",
+      "path": "Transport/Locate/Pre-Roll",
+      "control_type": 13
+    },
+    {
+      "id": "C0534",
+      "category": "Transport",
+      "path": "Transport/Locate/Post-Roll",
+      "control_type": 13
+    },
+    {
+      "id": "C0535",
+      "category": "Transport",
+      "path": "Transport/Locate/Go to Edit Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0536",
+      "category": "Transport",
+      "path": "Transport/Locate/Go to Edit End",
+      "control_type": 13
+    },
+    {
+      "id": "C0537",
+      "category": "Transport",
+      "path": "Transport/Machine Control/Toggle Transport Master",
+      "control_type": 13
+    },
+    {
+      "id": "C0538",
+      "category": "Transport",
+      "path": "Transport/Machine Control/9-Pin Remote",
+      "control_type": 13
+    },
+    {
+      "id": "C0539",
+      "category": "Transport",
+      "path": "Transport/Machine Control/Auto Ins Punch",
+      "control_type": 13
+    },
+    {
+      "id": "C0540",
+      "category": "Transport",
+      "path": "Transport/Machine Control/Ins Assem",
+      "control_type": 13
+    },
+    {
+      "id": "C0541",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 1>",
+      "control_type": 13
+    },
+    {
+      "id": "C0542",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 2>",
+      "control_type": 13
+    },
+    {
+      "id": "C0543",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 3>",
+      "control_type": 13
+    },
+    {
+      "id": "C0544",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 4>",
+      "control_type": 13
+    },
+    {
+      "id": "C0545",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 5>",
+      "control_type": 13
+    },
+    {
+      "id": "C0546",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 6>",
+      "control_type": 13
+    },
+    {
+      "id": "C0547",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 7>",
+      "control_type": 13
+    },
+    {
+      "id": "C0548",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 8>",
+      "control_type": 13
+    },
+    {
+      "id": "C0549",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 9>",
+      "control_type": 13
+    },
+    {
+      "id": "C0550",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 10>",
+      "control_type": 13
+    },
+    {
+      "id": "C0551",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 11>",
+      "control_type": 13
+    },
+    {
+      "id": "C0552",
+      "category": "Transport",
+      "path": "Transport/Satellites/<Satellite 12>",
+      "control_type": 13
+    },
+    {
+      "id": "C0553",
+      "category": "Transport",
+      "path": "Transport/Satellites/Send Solo",
+      "control_type": 13
+    },
+    {
+      "id": "C0554",
+      "category": "Transport",
+      "path": "Transport/561",
+      "control_type": 15
+    },
+    {
+      "id": "C0555",
+      "category": "Transport",
+      "path": "Transport/562",
+      "control_type": 15
+    },
+    {
+      "id": "C0556",
+      "category": "Transport",
+      "path": "Transport/563",
+      "control_type": 15
+    },
+    {
+      "id": "C0557",
+      "category": "Transport",
+      "path": "Transport/564",
+      "control_type": 15
+    },
+    {
+      "id": "C0558",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Shuffle",
+      "control_type": 13
+    },
+    {
+      "id": "C0559",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Slip",
+      "control_type": 13
+    },
+    {
+      "id": "C0560",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Spot",
+      "control_type": 13
+    },
+    {
+      "id": "C0561",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Grid",
+      "control_type": 13
+    },
+    {
+      "id": "C0562",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Absolute Grid",
+      "control_type": 13
+    },
+    {
+      "id": "C0563",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Relative Grid",
+      "control_type": 13
+    },
+    {
+      "id": "C0564",
+      "category": "Editing",
+      "path": "Editing/Edit Modes/Next Edit Mode",
+      "control_type": 13
+    },
+    {
+      "id": "C0565",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Zoom Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0566",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Trim Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0567",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Selector Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0568",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Grabber Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0569",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Scrubber Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0570",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Pencil Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0571",
+      "category": "Editing",
+      "path": "Editing/Edit Tools/Next Edit Tool",
+      "control_type": 13
+    },
+    {
+      "id": "C0572",
+      "category": "Editing",
+      "path": "Editing/Selection/Edit Selection Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0573",
+      "category": "Editing",
+      "path": "Editing/Selection/Edit Selection End",
+      "control_type": 13
+    },
+    {
+      "id": "C0574",
+      "category": "Editing",
+      "path": "Editing/Selection/Edit Selection Length",
+      "control_type": 13
+    },
+    {
+      "id": "C0575",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0576",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0577",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection Back and Play",
+      "control_type": 13
+    },
+    {
+      "id": "C0578",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection Forward and Play",
+      "control_type": 13
+    },
+    {
+      "id": "C0579",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Prev Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0580",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Next Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0581",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Prev Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0582",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Next Clip",
+      "control_type": 13
+    },
+    {
+      "id": "C0583",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Song Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0584",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Session Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0585",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection to Session End",
+      "control_type": 13
+    },
+    {
+      "id": "C0586",
+      "category": "Editing",
+      "path": "Editing/Selection/Move Selection Forward by Sel Amount",
+      "control_type": 13
+    },
+    {
+      "id": "C0587",
+      "category": "Editing",
+      "path": "Editing/Selection/Move Selection Back by Sel Amount",
+      "control_type": 13
+    },
+    {
+      "id": "C0588",
+      "category": "Editing",
+      "path": "Editing/Selection/Double Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0589",
+      "category": "Editing",
+      "path": "Editing/Selection/Halve Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0590",
+      "category": "Editing",
+      "path": "Editing/Selection/Duplicate and Extend Edit",
+      "control_type": 13
+    },
+    {
+      "id": "C0591",
+      "category": "Editing",
+      "path": "Editing/Selection/Nudge Selection Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0592",
+      "category": "Editing",
+      "path": "Editing/Selection/Nudge Selection Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0593",
+      "category": "Editing",
+      "path": "Editing/Selection/Nudge Selection Start Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0594",
+      "category": "Editing",
+      "path": "Editing/Selection/Nudge Selection Start Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0595",
+      "category": "Editing",
+      "path": "Editing/Selection/Nudge Selection End Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0596",
+      "category": "Editing",
+      "path": "Editing/Selection/Nudge Selection End Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0597",
+      "category": "Editing",
+      "path": "Editing/Selection/Move Selection Up",
+      "control_type": 13
+    },
+    {
+      "id": "C0598",
+      "category": "Editing",
+      "path": "Editing/Selection/Move Selection Down",
+      "control_type": 13
+    },
+    {
+      "id": "C0599",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection Up",
+      "control_type": 13
+    },
+    {
+      "id": "C0600",
+      "category": "Editing",
+      "path": "Editing/Selection/Extend Selection Down",
+      "control_type": 13
+    },
+    {
+      "id": "C0601",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Nudge Clip Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0602",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Nudge Clip Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0603",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Nudge Clip Contents Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0604",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Nudge Clip Contents Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0605",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Trim Clip Start Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0606",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Trim Clip Start Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0607",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Trim Clip End Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0608",
+      "category": "Editing",
+      "path": "Editing/Nudging & Trimming/Trim Clip End Forward",
+      "control_type": 13
+    },
+    {
+      "id": "C0609",
+      "category": "Editing",
+      "path": "Editing/Playlist/New Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0610",
+      "category": "Editing",
+      "path": "Editing/Playlist/Duplicate Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0611",
+      "category": "Editing",
+      "path": "Editing/Playlist/Delete Unused Audio Playlists",
+      "control_type": 13
+    },
+    {
+      "id": "C0612",
+      "category": "Editing",
+      "path": "Editing/Playlist/Delete Unused MIDI Playlists",
+      "control_type": 13
+    },
+    {
+      "id": "C0613",
+      "category": "Editing",
+      "path": "Editing/Playlist/Show Previous Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0614",
+      "category": "Editing",
+      "path": "Editing/Playlist/Show Next Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0615",
+      "category": "Editing",
+      "path": "Editing/Playlist/Show First Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0616",
+      "category": "Editing",
+      "path": "Editing/Playlist/Show Last Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0617",
+      "category": "Editing",
+      "path": "Editing/Playlist/Jump Back 5 Playlists",
+      "control_type": 13
+    },
+    {
+      "id": "C0618",
+      "category": "Editing",
+      "path": "Editing/Playlist/Jump Ahead 5 Playlists",
+      "control_type": 13
+    },
+    {
+      "id": "C0619",
+      "category": "Editing",
+      "path": "Editing/Playlist/Promote to Main Playlist",
+      "control_type": 13
+    },
+    {
+      "id": "C0620",
+      "category": "Editing",
+      "path": "Editing/Clips/User Time Stamp",
+      "control_type": 13
+    },
+    {
+      "id": "C0621",
+      "category": "Editing",
+      "path": "Editing/Clips/Timeline Drop Order",
+      "control_type": 13
+    },
+    {
+      "id": "C0622",
+      "category": "Editing",
+      "path": "Editing/Clips/Export Clips as Files",
+      "control_type": 13
+    },
+    {
+      "id": "C0623",
+      "category": "Editing",
+      "path": "Editing/Clips/Nudge Clip Gain Up",
+      "control_type": 13
+    },
+    {
+      "id": "C0624",
+      "category": "Editing",
+      "path": "Editing/Clips/Nudge Clip Gain Down",
+      "control_type": 13
+    },
+    {
+      "id": "C0625",
+      "category": "Editing",
+      "path": "Editing/Fades/Apply Last Fade",
+      "control_type": 13
+    },
+    {
+      "id": "C0626",
+      "category": "Editing",
+      "path": "Editing/Fades/Apply Fade Preset 1",
+      "control_type": 13
+    },
+    {
+      "id": "C0627",
+      "category": "Editing",
+      "path": "Editing/Fades/Apply Fade Preset 2",
+      "control_type": 13
+    },
+    {
+      "id": "C0628",
+      "category": "Editing",
+      "path": "Editing/Fades/Apply Fade Preset 3",
+      "control_type": 13
+    },
+    {
+      "id": "C0629",
+      "category": "Editing",
+      "path": "Editing/Fades/Apply Fade Preset 4",
+      "control_type": 13
+    },
+    {
+      "id": "C0630",
+      "category": "Editing",
+      "path": "Editing/Fades/Apply Fade Preset 5",
+      "control_type": 13
+    },
+    {
+      "id": "C0631",
+      "category": "Editing",
+      "path": "Editing/Fades/Select FadeIn",
+      "control_type": 13
+    },
+    {
+      "id": "C0632",
+      "category": "Editing",
+      "path": "Editing/Fades/Select FadeOut",
+      "control_type": 13
+    },
+    {
+      "id": "C0633",
+      "category": "Editing",
+      "path": "Editing/Fades/Select Crossfade",
+      "control_type": 13
+    },
+    {
+      "id": "C0634",
+      "category": "Editing",
+      "path": "Editing/Fades/Select Batchfade",
+      "control_type": 13
+    },
+    {
+      "id": "C0635",
+      "category": "Editing",
+      "path": "Editing/Tab To Transient",
+      "control_type": 13
+    },
+    {
+      "id": "C0636",
+      "category": "Editing",
+      "path": "Editing/Inc Grid Value",
+      "control_type": 13
+    },
+    {
+      "id": "C0637",
+      "category": "Editing",
+      "path": "Editing/Dec Grid Value",
+      "control_type": 13
+    },
+    {
+      "id": "C0638",
+      "category": "Editing",
+      "path": "Editing/Inc Nudge Value",
+      "control_type": 13
+    },
+    {
+      "id": "C0639",
+      "category": "Editing",
+      "path": "Editing/Dec Nudge Value",
+      "control_type": 13
+    },
+    {
+      "id": "C0640",
+      "category": "Editing",
+      "path": "Editing/Track Pinning/<Pin or Unpin Selected>",
+      "control_type": 13
+    },
+    {
+      "id": "C0641",
+      "category": "Editing",
+      "path": "Editing/Track Pinning/Pin and Replace",
+      "control_type": 13
+    },
+    {
+      "id": "C0642",
+      "category": "Mixing",
+      "path": "Mixing/Solo Tracks with Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0643",
+      "category": "Mixing",
+      "path": "Mixing/Mute Tracks with Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0644",
+      "category": "Groups",
+      "path": "Groups/Suspend All Groups",
+      "control_type": 13
+    },
+    {
+      "id": "C0645",
+      "category": "Groups",
+      "path": "Groups/Create Mix Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0646",
+      "category": "Groups",
+      "path": "Groups/Create Edit Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0647",
+      "category": "Groups",
+      "path": "Groups/Create Edit/Mix Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0648",
+      "category": "Groups",
+      "path": "Groups/Modify Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0649",
+      "category": "Groups",
+      "path": "Groups/Duplicate Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0650",
+      "category": "Groups",
+      "path": "Groups/Delete Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0651",
+      "category": "Groups",
+      "path": "Groups/Show Only Tracks In Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0652",
+      "category": "Groups",
+      "path": "Groups/Hide Tracks In Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0653",
+      "category": "Groups",
+      "path": "Groups/Select Tracks In Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0654",
+      "category": "Groups",
+      "path": "Groups/Group List/!:<All>",
+      "control_type": 13
+    },
+    {
+      "id": "C0655",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 1>",
+      "control_type": 13
+    },
+    {
+      "id": "C0656",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 2>",
+      "control_type": 13
+    },
+    {
+      "id": "C0657",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 3>",
+      "control_type": 13
+    },
+    {
+      "id": "C0658",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 4>",
+      "control_type": 13
+    },
+    {
+      "id": "C0659",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 5>",
+      "control_type": 13
+    },
+    {
+      "id": "C0660",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 6>",
+      "control_type": 13
+    },
+    {
+      "id": "C0661",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 7>",
+      "control_type": 13
+    },
+    {
+      "id": "C0662",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 8>",
+      "control_type": 13
+    },
+    {
+      "id": "C0663",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 9>",
+      "control_type": 13
+    },
+    {
+      "id": "C0664",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 10>",
+      "control_type": 13
+    },
+    {
+      "id": "C0665",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 11>",
+      "control_type": 13
+    },
+    {
+      "id": "C0666",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 12>",
+      "control_type": 13
+    },
+    {
+      "id": "C0667",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 13>",
+      "control_type": 13
+    },
+    {
+      "id": "C0668",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 14>",
+      "control_type": 13
+    },
+    {
+      "id": "C0669",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 15>",
+      "control_type": 13
+    },
+    {
+      "id": "C0670",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 16>",
+      "control_type": 13
+    },
+    {
+      "id": "C0671",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 17>",
+      "control_type": 13
+    },
+    {
+      "id": "C0672",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 18>",
+      "control_type": 13
+    },
+    {
+      "id": "C0673",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 19>",
+      "control_type": 13
+    },
+    {
+      "id": "C0674",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 20>",
+      "control_type": 13
+    },
+    {
+      "id": "C0675",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 21>",
+      "control_type": 13
+    },
+    {
+      "id": "C0676",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 22>",
+      "control_type": 13
+    },
+    {
+      "id": "C0677",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 23>",
+      "control_type": 13
+    },
+    {
+      "id": "C0678",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 24>",
+      "control_type": 13
+    },
+    {
+      "id": "C0679",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 25>",
+      "control_type": 13
+    },
+    {
+      "id": "C0680",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 26>",
+      "control_type": 13
+    },
+    {
+      "id": "C0681",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 27>",
+      "control_type": 13
+    },
+    {
+      "id": "C0682",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 28>",
+      "control_type": 13
+    },
+    {
+      "id": "C0683",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 29>",
+      "control_type": 13
+    },
+    {
+      "id": "C0684",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 30>",
+      "control_type": 13
+    },
+    {
+      "id": "C0685",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 31>",
+      "control_type": 13
+    },
+    {
+      "id": "C0686",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 32>",
+      "control_type": 13
+    },
+    {
+      "id": "C0687",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 33>",
+      "control_type": 13
+    },
+    {
+      "id": "C0688",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 34>",
+      "control_type": 13
+    },
+    {
+      "id": "C0689",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 35>",
+      "control_type": 13
+    },
+    {
+      "id": "C0690",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 36>",
+      "control_type": 13
+    },
+    {
+      "id": "C0691",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 37>",
+      "control_type": 13
+    },
+    {
+      "id": "C0692",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 38>",
+      "control_type": 13
+    },
+    {
+      "id": "C0693",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 39>",
+      "control_type": 13
+    },
+    {
+      "id": "C0694",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 40>",
+      "control_type": 13
+    },
+    {
+      "id": "C0695",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 41>",
+      "control_type": 13
+    },
+    {
+      "id": "C0696",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 42>",
+      "control_type": 13
+    },
+    {
+      "id": "C0697",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 43>",
+      "control_type": 13
+    },
+    {
+      "id": "C0698",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 44>",
+      "control_type": 13
+    },
+    {
+      "id": "C0699",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 45>",
+      "control_type": 13
+    },
+    {
+      "id": "C0700",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 46>",
+      "control_type": 13
+    },
+    {
+      "id": "C0701",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 47>",
+      "control_type": 13
+    },
+    {
+      "id": "C0702",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 48>",
+      "control_type": 13
+    },
+    {
+      "id": "C0703",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 49>",
+      "control_type": 13
+    },
+    {
+      "id": "C0704",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 50>",
+      "control_type": 13
+    },
+    {
+      "id": "C0705",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 51>",
+      "control_type": 13
+    },
+    {
+      "id": "C0706",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 52>",
+      "control_type": 13
+    },
+    {
+      "id": "C0707",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 53>",
+      "control_type": 13
+    },
+    {
+      "id": "C0708",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 54>",
+      "control_type": 13
+    },
+    {
+      "id": "C0709",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 55>",
+      "control_type": 13
+    },
+    {
+      "id": "C0710",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 56>",
+      "control_type": 13
+    },
+    {
+      "id": "C0711",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 57>",
+      "control_type": 13
+    },
+    {
+      "id": "C0712",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 58>",
+      "control_type": 13
+    },
+    {
+      "id": "C0713",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 59>",
+      "control_type": 13
+    },
+    {
+      "id": "C0714",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 60>",
+      "control_type": 13
+    },
+    {
+      "id": "C0715",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 61>",
+      "control_type": 13
+    },
+    {
+      "id": "C0716",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 62>",
+      "control_type": 13
+    },
+    {
+      "id": "C0717",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 63>",
+      "control_type": 13
+    },
+    {
+      "id": "C0718",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 64>",
+      "control_type": 13
+    },
+    {
+      "id": "C0719",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 65>",
+      "control_type": 13
+    },
+    {
+      "id": "C0720",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 66>",
+      "control_type": 13
+    },
+    {
+      "id": "C0721",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 67>",
+      "control_type": 13
+    },
+    {
+      "id": "C0722",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 68>",
+      "control_type": 13
+    },
+    {
+      "id": "C0723",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 69>",
+      "control_type": 13
+    },
+    {
+      "id": "C0724",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 70>",
+      "control_type": 13
+    },
+    {
+      "id": "C0725",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 71>",
+      "control_type": 13
+    },
+    {
+      "id": "C0726",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 72>",
+      "control_type": 13
+    },
+    {
+      "id": "C0727",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 73>",
+      "control_type": 13
+    },
+    {
+      "id": "C0728",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 74>",
+      "control_type": 13
+    },
+    {
+      "id": "C0729",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 75>",
+      "control_type": 13
+    },
+    {
+      "id": "C0730",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 76>",
+      "control_type": 13
+    },
+    {
+      "id": "C0731",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 77>",
+      "control_type": 13
+    },
+    {
+      "id": "C0732",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 78>",
+      "control_type": 13
+    },
+    {
+      "id": "C0733",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 79>",
+      "control_type": 13
+    },
+    {
+      "id": "C0734",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 80>",
+      "control_type": 13
+    },
+    {
+      "id": "C0735",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 81>",
+      "control_type": 13
+    },
+    {
+      "id": "C0736",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 82>",
+      "control_type": 13
+    },
+    {
+      "id": "C0737",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 83>",
+      "control_type": 13
+    },
+    {
+      "id": "C0738",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 84>",
+      "control_type": 13
+    },
+    {
+      "id": "C0739",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 85>",
+      "control_type": 13
+    },
+    {
+      "id": "C0740",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 86>",
+      "control_type": 13
+    },
+    {
+      "id": "C0741",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 87>",
+      "control_type": 13
+    },
+    {
+      "id": "C0742",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 88>",
+      "control_type": 13
+    },
+    {
+      "id": "C0743",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 89>",
+      "control_type": 13
+    },
+    {
+      "id": "C0744",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 90>",
+      "control_type": 13
+    },
+    {
+      "id": "C0745",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 91>",
+      "control_type": 13
+    },
+    {
+      "id": "C0746",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 92>",
+      "control_type": 13
+    },
+    {
+      "id": "C0747",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 93>",
+      "control_type": 13
+    },
+    {
+      "id": "C0748",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 94>",
+      "control_type": 13
+    },
+    {
+      "id": "C0749",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 95>",
+      "control_type": 13
+    },
+    {
+      "id": "C0750",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 96>",
+      "control_type": 13
+    },
+    {
+      "id": "C0751",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 97>",
+      "control_type": 13
+    },
+    {
+      "id": "C0752",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 98>",
+      "control_type": 13
+    },
+    {
+      "id": "C0753",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 99>",
+      "control_type": 13
+    },
+    {
+      "id": "C0754",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 100>",
+      "control_type": 13
+    },
+    {
+      "id": "C0755",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 101>",
+      "control_type": 13
+    },
+    {
+      "id": "C0756",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 102>",
+      "control_type": 13
+    },
+    {
+      "id": "C0757",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 103>",
+      "control_type": 13
+    },
+    {
+      "id": "C0758",
+      "category": "Groups",
+      "path": "Groups/Group List/<Group 104>",
+      "control_type": 13
+    },
+    {
+      "id": "C0759",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show All Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0760",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Selected Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0761",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Inactive Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0762",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Frozen Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0763",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide All Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0764",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Selected Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0765",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Inactive Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0766",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Frozen Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0767",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Audio Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0768",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show MIDI Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0769",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Aux Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0770",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Master Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0771",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show Instrument Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0772",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Show VCA Masters",
+      "control_type": 13
+    },
+    {
+      "id": "C0773",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Audio Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0774",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide MIDI Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0775",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Aux Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0776",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Master Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0777",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide Instrument Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0778",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide VCA Masters",
+      "control_type": 13
+    },
+    {
+      "id": "C0779",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Hide and Make Inactive",
+      "control_type": 13
+    },
+    {
+      "id": "C0780",
+      "category": "Navigation",
+      "path": "Navigation/Tracks/Restore Previously Shown Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0781",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Open Folder",
+      "control_type": 13
+    },
+    {
+      "id": "C0782",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Open Sibling Folders",
+      "control_type": 13
+    },
+    {
+      "id": "C0783",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Open Child Folders",
+      "control_type": 13
+    },
+    {
+      "id": "C0784",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Close Folder",
+      "control_type": 13
+    },
+    {
+      "id": "C0785",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Close Sibling Folders",
+      "control_type": 13
+    },
+    {
+      "id": "C0786",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Close Child Folders",
+      "control_type": 13
+    },
+    {
+      "id": "C0787",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Toggle Folder",
+      "control_type": 13
+    },
+    {
+      "id": "C0788",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Toggle Sibling Folders",
+      "control_type": 13
+    },
+    {
+      "id": "C0789",
+      "category": "Navigation",
+      "path": "Navigation/Folders/Toggle Child Folders",
+      "control_type": 13
+    },
+    {
+      "id": "C0790",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Track Size Up",
+      "control_type": 13
+    },
+    {
+      "id": "C0791",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Track Size Down",
+      "control_type": 13
+    },
+    {
+      "id": "C0792",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Fit All Tracks in Edit Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0793",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Zoom Toggle",
+      "control_type": 13
+    },
+    {
+      "id": "C0794",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Cancel Zoom Toggle",
+      "control_type": 13
+    },
+    {
+      "id": "C0795",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Zoom Preset 1",
+      "control_type": 13
+    },
+    {
+      "id": "C0796",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Zoom Preset 2",
+      "control_type": 13
+    },
+    {
+      "id": "C0797",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Zoom Preset 3",
+      "control_type": 13
+    },
+    {
+      "id": "C0798",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Zoom Preset 4",
+      "control_type": 13
+    },
+    {
+      "id": "C0799",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Zoom Preset 5",
+      "control_type": 13
+    },
+    {
+      "id": "C0800",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Horizontal Zoom In",
+      "control_type": 13
+    },
+    {
+      "id": "C0801",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Horizontal Zoom Out",
+      "control_type": 13
+    },
+    {
+      "id": "C0802",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Horizontal Zoom to Session",
+      "control_type": 13
+    },
+    {
+      "id": "C0803",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Horizontal Zoom to Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0804",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Horizontal Zoom to Overview Scale",
+      "control_type": 13
+    },
+    {
+      "id": "C0805",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Audio Zoom In",
+      "control_type": 13
+    },
+    {
+      "id": "C0806",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Audio Zoom Out",
+      "control_type": 13
+    },
+    {
+      "id": "C0807",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Reset Audio Zoom",
+      "control_type": 13
+    },
+    {
+      "id": "C0808",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/MIDI Zoom In",
+      "control_type": 13
+    },
+    {
+      "id": "C0809",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/MIDI Zoom Out",
+      "control_type": 13
+    },
+    {
+      "id": "C0810",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/MIDI Zoom to Show All Notes",
+      "control_type": 13
+    },
+    {
+      "id": "C0811",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Previous Zoom",
+      "control_type": 13
+    },
+    {
+      "id": "C0812",
+      "category": "Navigation",
+      "path": "Navigation/Zoom/Horizontal Zoom to Session & Reset Amplitude",
+      "control_type": 13
+    },
+    {
+      "id": "C0813",
+      "category": "Navigation",
+      "path": "Navigation/Windows/Pan Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0814",
+      "category": "Navigation",
+      "path": "Navigation/Windows/Send Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0815",
+      "category": "Navigation",
+      "path": "Navigation/Windows/Plug-In Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0816",
+      "category": "Navigation",
+      "path": "Navigation/Windows/Mic Pre Window",
+      "control_type": 13
+    },
+    {
+      "id": "C0817",
+      "category": "Automation",
+      "path": "Automation/Modes/Write",
+      "control_type": 13
+    },
+    {
+      "id": "C0818",
+      "category": "Automation",
+      "path": "Automation/Modes/Latch",
+      "control_type": 13
+    },
+    {
+      "id": "C0819",
+      "category": "Automation",
+      "path": "Automation/Modes/Touch/Latch",
+      "control_type": 13
+    },
+    {
+      "id": "C0820",
+      "category": "Automation",
+      "path": "Automation/Modes/Touch",
+      "control_type": 13
+    },
+    {
+      "id": "C0821",
+      "category": "Automation",
+      "path": "Automation/Modes/Read",
+      "control_type": 13
+    },
+    {
+      "id": "C0822",
+      "category": "Automation",
+      "path": "Automation/Modes/Off",
+      "control_type": 13
+    },
+    {
+      "id": "C0823",
+      "category": "Automation",
+      "path": "Automation/Modes/Trim",
+      "control_type": 13
+    },
+    {
+      "id": "C0824",
+      "category": "Automation",
+      "path": "Automation/Suspend Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0825",
+      "category": "Automation",
+      "path": "Automation/Suspend Trim Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0826",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Plug-In Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0827",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Volume Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0828",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Pan Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0829",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Mute Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0830",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Object/Bus Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0831",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Send Volume Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0832",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Send Pan Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0833",
+      "category": "Automation",
+      "path": "Automation/Write Enable/Enable Send Mute Automation",
+      "control_type": 13
+    },
+    {
+      "id": "C0834",
+      "category": "Automation",
+      "path": "Automation/Manual Write/Write Automation to Selection Start",
+      "control_type": 13
+    },
+    {
+      "id": "C0835",
+      "category": "Automation",
+      "path": "Automation/Manual Write/Write Automation to Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0836",
+      "category": "Automation",
+      "path": "Automation/Manual Write/Write Automation to Selection End",
+      "control_type": 13
+    },
+    {
+      "id": "C0837",
+      "category": "Automation",
+      "path": "Automation/Manual Write/Write Automation to Punch Point",
+      "control_type": 13
+    },
+    {
+      "id": "C0838",
+      "category": "Automation",
+      "path": "Automation/Manual Write/Write Automation to Next Breakpoint",
+      "control_type": 13
+    },
+    {
+      "id": "C0839",
+      "category": "Automation",
+      "path": "Automation/Write On Stop/Write Automation to Selection Start on Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0840",
+      "category": "Automation",
+      "path": "Automation/Write On Stop/Write Automation to Selection on Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0841",
+      "category": "Automation",
+      "path": "Automation/Write On Stop/Write Automation to Selection End on Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0842",
+      "category": "Automation",
+      "path": "Automation/Write On Stop/Write Automation to Punch Point on Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0843",
+      "category": "Automation",
+      "path": "Automation/Write On Stop/Write Automation to Next Breakpoint on Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0844",
+      "category": "Automation",
+      "path": "Automation/Auto Join",
+      "control_type": 13
+    },
+    {
+      "id": "C0845",
+      "category": "Automation",
+      "path": "Automation/Join",
+      "control_type": 13
+    },
+    {
+      "id": "C0846",
+      "category": "Automation",
+      "path": "Automation/Auto Match",
+      "control_type": 13
+    },
+    {
+      "id": "C0847",
+      "category": "Automation",
+      "path": "Automation/Capture",
+      "control_type": 13
+    },
+    {
+      "id": "C0848",
+      "category": "Automation",
+      "path": "Automation/Capture All",
+      "control_type": 13
+    },
+    {
+      "id": "C0849",
+      "category": "Automation",
+      "path": "Automation/Punch Capture",
+      "control_type": 13
+    },
+    {
+      "id": "C0850",
+      "category": "Automation",
+      "path": "Automation/Preview",
+      "control_type": 13
+    },
+    {
+      "id": "C0851",
+      "category": "Automation",
+      "path": "Automation/Suspend Preview",
+      "control_type": 13
+    },
+    {
+      "id": "C0852",
+      "category": "Automation",
+      "path": "Automation/Punch Preview",
+      "control_type": 13
+    },
+    {
+      "id": "C0853",
+      "category": "Automation",
+      "path": "Automation/Trim All",
+      "control_type": 13
+    },
+    {
+      "id": "C0854",
+      "category": "Automation",
+      "path": "Automation/Snap Back",
+      "control_type": 13
+    },
+    {
+      "id": "C0855",
+      "category": "Automation",
+      "path": "Automation/Auto Enable Plug-In Controls",
+      "control_type": 13
+    },
+    {
+      "id": "C0856",
+      "category": "Automation",
+      "path": "Automation/Toggle Track View on Tracks with Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0857",
+      "category": "Automation",
+      "path": "Automation/Toggle Track View on All Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0858",
+      "category": "Automation",
+      "path": "Automation/Prev Track View on Tracks with Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0859",
+      "category": "Automation",
+      "path": "Automation/Next Track View on Tracks with Selection",
+      "control_type": 13
+    },
+    {
+      "id": "C0860",
+      "category": "Automation",
+      "path": "Automation/Prev Track View on All Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0861",
+      "category": "Automation",
+      "path": "Automation/Next Track View on All Tracks",
+      "control_type": 13
+    },
+    {
+      "id": "C0862",
+      "category": "Automation",
+      "path": "Automation/Save Snapshot",
+      "control_type": 13
+    },
+    {
+      "id": "C0863",
+      "category": "Automation",
+      "path": "Automation/Rename Snapshot",
+      "control_type": 13
+    },
+    {
+      "id": "C0864",
+      "category": "Automation",
+      "path": "Automation/Clear Snapshot",
+      "control_type": 13
+    },
+    {
+      "id": "C0865",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap1",
+      "control_type": 13
+    },
+    {
+      "id": "C0866",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap2",
+      "control_type": 13
+    },
+    {
+      "id": "C0867",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap3",
+      "control_type": 13
+    },
+    {
+      "id": "C0868",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap4",
+      "control_type": 13
+    },
+    {
+      "id": "C0869",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap5",
+      "control_type": 13
+    },
+    {
+      "id": "C0870",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap6",
+      "control_type": 13
+    },
+    {
+      "id": "C0871",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap7",
+      "control_type": 13
+    },
+    {
+      "id": "C0872",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap8",
+      "control_type": 13
+    },
+    {
+      "id": "C0873",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap9",
+      "control_type": 13
+    },
+    {
+      "id": "C0874",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap10",
+      "control_type": 13
+    },
+    {
+      "id": "C0875",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap11",
+      "control_type": 13
+    },
+    {
+      "id": "C0876",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap12",
+      "control_type": 13
+    },
+    {
+      "id": "C0877",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap13",
+      "control_type": 13
+    },
+    {
+      "id": "C0878",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap14",
+      "control_type": 13
+    },
+    {
+      "id": "C0879",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap15",
+      "control_type": 13
+    },
+    {
+      "id": "C0880",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap16",
+      "control_type": 13
+    },
+    {
+      "id": "C0881",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap17",
+      "control_type": 13
+    },
+    {
+      "id": "C0882",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap18",
+      "control_type": 13
+    },
+    {
+      "id": "C0883",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap19",
+      "control_type": 13
+    },
+    {
+      "id": "C0884",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap20",
+      "control_type": 13
+    },
+    {
+      "id": "C0885",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap21",
+      "control_type": 13
+    },
+    {
+      "id": "C0886",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap22",
+      "control_type": 13
+    },
+    {
+      "id": "C0887",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap23",
+      "control_type": 13
+    },
+    {
+      "id": "C0888",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap24",
+      "control_type": 13
+    },
+    {
+      "id": "C0889",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap25",
+      "control_type": 13
+    },
+    {
+      "id": "C0890",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap26",
+      "control_type": 13
+    },
+    {
+      "id": "C0891",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap27",
+      "control_type": 13
+    },
+    {
+      "id": "C0892",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap28",
+      "control_type": 13
+    },
+    {
+      "id": "C0893",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap29",
+      "control_type": 13
+    },
+    {
+      "id": "C0894",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap30",
+      "control_type": 13
+    },
+    {
+      "id": "C0895",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap31",
+      "control_type": 13
+    },
+    {
+      "id": "C0896",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap32",
+      "control_type": 13
+    },
+    {
+      "id": "C0897",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap33",
+      "control_type": 13
+    },
+    {
+      "id": "C0898",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap34",
+      "control_type": 13
+    },
+    {
+      "id": "C0899",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap35",
+      "control_type": 13
+    },
+    {
+      "id": "C0900",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap36",
+      "control_type": 13
+    },
+    {
+      "id": "C0901",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap37",
+      "control_type": 13
+    },
+    {
+      "id": "C0902",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap38",
+      "control_type": 13
+    },
+    {
+      "id": "C0903",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap39",
+      "control_type": 13
+    },
+    {
+      "id": "C0904",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap40",
+      "control_type": 13
+    },
+    {
+      "id": "C0905",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap41",
+      "control_type": 13
+    },
+    {
+      "id": "C0906",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap42",
+      "control_type": 13
+    },
+    {
+      "id": "C0907",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap43",
+      "control_type": 13
+    },
+    {
+      "id": "C0908",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap44",
+      "control_type": 13
+    },
+    {
+      "id": "C0909",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap45",
+      "control_type": 13
+    },
+    {
+      "id": "C0910",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap46",
+      "control_type": 13
+    },
+    {
+      "id": "C0911",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap47",
+      "control_type": 13
+    },
+    {
+      "id": "C0912",
+      "category": "Automation",
+      "path": "Automation/Snapshots/Snap48",
+      "control_type": 13
+    },
+    {
+      "id": "C0913",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Smooth and Thin Data After Pass",
+      "control_type": 13
+    },
+    {
+      "id": "C0914",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Plug-In Controls Default to Auto-Enabled",
+      "control_type": 13
+    },
+    {
+      "id": "C0915",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Suppress Automation \"Write To All\" Warnings",
+      "control_type": 13
+    },
+    {
+      "id": "C0916",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Latching Behavior for Switch Controls in Touch",
+      "control_type": 13
+    },
+    {
+      "id": "C0917",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Allow Latch Prime in Stop",
+      "control_type": 13
+    },
+    {
+      "id": "C0918",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Coalesce when Removing Slaves from VCA Group",
+      "control_type": 13
+    },
+    {
+      "id": "C0919",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Standard VCA Logic for Group Attributes",
+      "control_type": 13
+    },
+    {
+      "id": "C0920",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Include Sends in Trim Mode",
+      "control_type": 13
+    },
+    {
+      "id": "C0921",
+      "category": "Preferences",
+      "path": "Preferences/Mixing/Include Control Changes in Undo Queue",
+      "control_type": 13
+    },
+    {
+      "id": "C0922",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/Sample Peak",
+      "control_type": 13
+    },
+    {
+      "id": "C0923",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/PPM Digital",
+      "control_type": 13
+    },
+    {
+      "id": "C0924",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/PPM BBC",
+      "control_type": 13
+    },
+    {
+      "id": "C0925",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/PPM Nordic",
+      "control_type": 13
+    },
+    {
+      "id": "C0926",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/PPM EBU",
+      "control_type": 13
+    },
+    {
+      "id": "C0927",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/PPM DIN",
+      "control_type": 13
+    },
+    {
+      "id": "C0928",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/VU",
+      "control_type": 13
+    },
+    {
+      "id": "C0929",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/RMS",
+      "control_type": 13
+    },
+    {
+      "id": "C0930",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/K12",
+      "control_type": 13
+    },
+    {
+      "id": "C0931",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/K14",
+      "control_type": 13
+    },
+    {
+      "id": "C0932",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/K20",
+      "control_type": 13
+    },
+    {
+      "id": "C0933",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/Linear",
+      "control_type": 13
+    },
+    {
+      "id": "C0934",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/PT Classic",
+      "control_type": 13
+    },
+    {
+      "id": "C0935",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/Linear (Extended)",
+      "control_type": 13
+    },
+    {
+      "id": "C0936",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/Digital VU",
+      "control_type": 13
+    },
+    {
+      "id": "C0937",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/VENUE Peak",
+      "control_type": 13
+    },
+    {
+      "id": "C0938",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/VENUE RMS",
+      "control_type": 13
+    },
+    {
+      "id": "C0939",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/Previous Meter Scale",
+      "control_type": 13
+    },
+    {
+      "id": "C0940",
+      "category": "Preferences",
+      "path": "Preferences/Meter Scale/Next Meter Scale",
+      "control_type": 13
+    },
+    {
+      "id": "C0941",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master Sample Peak",
+      "control_type": 13
+    },
+    {
+      "id": "C0942",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master PPM Digital",
+      "control_type": 13
+    },
+    {
+      "id": "C0943",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master PPM BBC",
+      "control_type": 13
+    },
+    {
+      "id": "C0944",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master PPM Nordic",
+      "control_type": 13
+    },
+    {
+      "id": "C0945",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master PPM EBU",
+      "control_type": 13
+    },
+    {
+      "id": "C0946",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master PPM DIN",
+      "control_type": 13
+    },
+    {
+      "id": "C0947",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master VU",
+      "control_type": 13
+    },
+    {
+      "id": "C0948",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master RMS",
+      "control_type": 13
+    },
+    {
+      "id": "C0949",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master K12",
+      "control_type": 13
+    },
+    {
+      "id": "C0950",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master K14",
+      "control_type": 13
+    },
+    {
+      "id": "C0951",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master K20",
+      "control_type": 13
+    },
+    {
+      "id": "C0952",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master Linear",
+      "control_type": 13
+    },
+    {
+      "id": "C0953",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master PT Classic",
+      "control_type": 13
+    },
+    {
+      "id": "C0954",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master Linear (Extended)",
+      "control_type": 13
+    },
+    {
+      "id": "C0955",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master Digital VU",
+      "control_type": 13
+    },
+    {
+      "id": "C0956",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master VENUE Peak",
+      "control_type": 13
+    },
+    {
+      "id": "C0957",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Master VENUE RMS",
+      "control_type": 13
+    },
+    {
+      "id": "C0958",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Previous Master  Scale",
+      "control_type": 13
+    },
+    {
+      "id": "C0959",
+      "category": "Preferences",
+      "path": "Preferences/Master Scale/Next Master Scale",
+      "control_type": 13
+    },
+    {
+      "id": "C0960",
+      "category": "Preferences",
+      "path": "Preferences/Gain Reduction Meter Mode/GR Meter Compressor",
+      "control_type": 13
+    },
+    {
+      "id": "C0961",
+      "category": "Preferences",
+      "path": "Preferences/Gain Reduction Meter Mode/GR Meter Expander",
+      "control_type": 13
+    },
+    {
+      "id": "C0962",
+      "category": "Preferences",
+      "path": "Preferences/Gain Reduction Meter Mode/GR Meter Priority Compressor",
+      "control_type": 13
+    },
+    {
+      "id": "C0963",
+      "category": "Preferences",
+      "path": "Preferences/Gain Reduction Meter Mode/GR Meter Priority Expander",
+      "control_type": 13
+    },
+    {
+      "id": "C0964",
+      "category": "Preferences",
+      "path": "Preferences/Gain Reduction Meter Mode/GR Meter All",
+      "control_type": 13
+    },
+    {
+      "id": "C0965",
+      "category": "Preferences",
+      "path": "Preferences/Operation/Enable DSP Mode For HW Inputs",
+      "control_type": 13
+    },
+    {
+      "id": "C0966",
+      "category": "OS Modifiers",
+      "path": "OS Modifiers/Shift",
+      "control_type": 13
+    },
+    {
+      "id": "C0967",
+      "category": "OS Modifiers",
+      "path": "OS Modifiers/Option",
+      "control_type": 13
+    },
+    {
+      "id": "C0968",
+      "category": "OS Modifiers",
+      "path": "OS Modifiers/Command",
+      "control_type": 13
+    },
+    {
+      "id": "C0969",
+      "category": "OS Modifiers",
+      "path": "OS Modifiers/Control",
+      "control_type": 13
+    },
+    {
+      "id": "C0970",
+      "category": "Rulers",
+      "path": "Rulers/Tempo Change",
+      "control_type": 13
+    },
+    {
+      "id": "C0971",
+      "category": "Rulers",
+      "path": "Rulers/Meter Change",
+      "control_type": 13
+    },
+    {
+      "id": "C0972",
+      "category": "Rulers",
+      "path": "Rulers/Main Counter Mode",
+      "control_type": 13
+    },
+    {
+      "id": "C0973",
+      "category": "Rulers",
+      "path": "Rulers/Sub Counter Mode",
+      "control_type": 13
+    },
+    {
+      "id": "C0974",
+      "category": "Global",
+      "path": "Global/Clear Mute",
+      "control_type": 13
+    },
+    {
+      "id": "C0975",
+      "category": "Global",
+      "path": "Global/Clear Solo",
+      "control_type": 13
+    },
+    {
+      "id": "C0976",
+      "category": "Global",
+      "path": "Global/Escape",
+      "control_type": 13
+    },
+    {
+      "id": "C0977",
+      "category": "Global",
+      "path": "Global/Enter",
+      "control_type": 13
+    },
+    {
+      "id": "C0978",
+      "category": "Global",
+      "path": "Global/Faders Off",
+      "control_type": 13
+    },
+    {
+      "id": "C0979",
+      "category": "Global",
+      "path": "Global/Do To All",
+      "control_type": 13
+    },
+    {
+      "id": "C0980",
+      "category": "Global",
+      "path": "Global/Do To All Latched",
+      "control_type": 13
+    },
+    {
+      "id": "C0981",
+      "category": "Global",
+      "path": "Global/Do To All One Time",
+      "control_type": 13
+    },
+    {
+      "id": "C0982",
+      "category": "Global",
+      "path": "Global/Do To Selected",
+      "control_type": 13
+    },
+    {
+      "id": "C0983",
+      "category": "Global",
+      "path": "Global/Do To Sel Latched",
+      "control_type": 13
+    },
+    {
+      "id": "C0984",
+      "category": "Global",
+      "path": "Global/Do To Sel One Time",
+      "control_type": 13
+    },
+    {
+      "id": "C0985",
+      "category": "1082",
+      "path": "1082/1083",
+      "control_type": 7
+    },
+    {
+      "id": "C0986",
+      "category": "Project",
+      "path": "Project/Create Mem Loc",
+      "control_type": 13
+    },
+    {
+      "id": "C0987",
+      "category": "Project",
+      "path": "Project/Edit Mem Loc",
+      "control_type": 13
+    },
+    {
+      "id": "C0988",
+      "category": "Project",
+      "path": "Project/Delete Mem Loc",
+      "control_type": 13
+    },
+    {
+      "id": "C0989",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 1>",
+      "control_type": 13
+    },
+    {
+      "id": "C0990",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 2>",
+      "control_type": 13
+    },
+    {
+      "id": "C0991",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 3>",
+      "control_type": 13
+    },
+    {
+      "id": "C0992",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 4>",
+      "control_type": 13
+    },
+    {
+      "id": "C0993",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 5>",
+      "control_type": 13
+    },
+    {
+      "id": "C0994",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 6>",
+      "control_type": 13
+    },
+    {
+      "id": "C0995",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 7>",
+      "control_type": 13
+    },
+    {
+      "id": "C0996",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 8>",
+      "control_type": 13
+    },
+    {
+      "id": "C0997",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 9>",
+      "control_type": 13
+    },
+    {
+      "id": "C0998",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 10>",
+      "control_type": 13
+    },
+    {
+      "id": "C0999",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 11>",
+      "control_type": 13
+    },
+    {
+      "id": "C1000",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 12>",
+      "control_type": 13
+    },
+    {
+      "id": "C1001",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 13>",
+      "control_type": 13
+    },
+    {
+      "id": "C1002",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 14>",
+      "control_type": 13
+    },
+    {
+      "id": "C1003",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 15>",
+      "control_type": 13
+    },
+    {
+      "id": "C1004",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 16>",
+      "control_type": 13
+    },
+    {
+      "id": "C1005",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 17>",
+      "control_type": 13
+    },
+    {
+      "id": "C1006",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 18>",
+      "control_type": 13
+    },
+    {
+      "id": "C1007",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 19>",
+      "control_type": 13
+    },
+    {
+      "id": "C1008",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 20>",
+      "control_type": 13
+    },
+    {
+      "id": "C1009",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 21>",
+      "control_type": 13
+    },
+    {
+      "id": "C1010",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 22>",
+      "control_type": 13
+    },
+    {
+      "id": "C1011",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 23>",
+      "control_type": 13
+    },
+    {
+      "id": "C1012",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 24>",
+      "control_type": 13
+    },
+    {
+      "id": "C1013",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 25>",
+      "control_type": 13
+    },
+    {
+      "id": "C1014",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 26>",
+      "control_type": 13
+    },
+    {
+      "id": "C1015",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 27>",
+      "control_type": 13
+    },
+    {
+      "id": "C1016",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 28>",
+      "control_type": 13
+    },
+    {
+      "id": "C1017",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 29>",
+      "control_type": 13
+    },
+    {
+      "id": "C1018",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 30>",
+      "control_type": 13
+    },
+    {
+      "id": "C1019",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 31>",
+      "control_type": 13
+    },
+    {
+      "id": "C1020",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 32>",
+      "control_type": 13
+    },
+    {
+      "id": "C1021",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 33>",
+      "control_type": 13
+    },
+    {
+      "id": "C1022",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 34>",
+      "control_type": 13
+    },
+    {
+      "id": "C1023",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 35>",
+      "control_type": 13
+    },
+    {
+      "id": "C1024",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 36>",
+      "control_type": 13
+    },
+    {
+      "id": "C1025",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 37>",
+      "control_type": 13
+    },
+    {
+      "id": "C1026",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 38>",
+      "control_type": 13
+    },
+    {
+      "id": "C1027",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 39>",
+      "control_type": 13
+    },
+    {
+      "id": "C1028",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 40>",
+      "control_type": 13
+    },
+    {
+      "id": "C1029",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 41>",
+      "control_type": 13
+    },
+    {
+      "id": "C1030",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 42>",
+      "control_type": 13
+    },
+    {
+      "id": "C1031",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 43>",
+      "control_type": 13
+    },
+    {
+      "id": "C1032",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 44>",
+      "control_type": 13
+    },
+    {
+      "id": "C1033",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 45>",
+      "control_type": 13
+    },
+    {
+      "id": "C1034",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 46>",
+      "control_type": 13
+    },
+    {
+      "id": "C1035",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 47>",
+      "control_type": 13
+    },
+    {
+      "id": "C1036",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 48>",
+      "control_type": 13
+    },
+    {
+      "id": "C1037",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 49>",
+      "control_type": 13
+    },
+    {
+      "id": "C1038",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 50>",
+      "control_type": 13
+    },
+    {
+      "id": "C1039",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 51>",
+      "control_type": 13
+    },
+    {
+      "id": "C1040",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 52>",
+      "control_type": 13
+    },
+    {
+      "id": "C1041",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 53>",
+      "control_type": 13
+    },
+    {
+      "id": "C1042",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 54>",
+      "control_type": 13
+    },
+    {
+      "id": "C1043",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 55>",
+      "control_type": 13
+    },
+    {
+      "id": "C1044",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 56>",
+      "control_type": 13
+    },
+    {
+      "id": "C1045",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 57>",
+      "control_type": 13
+    },
+    {
+      "id": "C1046",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 58>",
+      "control_type": 13
+    },
+    {
+      "id": "C1047",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 59>",
+      "control_type": 13
+    },
+    {
+      "id": "C1048",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 60>",
+      "control_type": 13
+    },
+    {
+      "id": "C1049",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 61>",
+      "control_type": 13
+    },
+    {
+      "id": "C1050",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 62>",
+      "control_type": 13
+    },
+    {
+      "id": "C1051",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 63>",
+      "control_type": 13
+    },
+    {
+      "id": "C1052",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 64>",
+      "control_type": 13
+    },
+    {
+      "id": "C1053",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 65>",
+      "control_type": 13
+    },
+    {
+      "id": "C1054",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 66>",
+      "control_type": 13
+    },
+    {
+      "id": "C1055",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 67>",
+      "control_type": 13
+    },
+    {
+      "id": "C1056",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 68>",
+      "control_type": 13
+    },
+    {
+      "id": "C1057",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 69>",
+      "control_type": 13
+    },
+    {
+      "id": "C1058",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 70>",
+      "control_type": 13
+    },
+    {
+      "id": "C1059",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 71>",
+      "control_type": 13
+    },
+    {
+      "id": "C1060",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 72>",
+      "control_type": 13
+    },
+    {
+      "id": "C1061",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 73>",
+      "control_type": 13
+    },
+    {
+      "id": "C1062",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 74>",
+      "control_type": 13
+    },
+    {
+      "id": "C1063",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 75>",
+      "control_type": 13
+    },
+    {
+      "id": "C1064",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 76>",
+      "control_type": 13
+    },
+    {
+      "id": "C1065",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 77>",
+      "control_type": 13
+    },
+    {
+      "id": "C1066",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 78>",
+      "control_type": 13
+    },
+    {
+      "id": "C1067",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 79>",
+      "control_type": 13
+    },
+    {
+      "id": "C1068",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 80>",
+      "control_type": 13
+    },
+    {
+      "id": "C1069",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 81>",
+      "control_type": 13
+    },
+    {
+      "id": "C1070",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 82>",
+      "control_type": 13
+    },
+    {
+      "id": "C1071",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 83>",
+      "control_type": 13
+    },
+    {
+      "id": "C1072",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 84>",
+      "control_type": 13
+    },
+    {
+      "id": "C1073",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 85>",
+      "control_type": 13
+    },
+    {
+      "id": "C1074",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 86>",
+      "control_type": 13
+    },
+    {
+      "id": "C1075",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 87>",
+      "control_type": 13
+    },
+    {
+      "id": "C1076",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 88>",
+      "control_type": 13
+    },
+    {
+      "id": "C1077",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 89>",
+      "control_type": 13
+    },
+    {
+      "id": "C1078",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 90>",
+      "control_type": 13
+    },
+    {
+      "id": "C1079",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 91>",
+      "control_type": 13
+    },
+    {
+      "id": "C1080",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 92>",
+      "control_type": 13
+    },
+    {
+      "id": "C1081",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 93>",
+      "control_type": 13
+    },
+    {
+      "id": "C1082",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 94>",
+      "control_type": 13
+    },
+    {
+      "id": "C1083",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 95>",
+      "control_type": 13
+    },
+    {
+      "id": "C1084",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 96>",
+      "control_type": 13
+    },
+    {
+      "id": "C1085",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 97>",
+      "control_type": 13
+    },
+    {
+      "id": "C1086",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 98>",
+      "control_type": 13
+    },
+    {
+      "id": "C1087",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 99>",
+      "control_type": 13
+    },
+    {
+      "id": "C1088",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 100>",
+      "control_type": 13
+    },
+    {
+      "id": "C1089",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 101>",
+      "control_type": 13
+    },
+    {
+      "id": "C1090",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 102>",
+      "control_type": 13
+    },
+    {
+      "id": "C1091",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 103>",
+      "control_type": 13
+    },
+    {
+      "id": "C1092",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 104>",
+      "control_type": 13
+    },
+    {
+      "id": "C1093",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 105>",
+      "control_type": 13
+    },
+    {
+      "id": "C1094",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 106>",
+      "control_type": 13
+    },
+    {
+      "id": "C1095",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 107>",
+      "control_type": 13
+    },
+    {
+      "id": "C1096",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 108>",
+      "control_type": 13
+    },
+    {
+      "id": "C1097",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 109>",
+      "control_type": 13
+    },
+    {
+      "id": "C1098",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 110>",
+      "control_type": 13
+    },
+    {
+      "id": "C1099",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 111>",
+      "control_type": 13
+    },
+    {
+      "id": "C1100",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 112>",
+      "control_type": 13
+    },
+    {
+      "id": "C1101",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 113>",
+      "control_type": 13
+    },
+    {
+      "id": "C1102",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 114>",
+      "control_type": 13
+    },
+    {
+      "id": "C1103",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 115>",
+      "control_type": 13
+    },
+    {
+      "id": "C1104",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 116>",
+      "control_type": 13
+    },
+    {
+      "id": "C1105",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 117>",
+      "control_type": 13
+    },
+    {
+      "id": "C1106",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 118>",
+      "control_type": 13
+    },
+    {
+      "id": "C1107",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 119>",
+      "control_type": 13
+    },
+    {
+      "id": "C1108",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 120>",
+      "control_type": 13
+    },
+    {
+      "id": "C1109",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 121>",
+      "control_type": 13
+    },
+    {
+      "id": "C1110",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 122>",
+      "control_type": 13
+    },
+    {
+      "id": "C1111",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 123>",
+      "control_type": 13
+    },
+    {
+      "id": "C1112",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 124>",
+      "control_type": 13
+    },
+    {
+      "id": "C1113",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 125>",
+      "control_type": 13
+    },
+    {
+      "id": "C1114",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 126>",
+      "control_type": 13
+    },
+    {
+      "id": "C1115",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 127>",
+      "control_type": 13
+    },
+    {
+      "id": "C1116",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 128>",
+      "control_type": 13
+    },
+    {
+      "id": "C1117",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 129>",
+      "control_type": 13
+    },
+    {
+      "id": "C1118",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 130>",
+      "control_type": 13
+    },
+    {
+      "id": "C1119",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 131>",
+      "control_type": 13
+    },
+    {
+      "id": "C1120",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 132>",
+      "control_type": 13
+    },
+    {
+      "id": "C1121",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 133>",
+      "control_type": 13
+    },
+    {
+      "id": "C1122",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 134>",
+      "control_type": 13
+    },
+    {
+      "id": "C1123",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 135>",
+      "control_type": 13
+    },
+    {
+      "id": "C1124",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 136>",
+      "control_type": 13
+    },
+    {
+      "id": "C1125",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 137>",
+      "control_type": 13
+    },
+    {
+      "id": "C1126",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 138>",
+      "control_type": 13
+    },
+    {
+      "id": "C1127",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 139>",
+      "control_type": 13
+    },
+    {
+      "id": "C1128",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 140>",
+      "control_type": 13
+    },
+    {
+      "id": "C1129",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 141>",
+      "control_type": 13
+    },
+    {
+      "id": "C1130",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 142>",
+      "control_type": 13
+    },
+    {
+      "id": "C1131",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 143>",
+      "control_type": 13
+    },
+    {
+      "id": "C1132",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 144>",
+      "control_type": 13
+    },
+    {
+      "id": "C1133",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 145>",
+      "control_type": 13
+    },
+    {
+      "id": "C1134",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 146>",
+      "control_type": 13
+    },
+    {
+      "id": "C1135",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 147>",
+      "control_type": 13
+    },
+    {
+      "id": "C1136",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 148>",
+      "control_type": 13
+    },
+    {
+      "id": "C1137",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 149>",
+      "control_type": 13
+    },
+    {
+      "id": "C1138",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 150>",
+      "control_type": 13
+    },
+    {
+      "id": "C1139",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 151>",
+      "control_type": 13
+    },
+    {
+      "id": "C1140",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 152>",
+      "control_type": 13
+    },
+    {
+      "id": "C1141",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 153>",
+      "control_type": 13
+    },
+    {
+      "id": "C1142",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 154>",
+      "control_type": 13
+    },
+    {
+      "id": "C1143",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 155>",
+      "control_type": 13
+    },
+    {
+      "id": "C1144",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 156>",
+      "control_type": 13
+    },
+    {
+      "id": "C1145",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 157>",
+      "control_type": 13
+    },
+    {
+      "id": "C1146",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 158>",
+      "control_type": 13
+    },
+    {
+      "id": "C1147",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 159>",
+      "control_type": 13
+    },
+    {
+      "id": "C1148",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 160>",
+      "control_type": 13
+    },
+    {
+      "id": "C1149",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 161>",
+      "control_type": 13
+    },
+    {
+      "id": "C1150",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 162>",
+      "control_type": 13
+    },
+    {
+      "id": "C1151",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 163>",
+      "control_type": 13
+    },
+    {
+      "id": "C1152",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 164>",
+      "control_type": 13
+    },
+    {
+      "id": "C1153",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 165>",
+      "control_type": 13
+    },
+    {
+      "id": "C1154",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 166>",
+      "control_type": 13
+    },
+    {
+      "id": "C1155",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 167>",
+      "control_type": 13
+    },
+    {
+      "id": "C1156",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 168>",
+      "control_type": 13
+    },
+    {
+      "id": "C1157",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 169>",
+      "control_type": 13
+    },
+    {
+      "id": "C1158",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 170>",
+      "control_type": 13
+    },
+    {
+      "id": "C1159",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 171>",
+      "control_type": 13
+    },
+    {
+      "id": "C1160",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 172>",
+      "control_type": 13
+    },
+    {
+      "id": "C1161",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 173>",
+      "control_type": 13
+    },
+    {
+      "id": "C1162",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 174>",
+      "control_type": 13
+    },
+    {
+      "id": "C1163",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 175>",
+      "control_type": 13
+    },
+    {
+      "id": "C1164",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 176>",
+      "control_type": 13
+    },
+    {
+      "id": "C1165",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 177>",
+      "control_type": 13
+    },
+    {
+      "id": "C1166",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 178>",
+      "control_type": 13
+    },
+    {
+      "id": "C1167",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 179>",
+      "control_type": 13
+    },
+    {
+      "id": "C1168",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 180>",
+      "control_type": 13
+    },
+    {
+      "id": "C1169",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 181>",
+      "control_type": 13
+    },
+    {
+      "id": "C1170",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 182>",
+      "control_type": 13
+    },
+    {
+      "id": "C1171",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 183>",
+      "control_type": 13
+    },
+    {
+      "id": "C1172",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 184>",
+      "control_type": 13
+    },
+    {
+      "id": "C1173",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 185>",
+      "control_type": 13
+    },
+    {
+      "id": "C1174",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 186>",
+      "control_type": 13
+    },
+    {
+      "id": "C1175",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 187>",
+      "control_type": 13
+    },
+    {
+      "id": "C1176",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 188>",
+      "control_type": 13
+    },
+    {
+      "id": "C1177",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 189>",
+      "control_type": 13
+    },
+    {
+      "id": "C1178",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 190>",
+      "control_type": 13
+    },
+    {
+      "id": "C1179",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 191>",
+      "control_type": 13
+    },
+    {
+      "id": "C1180",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 192>",
+      "control_type": 13
+    },
+    {
+      "id": "C1181",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 193>",
+      "control_type": 13
+    },
+    {
+      "id": "C1182",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 194>",
+      "control_type": 13
+    },
+    {
+      "id": "C1183",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 195>",
+      "control_type": 13
+    },
+    {
+      "id": "C1184",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 196>",
+      "control_type": 13
+    },
+    {
+      "id": "C1185",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 197>",
+      "control_type": 13
+    },
+    {
+      "id": "C1186",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 198>",
+      "control_type": 13
+    },
+    {
+      "id": "C1187",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 199>",
+      "control_type": 13
+    },
+    {
+      "id": "C1188",
+      "category": "Project",
+      "path": "Project/Memory Locations/<Mem Loc 200>",
+      "control_type": 13
+    },
+    {
+      "id": "C1189",
+      "category": "1289",
+      "path": "1289/1290",
+      "control_type": 13
+    },
+    {
+      "id": "C1190",
+      "category": "1289",
+      "path": "1289/1291",
+      "control_type": 13
+    },
+    {
+      "id": "C1191",
+      "category": "1289",
+      "path": "1289/1292",
+      "control_type": 13
+    },
+    {
+      "id": "C1192",
+      "category": "1289",
+      "path": "1289/1293",
+      "control_type": 13
+    },
+    {
+      "id": "C1193",
+      "category": "1289",
+      "path": "1289/1294",
+      "control_type": 13
+    },
+    {
+      "id": "C1194",
+      "category": "1289",
+      "path": "1289/1295",
+      "control_type": 13
+    },
+    {
+      "id": "C1195",
+      "category": "1289",
+      "path": "1289/1296",
+      "control_type": 13
+    },
+    {
+      "id": "C1196",
+      "category": "1289",
+      "path": "1289/1297",
+      "control_type": 13
+    },
+    {
+      "id": "C1197",
+      "category": "1289",
+      "path": "1289/1298",
+      "control_type": 13
+    },
+    {
+      "id": "C1198",
+      "category": "1289",
+      "path": "1289/1299",
+      "control_type": 13
+    },
+    {
+      "id": "C1199",
+      "category": "1289",
+      "path": "1289/1300",
+      "control_type": 13
+    },
+    {
+      "id": "C1200",
+      "category": "1289",
+      "path": "1289/1301",
+      "control_type": 13
+    },
+    {
+      "id": "C1201",
+      "category": "1289",
+      "path": "1289/1302",
+      "control_type": 13
+    },
+    {
+      "id": "C1202",
+      "category": "1289",
+      "path": "1289/1303",
+      "control_type": 13
+    },
+    {
+      "id": "C1203",
+      "category": "1289",
+      "path": "1289/1304",
+      "control_type": 13
+    },
+    {
+      "id": "C1204",
+      "category": "1289",
+      "path": "1289/1305",
+      "control_type": 13
+    },
+    {
+      "id": "C1205",
+      "category": "1289",
+      "path": "1289/1306",
+      "control_type": 13
+    },
+    {
+      "id": "C1206",
+      "category": "1289",
+      "path": "1289/1307",
+      "control_type": 13
+    },
+    {
+      "id": "C1207",
+      "category": "1289",
+      "path": "1289/1308",
+      "control_type": 13
+    },
+    {
+      "id": "C1208",
+      "category": "1289",
+      "path": "1289/1309",
+      "control_type": 13
+    },
+    {
+      "id": "C1209",
+      "category": "1289",
+      "path": "1289/1310",
+      "control_type": 13
+    },
+    {
+      "id": "C1210",
+      "category": "1289",
+      "path": "1289/1311",
+      "control_type": 13
+    },
+    {
+      "id": "C1211",
+      "category": "1289",
+      "path": "1289/1312",
+      "control_type": 13
+    }
+  ]
+}

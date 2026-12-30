@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "description": "Sanitized byte-level reference wire vectors for Pro Tools native EuDOF (TCP) and EUBM (UDP).",
+  "vectors": [
+    {
+      "id": "keepalive_0018_frame",
+      "layer": "eudof_tcp_full_frame",
+      "hex": "00000014000002cd967a2f2c000000000018000277aa1234",
+      "expected": {
+        "frame_len": 20,
+        "obj": 717,
+        "iface": 2524589868,
+        "flags": 0,
+        "meth": 24,
+        "kind": 2,
+        "our_node_id": 2007634484
+      }
+    },
+    {
+      "id": "meter_api_v4_surface_0013_payload",
+      "layer": "eudof_payload",
+      "iface": "0x967A2F2C",
+      "meth": "0x0013",
+      "hex": "0000000a0000000a0000000100000000000000000053455100000002000000000000000000534551000000020000005e0000000400534551000000000053455100000000",
+      "expected": {
+        "attr_id": 94,
+        "value": 4,
+        "meaning": "SurfaceMeterAPIVersion=4"
+      }
+    },
+    {
+      "id": "meter_api_v4_processor_0013_payload",
+      "layer": "eudof_payload",
+      "iface": "0x967A2F2C",
+      "meth": "0x0013",
+      "hex": "0000000a0000000a0000000100000000000000000053455100000002000000000000000000534551000000020000005f0000000400534551000000000053455100000000",
+      "expected": {
+        "attr_id": 95,
+        "value": 4,
+        "meaning": "ProcessorMeterAPIVersion=4"
+      }
+    },
+    {
+      "id": "strip_visible_on_006f_payload",
+      "layer": "eudof_payload",
+      "iface": "0xC4BD3600",
+      "meth": "0x006F",
+      "hex": "112233440000043a000000015566778800000001000000000000000000000003000000000000000055667788000000010000000000000000000000010000000b0000000100000aa40000000400000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": {
+        "word_count": 29,
+        "pt_node_id": 287454020,
+        "track_handle_id": 1082,
+        "track_handle_gen": 1,
+        "our_node_id": 1432778632,
+        "attr_id": 11,
+        "value": 1,
+        "local_proc_id": 2724,
+        "local_proc_gen": 4
+      }
+    },
+    {
+      "id": "surface_info_0012_reply_payload",
+      "layer": "eudof_payload",
+      "iface": "0x967A2F2C",
+      "meth": "0x0012",
+      "hex": "0000000000000000000000000000000000000000005345510000000000534551000000000053455100000000005345510000000000000000",
+      "expected": {
+        "byte_length": 56
+      }
+    },
+    {
+      "id": "transport_lamp_on_002f_record",
+      "layer": "eudof_002f_record",
+      "hex": "0053455100000054020001003b02000024000000410042003800320031004100340041002d0045004400460042002d0034003400300032002d0042003800370045002d00340044003700450030004600340042003900350036003100",
+      "expected": {
+        "tag": 2,
+        "value": true,
+        "owner_handle_id": 571,
+        "uuid": "AB821A4A-EDFB-4402-B87E-4D7E0F4B9561"
+      }
+    },
+    {
+      "id": "eubm_single_slot_minus30dbfs",
+      "layer": "eubm_udp_datagram",
+      "hex": "4555424d0101000044332211020002000a000000010000000000f0c10000f0c10000f0c1000000000000000000000000000000000000000001",
+      "expected": {
+        "magic": "EUBM",
+        "version": 1,
+        "bucket": 1,
+        "node_id": 287454020,
+        "first_slot": 2,
+        "last_slot": 2,
+        "seq": 10,
+        "frame": 1,
+        "updated": 1,
+        "reading_dbfs": -30.0,
+        "status": "ok"
+      }
+    }
+  ]
+}

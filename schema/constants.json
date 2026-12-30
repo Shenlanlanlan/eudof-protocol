@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0",
+  "protocol": "Pro Tools Native EuDOF (TCP) & EUBM (UDP)",
+  "framing": {
+    "header_bytes": 20,
+    "byte_order": "big-endian",
+    "min_frame_len": 16,
+    "max_frame_len": 16777216,
+    "keepalive_interval_sec": 4.0,
+    "idle_callback_drop_sec_approx": [
+      23,
+      27
+    ],
+    "persistent_strip_reuse_recommended": true
+  },
+  "mdns": {
+    "pro_tools_service_type": "_eucon_proxy._tcp.local.",
+    "client_callback_service_type": "_eucon._tcp.local.",
+    "txt_required": [
+      "EuCon_BE_Ver=2",
+      "Host_ID",
+      "IP_Address=127.0.0.1",
+      "NET_ADDR",
+      "ORB",
+      "RP"
+    ]
+  },
+  "interfaces": {
+    "ENGINE": {
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3
+    },
+    "NODE": {
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2
+    },
+    "SESSION_ATTR": {
+      "obj": "0x000004C2",
+      "iface": "0x2C390D58",
+      "kind": 1
+    }
+  },
+  "opcodes": [
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0001",
+      "name": "GetRootProcessor",
+      "summary": "Query Pro Tools root processor handle and node ID"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0002",
+      "name": "GetRootObjects",
+      "summary": "Enumerate all top-level root object handles (tracks, command roots)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x000B",
+      "name": "AttachToNode",
+      "summary": "Attach client surface node and trigger Pro Tools inbound callback TCP connection"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "oneway",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0013",
+      "name": "SetNodeAttribute",
+      "summary": "Set node int/string attributes (e.g. 0x5E/0x5F=4 V2 meters, 0x62 UDP addr, 0x4D Attention)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0014",
+      "name": "RemoteAssignSurfaces",
+      "summary": "Assign virtual strip processor & requested functions (fader=6, meters=63/73) on a track"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "oneway",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0018",
+      "name": "ClientKeepalive",
+      "summary": "Periodic client heartbeat (4B our_node_id, recommended every 4.0s)"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0012",
+      "name": "RemoteGetSurfaceInfo",
+      "summary": "Handshake query; client MUST reply with 56-byte surface info payload"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0015",
+      "name": "TopologyRebuildSync",
+      "summary": "Track add/delete / session-switch topology readiness poll; client MUST reply with 8B 0000000100000000"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_push",
+      "obj": "0x000002CD",
+      "iface": "0x967A2F2C",
+      "kind": 2,
+      "meth": "0x0018",
+      "name": "ServerHeartbeat",
+      "summary": "Periodic Pro Tools server heartbeat burst (~6s interval)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000004C2",
+      "iface": "0x2C390D58",
+      "kind": 1,
+      "meth": "0x0001",
+      "name": "RemoteGetStringAttributeByIntW",
+      "summary": "Read node UTF-16BE string attribute (e.g. 0x4D Attention, 0x71 LeftmostBank, 0x7F ClickFocus)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000004C2",
+      "iface": "0x2C390D58",
+      "kind": 1,
+      "meth": "0x0004",
+      "name": "RemoteGetIntAttributeByInt",
+      "summary": "Read node integer attribute"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x000004C2",
+      "iface": "0x2C390D58",
+      "kind": 1,
+      "meth": "0x000A",
+      "name": "RemoteGetAllAttributesForOneObjectRIFF",
+      "summary": "Read session metadata strings (session name and path)"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x000004C2",
+      "iface": "0x2C390D58",
+      "kind": 1,
+      "meth": "0x0004",
+      "name": "TrackListMutationSync",
+      "summary": "Synchronous track mutation notification; client MUST reply with 8B 0000000000000000"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0018",
+      "name": "RemoteViaNodeGetStringAttributeByIntW",
+      "summary": "Read processor UTF-16BE string attribute (3=UID, 4=PID, 5=UserName)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x001B",
+      "name": "RemoteViaNodeGetIntAttributeByInt",
+      "summary": "Read processor uint32 attribute (e.g. 0x80 click-focus area bitfield)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0021",
+      "name": "GetPropertyBag",
+      "summary": "Read typed property bag on a processor root (track GUID, type, name, color)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x002A",
+      "name": "EnumerateLeafControls",
+      "summary": "Enumerate leaf command controls under a command folder node"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x002B",
+      "name": "EnumerateSubblockSlots",
+      "summary": "Query sub-block slot layout prior to 0x0041 binding"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x002F",
+      "name": "BindControl",
+      "summary": "Bind a control for live callbacks and cold-read its current state"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0041",
+      "name": "BindParamBlock",
+      "summary": "Bind parameter block slots (plugins, panner axes, routing choices) and read metadata"
+    },
+    {
+      "direction": "bidirectional",
+      "mode": "oneway_or_push",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0046",
+      "name": "ControlEvent",
+      "summary": "116B control event: send fader/button/Touch/delta/attr writes, receive live automation & LED pushbacks"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0057",
+      "name": "ResolveSubblockOrRoute",
+      "summary": "Switch function_router sub-block mode (Inserts/Pan/Sends/IO) or commit routing"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0067",
+      "name": "EnumerateChildren",
+      "summary": "Enumerate child controls/folders with role index, control type, and p23 function ID"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "oneway",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x006F",
+      "name": "RemoteViaNodeProcessorSend",
+      "summary": "116B processor attribute send (w15=0x0B w16=1/0 activates standalone automation pushback)"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "oneway",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0087",
+      "name": "SubscribeMeters",
+      "summary": "Subscribe or unsubscribe EUBM UDP metering for assigned meter handles"
+    },
+    {
+      "direction": "client->pt",
+      "mode": "oneway",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0088",
+      "name": "UnbindControl",
+      "summary": "32B unbind request to stop callbacks on a bound local slot"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_push",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0000",
+      "name": "TSILParameterUpdate",
+      "summary": "Real-time TSIL/leanhean parameter, display-string, and track-name update list"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0007",
+      "name": "RemoteTransferTable",
+      "summary": "Transfers 17 built-in value lookup tables; client MUST reply with 4B 0x00000000"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0045",
+      "name": "SubblockRebuildSync",
+      "summary": "Routing/sub-block rebuild sync (e.g. Send assignment; observed 196B & 124B payloads); client MUST reply with 4B 0x00000000 or PT stalls ~6s"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x004D",
+      "name": "SurfaceFreezeSync",
+      "summary": "Surface readiness/freeze sync; client MUST reply with 8B 0000000100000000"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0072",
+      "name": "ScaleSync72",
+      "summary": "Scale/sync notification; client MUST reply with 4B 0x00000000"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_push",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x007D",
+      "name": "TrackColorEvent",
+      "summary": "116B track color change pushback"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_rpc",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x0083",
+      "name": "ScaleSync83",
+      "summary": "Scale/sync notification; client MUST reply with 4B 0x00000000"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_push",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x008C",
+      "name": "ClockTickEvent",
+      "summary": "8B transport/clock tick notification"
+    },
+    {
+      "direction": "pt->client",
+      "mode": "callback_push",
+      "obj": "0x00000010",
+      "iface": "0xC4BD3600",
+      "kind": 3,
+      "meth": "0x008D",
+      "name": "RemoteVisibilityChangedV2",
+      "summary": "Stateful V2 EUBM meter slot add/remove map (requires Meter API V4)"
+    }
+  ],
+  "attributes": {
+    "node": {
+      "0x4D": {
+        "dec": 77,
+        "type": "string",
+        "name": "AttentionTrack",
+        "access": "rw"
+      },
+      "0x5E": {
+        "dec": 94,
+        "type": "int",
+        "name": "SurfaceMeterAPIVersion",
+        "access": "w",
+        "standalone_value": 4
+      },
+      "0x5F": {
+        "dec": 95,
+        "type": "int",
+        "name": "ProcessorMeterAPIVersion",
+        "access": "w",
+        "standalone_value": 4
+      },
+      "0x62": {
+        "dec": 98,
+        "type": "string",
+        "name": "MeterUDPAddress",
+        "access": "w"
+      },
+      "0x71": {
+        "dec": 113,
+        "type": "string",
+        "name": "LeftmostBankTrack",
+        "access": "r"
+      },
+      "0x7F": {
+        "dec": 127,
+        "type": "string",
+        "name": "DAWClickFocusTrack",
+        "access": "r"
+      }
+    },
+    "processor": {
+      "3": {
+        "type": "string",
+        "name": "TrackUID"
+      },
+      "4": {
+        "type": "string",
+        "name": "TrackPersistenceID"
+      },
+      "5": {
+        "type": "string",
+        "name": "UserName"
+      },
+      "11": {
+        "hex": "0x0B",
+        "type": "int",
+        "name": "StripVisible",
+        "via": "0x006F"
+      },
+      "12": {
+        "hex": "0x0C",
+        "type": "int",
+        "name": "AttrSurfaceVisible",
+        "via": "0x0046"
+      },
+      "80": {
+        "hex": "0x50",
+        "type": "int",
+        "name": "AttrShowPlugin",
+        "via": "0x0046"
+      },
+      "128": {
+        "hex": "0x80",
+        "type": "int",
+        "name": "ClickFocusAreaBitfield",
+        "via": "0x001B"
+      }
+    }
+  },
+  "value_tables": {
+    "volume_db": "5EF48E91-6EBF-4440-B16A-D1AA4B886619",
+    "pan_lr": "0D099843-9340-491D-9AD5-E34222A1D513",
+    "automation_mode": "EBB4EC46-8306-4D7E-A745-7C857D8F27D3"
+  },
+  "subblock_modes": {
+    "0": "Inserts",
+    "1": "Input",
+    "2": "Dynamics",
+    "3": "EQ",
+    "4": "Sends",
+    "5": "Pan",
+    "6": "Groups",
+    "7": "Output",
+    "8": "HEAT"
+  },
+  "p23_roles": {
+    "1": "track_name",
+    "2": "input_routing",
+    "3": "output_routing",
+    "4": "track_number",
+    "5": "channel_format",
+    "6": "volume_fader",
+    "7": "input_monitor",
+    "9": "solo",
+    "10": "select",
+    "12": "record_led",
+    "13": "track_alt_toggle",
+    "14": "automation_mode",
+    "15": "strip_rotary",
+    "21": "function_router",
+    "27": "inserts_block",
+    "28": "sends_block",
+    "39": "inserts_bypass_category",
+    "40": "dynamics_bypass_category",
+    "41": "eq_bypass_category",
+    "56": "panner_2d_xy",
+    "60": "fader_active",
+    "63": "meter_main",
+    "73": "meter_gr",
+    "80": "meter_scale",
+    "100": "record_arm",
+    "111": "meter_pec_direct"
+  },
+  "channel_strip_0067_roles": {
+    "0": "fader_or_mute",
+    "7": "solo",
+    "8": "select",
+    "9": "record_led",
+    "10": "record_arm",
+    "15": "input_monitor",
+    "18": "auto_status",
+    "19": "auto_mode",
+    "35": "inserts_on",
+    "36": "eq_on",
+    "37": "dynamics_on"
+  },
+  "control_event_types_0046": {
+    "0": "value_or_toggle_impulse",
+    "1": "hardware_touch",
+    "7": "mute_toggle_impulse"
+  },
+  "automation_modes": {
+    "0": "off",
+    "1": "read",
+    "2": "write",
+    "3": "touch",
+    "4": "latch",
+    "5": "touch_latch"
+  },
+  "eubm": {
+    "magic": "EUBM",
+    "header_bytes": 24,
+    "header_struct_le": "<4sBBHIHHII",
+    "silence_floor_dbfs": -143.9,
+    "sentinel_threshold": -999.0,
+    "statuses": [
+      "ok",
+      "silence_floor",
+      "sentinel_uninitialized",
+      "stale",
+      "slot_missing",
+      "unmapped_008d"
+    ]
+  }
+}
