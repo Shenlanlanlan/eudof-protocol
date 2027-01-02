@@ -1,5 +1,5 @@
 direction,mode,obj,iface,kind,meth,name,summary
-client->pt,rpc,0x000002CD,0x967A2F2C,2,0x0001,GetRootProcessor,Query Pro Tools root processor handle and node ID
+client->pt,rpc,0x000002CD,0x967A2F2C,2,0x0001,GetNodeInfo,"Send 00000000; first 4 bytes of reply return Pro Tools pt_node_id"
 client->pt,rpc,0x000002CD,0x967A2F2C,2,0x0002,GetRootObjects,"Enumerate all top-level root object handles (tracks, command roots)"
 client->pt,rpc,0x000002CD,0x967A2F2C,2,0x000B,AttachToNode,Attach client surface node and trigger Pro Tools inbound callback TCP connection
 client->pt,oneway,0x000002CD,0x967A2F2C,2,0x0013,SetNodeAttribute,"Set node int/string attributes (e.g. 0x5E/0x5F=4 V2 meters, 0x62 UDP addr, 0x4D Attention)"
@@ -16,7 +16,7 @@ client->pt,rpc,0x00000010,0xC4BD3600,3,0x0018,RemoteViaNodeGetStringAttributeByI
 client->pt,rpc,0x00000010,0xC4BD3600,3,0x001B,RemoteViaNodeGetIntAttributeByInt,Read processor uint32 attribute (e.g. 0x80 click-focus area bitfield)
 client->pt,rpc,0x00000010,0xC4BD3600,3,0x0021,GetPropertyBag,"Read typed property bag on a processor root (track GUID, type, name, color)"
 client->pt,rpc,0x00000010,0xC4BD3600,3,0x002A,EnumerateLeafControls,Enumerate leaf command controls under a command folder node
-client->pt,rpc,0x00000010,0xC4BD3600,3,0x002B,EnumerateSubblockSlots,Query sub-block slot layout prior to 0x0041 binding
+client->pt,rpc,0x00000010,0xC4BD3600,3,0x002B,GetSubblockParamCount,Query sub-block parameter count prior to 0x0041 batch binding
 client->pt,rpc,0x00000010,0xC4BD3600,3,0x002F,BindControl,Bind a control for live callbacks and cold-read its current state
 client->pt,rpc,0x00000010,0xC4BD3600,3,0x0041,BindParamBlock,"Bind parameter block slots (plugins, panner axes, routing choices) and read metadata"
 bidirectional,oneway_or_push,0x00000010,0xC4BD3600,3,0x0046,ControlEvent,"116B control event: send fader/button/Touch/delta/attr writes, receive live automation & LED pushbacks"

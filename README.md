@@ -69,17 +69,16 @@
 
 ---
 
-## 仓库内容与文档导航
+## 仓库结构与阅读指南
 
-本仓库同时提供**双语协议文档**与**机器可读的协议 Schema、全量命令目录和字节级校验向量**：
+本仓库采用**「一份主页 + 一份完整主规范 + 机器可读数据」**的极简架构，无多份分散文档；任何开发者或 AI Agent 仅凭 `PROTOCOL.md` 与下方数据即可使用任意编程语言从零实现独立客户端：
 
-| 顺序 | 内容 | 简体中文 | English | 机器可读数据 |
-|---:|---|---|---|---|
-| 1 | **架构模型与连接生命周期** — 双 TCP + UDP 架构、六阶段流程与核心不变量 | [architecture-and-lifecycle.md](docs/zh/architecture-and-lifecycle.md) | [architecture-and-lifecycle.md](docs/en/architecture-and-lifecycle.md) | — |
-| 2 | **能力全景与技术范围** — 各功能域表现、焦点与电平语义及版本边界 | [capabilities-and-boundaries.md](docs/zh/capabilities-and-boundaries.md) | [capabilities-and-boundaries.md](docs/en/capabilities-and-boundaries.md) | — |
-| 3 | **完整线协议规范** — 二进制参考手册（帧头、操作码、属性、角色、EUBM） | [wire-protocol.md](docs/zh/wire-protocol.md) | [wire-protocol.md](docs/en/wire-protocol.md) | — |
-| 4 | **操作码总表与 1,211 条全局命令目录** — 全部 35 条操作码、协议常量与 Pro Tools 2026.4 命令路径 | [reference-tables.md](docs/zh/reference-tables.md) | [reference-tables.md](docs/en/reference-tables.md) | [`constants.json`](schema/constants.json) · [`opcodes.csv`](schema/opcodes.csv) · [`commands.json`](catalog/global_commands_pt2026_4.json) · [`commands.csv`](catalog/global_commands_pt2026_4.csv) |
-| 5 | **字节级参考向量** — 带逐字段注释的测试向量，用于校验任意语言编解码器 | [wire-vectors.md](docs/zh/wire-vectors.md) | [wire-vectors.md](docs/en/wire-vectors.md) | [`reference_vectors.json`](vectors/reference_vectors.json) |
+| 文件 / 目录 | 说明 |
+|---|---|
+| **[`PROTOCOL.md`](PROTOCOL.md)**（[English](PROTOCOL.en.md)） | **唯一完整技术主规范**：按「架构与对象树 → 服务发现与二进制原语 → 握手与 7 类必答回调 → 对象树枚举 → 控件冷读与 `0x0046`/`TSIL` 事件 → 插件/路由/3D 声像子块 → 独立激活与 `EUBM` 实时电平 → 8 条生产级工程铁律 → 35 操作码总表与 17 组向量索引」自底向上编排 |
+| [`schema/constants.json`](schema/constants.json) · [`schema/opcodes.csv`](schema/opcodes.csv) | 全部 35 个已验证操作码、接口常量、属性 ID、`p23`/`0x0067` 角色映射与 32 档 `EUBM` Bucket 表 |
+| [`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json) · [`.csv`](catalog/global_commands_pt2026_4.csv) | Pro Tools Studio 2026.4 全量 **1,211 条**全局命令（24 个顶层分类路径与节点类型） |
+| [`vectors/reference_vectors.json`](vectors/reference_vectors.json) | **17 组**经代码校验的脱敏全链路字节向量（覆盖握手、属性包、绑定/冷读、推子、子块、TSIL、可见性、电平映射与 `EUBM` UDP 包），用于单元测试任意语言编解码器 |
 
 ---
 

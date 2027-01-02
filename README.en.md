@@ -69,17 +69,16 @@ Opening up Pro Tools' native control plane unlocks a wide spectrum of applicatio
 
 ---
 
-## Repository Contents & Documentation Guide
+## Repository Layout & Reading Guide
 
-This repository combines bilingual technical specifications with machine-readable schemas, catalogs, and byte-level test fixtures:
+This repository uses a clean **"one README + one complete master specification + machine-readable data"** layout — no fragmented multi-doc trees. Any developer or AI agent can implement an independent client from scratch in any language using `PROTOCOL.en.md` and the datasets below:
 
-| Step | Resource | English | 简体中文 | Machine-Readable Data |
-|---:|---|---|---|---|
-| 1 | **Architecture & Connection Lifecycle** — Dual-TCP + UDP design, 6-stage lifecycle, and key invariants | [architecture-and-lifecycle.md](docs/en/architecture-and-lifecycle.md) | [architecture-and-lifecycle.md](docs/zh/architecture-and-lifecycle.md) | — |
-| 2 | **Capabilities & Technical Scope** — Domain behavior, focus & meter semantics, edition boundaries | [capabilities-and-boundaries.md](docs/en/capabilities-and-boundaries.md) | [capabilities-and-boundaries.md](docs/zh/capabilities-and-boundaries.md) | — |
-| 3 | **Wire Protocol Specification** — Complete binary reference (headers, opcodes, attributes, roles, EUBM) | [wire-protocol.md](docs/en/wire-protocol.md) | [wire-protocol.md](docs/zh/wire-protocol.md) | — |
-| 4 | **Opcode Registry & 1,211 Command Catalog** — All 35 RPC/callback opcodes, constants, and Pro Tools 2026.4 command paths | [reference-tables.md](docs/en/reference-tables.md) | [reference-tables.md](docs/zh/reference-tables.md) | [`constants.json`](schema/constants.json) · [`opcodes.csv`](schema/opcodes.csv) · [`commands.json`](catalog/global_commands_pt2026_4.json) · [`commands.csv`](catalog/global_commands_pt2026_4.csv) |
-| 5 | **Reference Wire Vectors** — Annotated hex payloads for validating encoders/decoders in any language | [wire-vectors.md](docs/en/wire-vectors.md) | [wire-vectors.md](docs/zh/wire-vectors.md) | [`reference_vectors.json`](vectors/reference_vectors.json) |
+| File / Directory | Description |
+|---|---|
+| **[`PROTOCOL.en.md`](PROTOCOL.en.md)** ([简体中文](PROTOCOL.md)) | **Single complete master specification**: structured bottom-up from Architecture & Object Tree → Discovery & Primitives → Handshake & 7 Mandatory Callbacks → Tree Enumeration → Controls & `0x0046`/`TSIL` Events → Dynamic Subblocks (Plugins/Routing/3D Pan) → Standalone Activation & `EUBM` Metering → 8 Production Invariants → 35-Opcode Registry & 17-Vector Index |
+| [`schema/constants.json`](schema/constants.json) · [`schema/opcodes.csv`](schema/opcodes.csv) | All 35 verified opcodes, interface constants, attribute IDs, `p23`/`0x0067` role tables, and the 32-entry `EUBM` bucket table |
+| [`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json) · [`.csv`](catalog/global_commands_pt2026_4.csv) | Complete **1,211** Pro Tools Studio 2026.4 global commands across 24 root categories |
+| [`vectors/reference_vectors.json`](vectors/reference_vectors.json) | **17** code-verified, sanitized end-to-end hex wire vectors (handshake, PropertyBag, bind/cold-read, fader, subblock, TSIL, visibility, meter map, and `EUBM` UDP) for unit-testing encoders/decoders in any language |
 
 ---
 

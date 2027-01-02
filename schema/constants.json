@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "protocol": "Pro Tools Native EuDOF (TCP) & EUBM (UDP)",
   "framing": {
     "header_bytes": 20,
@@ -14,8 +14,10 @@
     "persistent_strip_reuse_recommended": true
   },
   "mdns": {
-    "pro_tools_service_type": "_eucon_proxy._tcp.local.",
-    "client_callback_service_type": "_eucon._tcp.local.",
+    "service_type_template": "_EuDOF-<AlphanumericLocalHostName>._tcp.local.",
+    "host_name_rule": "Read macOS LocalHostName (scutil --get LocalHostName) and strip all non-alphanumeric characters matching [^A-Za-z0-9]",
+    "client_instance_name_template": "EUCON_Node_Browser <Host_ID> <node_num>",
+    "ptsl_port_to_exclude": 31416,
     "txt_required": [
       "EuCon_BE_Ver=2",
       "Host_ID",
@@ -50,8 +52,8 @@
       "iface": "0x967A2F2C",
       "kind": 2,
       "meth": "0x0001",
-      "name": "GetRootProcessor",
-      "summary": "Query Pro Tools root processor handle and node ID"
+      "name": "GetNodeInfo",
+      "summary": "Send 00000000; first 4 bytes of reply return Pro Tools pt_node_id"
     },
     {
       "direction": "client->pt",
@@ -220,8 +222,8 @@
       "iface": "0xC4BD3600",
       "kind": 3,
       "meth": "0x002B",
-      "name": "EnumerateSubblockSlots",
-      "summary": "Query sub-block slot layout prior to 0x0041 binding"
+      "name": "GetSubblockParamCount",
+      "summary": "Query sub-block parameter count prior to 0x0041 batch binding"
     },
     {
       "direction": "client->pt",
@@ -475,9 +477,13 @@
     }
   },
   "value_tables": {
-    "volume_db": "5EF48E91-6EBF-4440-B16A-D1AA4B886619",
-    "pan_lr": "0D099843-9340-491D-9AD5-E34222A1D513",
-    "automation_mode": "EBB4EC46-8306-4D7E-A745-7C857D8F27D3"
+    "volume_db": {
+      "guid_dynamic_per_launch": true,
+      "detection_rule": "Match 0x0007 table with entry_count == 1024 and last label_long in ['12.0 dB', '+12.0 dB'] (767 = 0.0 dB, 1023 = +12.0 dB)"
+    },
+    "automation_mode": {
+      "detection_rule": "Match 0x0007 table with entry_count == 12 containing {'off', 'read', 'touch', 'latch'} (not the 11-entry variant)"
+    }
   },
   "subblock_modes": {
     "0": "Inserts",
@@ -531,10 +537,17 @@
     "36": "eq_on",
     "37": "dynamics_on"
   },
+  "control_event_components_0046": {
+    "1": "absolute_value_or_button_or_touch",
+    "2": "signed_rotary_delta",
+    "3": "surface_attribute_write"
+  },
   "control_event_types_0046": {
-    "0": "value_or_toggle_impulse",
+    "0": "value_or_delta_or_toggle_impulse",
     "1": "hardware_touch",
-    "7": "mute_toggle_impulse"
+    "2": "plugin_mount_menu_confirm_impulse",
+    "7": "mute_toggle_impulse",
+    "8": "send_route_confirm_or_insert_bypass_impulse"
   },
   "automation_modes": {
     "0": "off",
@@ -546,8 +559,15 @@
   },
   "eubm": {
     "magic": "EUBM",
+    "version": 1,
     "header_bytes": 24,
     "header_struct_le": "<4sBBHIHHII",
+    "meter_bucket_sizes": [
+      4, 8, 13, 17, 21, 25, 29, 33,
+      37, 42, 46, 50, 54, 58, 62, 66,
+      70, 74, 78, 82, 86, 90, 94, 98,
+      102, 106, 110, 114, 118, 122, 126, 130
+    ],
     "silence_floor_dbfs": -143.9,
     "sentinel_threshold": -999.0,
     "statuses": [
@@ -556,7 +576,9 @@
       "sentinel_uninitialized",
       "stale",
       "slot_missing",
-      "unmapped_008d"
+      "unmapped_008d",
+      "invalid_nonfinite",
+      "truncated"
     ]
   }
 }
