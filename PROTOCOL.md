@@ -18,7 +18,7 @@
 6. [动态子块：AAX 插件、I/O 与 Send 路由、5.1 / Atmos 3D 声像](#6-动态子块aax-插件io-与-send-路由51--atmos-3d-声像)
 7. [独立运行激活、四层焦点与 EUBM UDP 实时电平](#7-独立运行激活四层焦点与-eubm-udp-实时电平)
 8. [生产级客户端工程铁律与能力边界](#8-生产级客户端工程铁律与能力边界)
-9. [全部 35 条操作码总表与 17 组参考测试向量](#9-全部-35-条操作码总表与-17-组参考测试向量)
+9. [全部 35 条操作码总表与 22 组参考测试向量](#9-全部-35-条操作码总表与-22-组参考测试向量)
 
 ---
 
@@ -121,7 +121,7 @@ Pro Tools 节点 (pt_node_id，由 0x0001 获取)
      - `IP_Address=127.0.0.1`
      - `NET_ADDR=127.0.0.1:<cb_port>`
      - `ORB=<node_num>`
-     - `RP=<cb_port + 1>`
+     - `RP=<cb_port + 1>`（仅作为 Bonjour 兼容元数据占位，**无需**在 `cb_port + 1` 上实际 `listen()`；Pro Tools 仅回连 `NET_ADDR` 中的 `<cb_port>`）
   5. 注册后等待约 `0.5 s` 让 mDNS 生效，再发起 `0x000B AttachToNode`。
 
 ### 2.2 20 字节大端 TCP 帧格式（`EuDOF`）
@@ -177,6 +177,7 @@ Pro Tools 节点 (pt_node_id，由 0x0001 获取)
        - `ptype ∈ {1, 5}`（字符串）：`nchars (u32 LE)` + `utf16le_bytes[nchars * 2]`（去除尾部 `\x00`）
        - `ptype ∈ {3, 7}`（32 位无符号整数）：`val (u32 LE)`
        - `ptype == 4`（32 位浮点）：`val (f32 LE)`
+       - **未知 `ptype` 兜底策略**：`PropertyBag` 条目头不含单条字节长度字段；若遇到上述 5 种之外的未知 `ptype`，切勿猜测跳过字节数，应**立即停止继续解析并返回已成功解码的全部属性**（所有核心轨道与根键 `0x03`/`0x1E`/`0x2C`/`0x2D` 均在上述已知类型中）。
 
 ---
 
@@ -195,7 +196,7 @@ Pro Tools 节点 (pt_node_id，由 0x0001 获取)
      pack_utf16be(surf_guid)        # 随机大写 UUID 字符串（36字符）
      pack_utf16be(surf_guid)        # 重复一遍相同 UUID
      pack("!I", our_node_id)        # 客户端 32 位节点 ID
-     pack_ascii(surface_class)      # 控制面身份，如 "Artist" 或 "S6"
+     pack_ascii(surface_class)      # 控制面身份，如 "Artist" 或 "S6"（两者在独立回推与 EUBM 上表现一致，推荐默认 "Artist"）
      pack_ascii("Any")              # 目标宿主过滤（"Any"）
      ```
    - 行为：发送 `0x000B` 后，Pro Tools 立即通过 Bonjour 解析 `svc_name` 并反向 `connect()` 到 `127.0.0.1:<cb_port>`，在回调通道完成 `0x0012` 查询与 17 张数值表下发后，才会返回 `0x000B` 的回复帧（回复末尾倒数 `[-8:-4]` 亦含 `pt_node_id`）。
@@ -221,7 +222,7 @@ Pro Tools 在握手期间连续推送约 17 条 `ENGINE : 0x0007` 回调帧，�
 
 ```text
 guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
-(跳过可能的填充直到 \x00SEQ)
+(可能含 0+ 字节填充/元数据，解析器须用 find(b"\x00SEQ", 4 + guid_bytes_len) 向前定位)
 \x00SEQ | entry_count (u32 BE)
 重复 entry_count 次：
   int_val   (u32 BE)     # 离散索引值
@@ -271,13 +272,13 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
     pad   (i32 BE)     # +16..20
     nt    (u32 BE)     # +20..24  控件节点类型（如 2=推子, 7=旋钮, 13=枚举, 14=命令文件夹, 15=文本标签）
     p23   (u32 BE)     # +24..28  EUCON 功能编号（见 §4.3）
-    tail  (12 bytes)   # +28..40  固定 12 字节尾部（每项句柄区总长 40 字节）
+    tail  (12 bytes)   # +28..40  固定 12 字节不透明保留尾部（解析时直接跳过，每项句柄区总长固定 40 字节）
     ```
   - 构造子句柄：`pack("!IIII", nid, hid, gen, 0)`。
   - **读取轨道文本元数据**：当 `nt == 15` 且 `p23 ∈ {1, 2, 3, 4, 5}` 时，临时调用 `0x002F BindControl` 并解析回复中的 UTF-16LE 标签（见 §5.1），分别得到**轨名 (`1`)、输入路由 (`2`)、输出路由 (`3`)、轨号 (`4`)、声道格式 (`5`)**，读完立即 `0x0088` 解绑！
 - **`ENGINE : 0x002A`（`EnumerateLeafControls`，用于全局命令树）**：
   - 请求载荷：`folder_handle (16B) + \x00SEQ(0) (8B)`。
-  - 当某命令文件夹节点（`nt == 0x0E`）调用 `0x0067` 返回空时，改调 `0x002A`；其回复项结构与 `0x0067` 相同（`name_utf16be + 40B`，其中 `[0:16]` 为句柄、`[20:24]` 为 `nt`），唯一区别是每项 40B 之后若紧跟 `\x00SEQ`，需额外跳过 `8 + blen` 字节的附加块。
+  - 当某命令文件夹节点（`nt == 0x0E`）调用 `0x0067` 返回空时，改调 `0x002A`；其回复项结构与 `0x0067` 相同（`name_utf16be + 40B`，其中 `[0:16]` 为句柄、`[20:24]` 为 `nt`），唯一区别是每项 40B 之后若紧跟 4 字节 `\x00SEQ`，其后 4 字节 `blen (u32 BE)` 为**字节长度**（非条目数），需额外跳过 `8 + blen` 字节。
   - 递归深度上限 5 层，即可枚举全部 **1,211 条 Pro Tools 2026.4 全局命令**（完整目录见 [`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json)）。
 
 ### 4.3 `p23` 功能编号表与 `0x0067` 槽位 `role` 表
@@ -307,10 +308,10 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
   ```text
   pt_handle  (16B)                       # 目标控件 16B 句柄
   our_h      (16B) = !IIII(our_node_id, slot, 1, 0)
-  lbl        (UTF-16BE) = pack_utf16be(f"{slot:02d}"[-2:])   # 8B (len=4 + 2个UTF-16BE字符)
-  our_h2     (16B) = !IIII(our_node_id, slot, 1, slot & 0xFF)
+  lbl        (UTF-16BE) = pack_utf16be(f"{slot:02d}"[-2:])   # 8B 任意 2 字符短标签（惯例取十进制末两位）
+  our_h2     (16B) = !IIII(our_node_id, slot, 1, slot & 0xFF) # 第 4 词放 slot 低字节作为不透明子槽位标签
   meta       (20B) = !IIIII(0xFFFFFFFF, ntype, p23, 0xFFFFFFFF, 0xFFFFFFFF)
-  flags_tail (106B)= b"01000" + (101 × 0x00)
+  flags_tail (106B)= b"01000" + (101 × 0x00)                  # 固定 106B 观测能力位块（ASCII "01000" + 101 字节零，原样发送即可）
   ```
 - **`0x0088 UnbindControl` 单向请求载荷（32 字节）**：
   ```text
@@ -339,7 +340,7 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
 将 `w[0..28]` 初始化为 29 个 `0`，填充以下槽位并 `pack("!29I", *w)`：
 - `w[0..2]` = `pt_nid, pt_hid, pt_gen`（目标控件句柄）
 - `w[3]` = `our_node_id`
-- `w[4]` = `component`（`1` = 绝对值/按键/Touch；`2` = 有符号相对旋钮增量 `delta`）
+- `w[4]` = `component`（`1` = 绝对值/按键/Touch；`2` = 有符号相对旋钮增量 `delta`，步进菜单/枚举常用 `±1`，连续插件旋钮常用 `±5..±20` 并通过 `TSIL` 回读实际落点）
 - `w[6]` = `event_type`：
   - `0`：绝对值写入（推子 `0..1023`、自动化模式 `0..5`、2D 声像 `y*101+x`、RecordArm `0/1`）、相对旋钮增量（配合 `comp=2`）、Solo/Select/全局命令脉冲（`val=1` 停 `20–30 ms` 后 `val=0`）
   - `1`：**硬件 Touch**（`val=1` 按下、`val=0` 松开；写推子、自动化、旋钮、声像必须成对包裹，写完后保持约 `15 ms` 再松开）
@@ -352,7 +353,7 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
 #### (B) 出站：设置表面属性（如激活子块初始洪泛、开关插件窗口）
 - `w[0..2]` = 目标句柄 `nid, hid, gen`
 - `w[3] = our_node_id`、`w[4] = 3`、`w[7] = 4`
-- `w[9]` = 可选序列标识（如 `0x2B00 + (seq & 0xFF)`）
+- `w[9]` = 可选关联序号标签（填 `0` 或 `0x2B00 + (seq & 0xFF)` 均可正常工作）
 - `w[10] = our_node_id`、`w[11] = 1`、`w[14] = 1`
 - `w[15] = attr_id`：**`0x0C (12)`** = 激活子块初始参数值推送；**`80 (0x50)`** = `AttrShowPlugin` 打开/关闭插件窗
 - `w[16] = value`（`1` 开 / `0` 关）、`w[17] = local_slot_or_base`、`w[18] = 1`
@@ -367,12 +368,11 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
 ### 5.4 其他三大入站实时推送回调
 
 1. **旋钮/插件参数实时值推送（`ENGINE : 0x0000`，`TSIL` / `leanhean`）**：
-   - 载荷中查找 ASCII 魔数 `b"leanhean"`，跳过 8 字节后得 `tail`；
-   - `count = unpack("<I", tail[8:12])[0]`，从偏移 `p = 12` 开始循环 `count` 次（全小端）：
+   - 载荷中查找 ASCII 魔数 `b"leanhean"`，跳过 8 字节后得 `tail`；`tail[0:8]` 为 8 字节保留子头，`count = unpack("<I", tail[8:12])[0]`，从偏移 `p = 12` 开始循环 `count` 次（全小端，严格按下方 **`if / elif / else` 优先级**判断）：
      - 先读 20 字节头：`param_id, flag, val_u32, extra1, extra2 = unpack("<IIIII", tail[p:p+20])`
-     - **分支 1（归一化浮点，28B）**：若 `val_u32 == 0x0BADF00D`，则 `float32_val = unpack("<f", tail[p+20:p+24])[0]`，`p += 28`。
-     - **分支 2（带显示文本，变长）**：若 `1 <= extra2 <= 6`，则紧随 `extra2` 个 UTF-16LE 字符串（每个为 `<I nchars + nchars*2` 字节，例如 `extra2=3` 时依次为长/中/短显示文本 `"5.99 kHz"`, `"5.99 kHz"`, `"5.99"`），`p` 推进到字符串结束处。
-     - **分支 3（纯整数，20B）**：其余情况值为 `val_u32`，`p += 20`。
+     - **优先级 1（归一化浮点，28B）**：若 `val_u32 == 0x0BADF00D` 且 `p + 28 <= len(tail)`，则 `float32_val = unpack("<f", tail[p+20:p+24])[0]`（`tail[p+24:p+28]` 为 4 字节保留/填充），`p += 28`。
+     - **优先级 2（带显示文本，变长）**：否则若 `1 <= extra2 <= 6`，尝试连续读取 `extra2` 个 UTF-16LE 字符串（每个为 `<I nchars + nchars*2` 字节，且 `nchars <= 256`，例如 `extra2=3` 时依次为长/中/短显示文本 `"5.99 kHz"`, `"5.99 kHz"`, `"5.99"`），全部不越界则 `p` 推进到字符串结束处；若任一越界则回退为纯整数分支（`p += 20`）。
+     - **优先级 3（纯整数，20B）**：其余情况值为 `val_u32`，`p += 20`。
    - **过滤提示**：`param_id ∈ {13, 561}` 为系统杂项事件，旋钮缓存通常忽略。
 2. **轨道颜色变化回调（`ENGINE : 0x007D`，116 字节 = `!29I`）**：
    - `w[1]=slot`、`w[15]=attr`、`w[16]=argb`（`0xAARRGGBB`）、`w[17]=track_hid`。
@@ -407,7 +407,7 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
   ```text
   pt_blk_h[:12] (12B) + pack("!I", our_node_id) (4B)
   our_h (16B) = !IIII(our_node_id, slot_base, 1, 8)
-  pack_utf16be(base_path)         # 任意唯一虚拟路径，如 "<UUID>/6849/10909"
+  pack_utf16be(base_path)         # 客户端自选唯一虚拟树路径，如 "2ED111B9-B4E6-41C1-8D87-984079537185/6849/10909"（6849/10909 与子项 /10910+i 仅为无特殊魔数的虚拟节点编号，保证同批唯一非空即可）
   \x00SEQ + pack("!I", num_slots)
   重复 i = 0 .. num_slots-1：
     pack_utf16be(f"{base_path}/{10910 + i}")
@@ -415,9 +415,9 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
     pack("!II", slot_base + 1 + i, 1) + b"0000"
   20 × 0x00 + 2 × \x00SEQ(0) (36B)
   ```
-- **回复解析**：
-  1. 扫描所有匹配 `pack("!I", pt_node_id)` 的位置，校验 `0 < hid < 0x10000000`、`1 <= gen <= 100000` 且偏移 `+12` 字节为 `'0'` 或 `'1'`，切分出每个槽位块 `chunk`。
-  2. **提取 `tsil_id`**：在 `chunk` 的 UTF-16BE 字符串中找以 `"ProTools "` 开头的持久化路径，末尾 `/(\d+)$` 的数字即为对应 `CB 0x0000 (TSIL)` 的 `param_id`！
+- **回复解析**（见参考向量 `bind_param_block_0041_reply`）：
+  1. 因不同插件/声像/路由子块的槽位外层前缀长度可变，最稳健的跨版本分块方式是从偏移 `16` 起扫描匹配 `pack("!I", pt_node_id)` 的位置，校验 `0 < hid < 0x10000000`、`1 <= gen <= 100000` 且偏移 `+12` 字节为 `'0'` 或 `'1'`，切分出每个槽位块 `chunk`。
+  2. **提取 `tsil_id`**：在 `chunk` 的 UTF-16BE 字符串中匹配包含 `"ProTools "` 的持久化路径（用子串/正则 `ProTools [^\x00]*/(\d+)$`，避免较短路径的 UTF-16BE 长度前缀落入可打印 ASCII 区间时干扰 `startswith`），末尾数字即为对应 `CB 0x0000 (TSIL)` 的 `param_id`！
   3. **提取参数/槽位名**：从 `00 ff ff 00 00 00 00 00 00` 魔数解出 UTF-16LE 标签列表，首项即权威名称（如 `"a Dyn3 Comp/Lim"` 或 `"Band 1 Gain"`）；空插件槽仅为单字母 `"b"`；未激活插件名以 `"@"` 开头。
   4. **提取初始显示值**：第一个 `\x00\xff\xff` 魔数之前的非路径/非 UUID UTF-16BE 字符串即为当前参数值快照（如 `"5.99 kHz"`）。
   5. **提取 I/O 内联选项列表（用于 Input/Output/Send 枚举）**：在 `0x0041` 原始回复中定位 `00 11 00 00 00 00` + `cnt (u16 BE)` + `00 ff ff` + 9 字节零填充，随后 `cnt` 项，每项含 3 个 `u16BE nchars + 2B pad + UTF-16BE` 字符串及可选 `00000000` 间隔；首个列表为物理 I/O，第二个列表为 Bus 总线列表。
@@ -457,13 +457,15 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
           + b"\x00SEQ" + pack("!I", 1) + pack("!i", fn) + ncd
           + b"\x00SEQ\x00\x00\x00\x00" + pack("!I", 0)
   ```
-- **`0x0014` 回复解析（确定性提取 `meter_id, meter_gen`）**：
-  - 偏移 `p = 44`（跳过 12B 头 + 32B 句柄）；
-  - 跳过 UTF-16BE 字符串：`p += 4 + unpack("!I", rep[p:p+4])[0]`；
-  - 若 `rep[p:p+4] == b"\x00SEQ"`，跳过附加字节块：`p += 8 + unpack("!I", rep[p+4:p+8])[0]`；
+- **`0x0014` 本地 ID 分配规则**：`loc_proc_id` 与每个功能的 `loc_slot` 从**同一套客户端不重叠本地槽位池**中永久分配（与临时 `0x002F` 冷读槽隔离），`loc_proc_gen` 固定取 `1`。同一轨道的多个功能（如 `6`/`63`/`73`）共享同一个 `loc_proc_id`，但各自拥有独立的 `loc_slot`。
+- **`0x0014` 回复解析与失败判定**（见参考向量 `assign_surface_0014_reply`）：
+  - 头部 `[0:12]` 为 12 字节响应头，`[12:44]` 回显 `pt_track_handle (16B) + our_proc_handle (16B)`；
+  - 从偏移 `p = 44` 开始跳过回显的 UTF-16BE 路径字符串：`p += 4 + unpack("!I", rep[p:p+4])[0]`；
+  - 若 `rep[p:p+4] == b"\x00SEQ"`，跳过可选附加字节块：`p += 8 + unpack("!I", rep[p+4:p+8])[0]`；
   - 若 `rep[p:p+4] == b"\x00SEQ"` 且 `count >= 1`：
     - `r_fn = unpack("!i", rep[p+8:p+12])[0]`
     - `(_, _, _, _, meter_id, meter_gen, _, _) = unpack("!8i", rep[p+12:p+44])`
+  - **失败判定**：`len(rep) < 56`、缺失 `\x00SEQ`、`count == 0`，或请求电平功能（`63`/`73`）时解得 `meter_id <= 0`，均视为该功能未分配成功。
 - **`ENGINE : 0x006F`（`RemoteViaNodeProcessorSend`，116 字节 = `!29I`）**：
   - `w[0..2] = pt_node_id, track.handle_id, track.handle_gen`
   - `w[3] = our_node_id`、`w[4] = 1`、`w[7] = 3`
@@ -490,7 +492,7 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
 - **属性读取 RPC**：
   - 节点字符串属性：`ATTR : 0x0001`，请求 `pack("!I", attr_id)` → 回复为 `pack_utf16be(value)`。
   - 节点整数属性：`ATTR : 0x0004`，请求 `pack("!I", attr_id)` → 回复为 `pack("!I", value)`。
-  - 工程元数据 RIFF：`ATTR : 0x000A`，请求 `\x00SEQ(0) + pack("!I", 1)` → 提取其中 UTF-16BE 字符串得工程名/路径。
+  - 工程元数据 RIFF：`ATTR : 0x000A`，请求 `\x00SEQ(0) + pack("!I", 1)` → 从回复中扫描连续可打印 UTF-16BE 字符串序列（形如连续 `(0x00, 0x20..0x7E)` 字节对，长度 `>= 2` 字符）；其中包含 `/` 或以 `.ptx` 结尾的字符串为工程完整路径，其余短名称（或 `.ptx` 路径去后缀 basename）即为当前工程名。
   - 处理器字符串属性：`ENGINE : 0x0018`，请求 `pt_handle (16B) + pack("!I", attr_id)`（`3=UID`, `4=PID`, `5=UserName`）。
   - 处理器整数属性：`ENGINE : 0x001B`，请求 `pt_handle (16B) + pack("!I", attr_id)` → 回复 `pack("!Ii", val, status)`。
 
@@ -522,7 +524,7 @@ payload = pack("!I", our_node_id)
     meter_gen (u32 BE)
     vis_raw   (u32 BE)   # slot_index = vis_raw & 0xFFFF（若为 0xFFFFFFFF 必须拒收并驱逐旧映射！）
     fmt_raw   (u32 BE)   # 32 位 MeterFormat 位域
-    \x00SEQ + seq_len (u32 BE) + ch_map[seq_len]
+    \x00SEQ + seq_len (u32 BE) + ch_map (uint8[seq_len]，每声道 1 字节索引，seq_len 即字节数)
 )
 ```
 - **`MeterFormat` 32 位位域解码与 32 档 Bucket 查表**：
@@ -567,7 +569,7 @@ payload = pack("!I", our_node_id)
 1. **每轨持久化复用 `0x0014` 处理器**：切勿在每次 Bank 翻页时重复调用 `0x0014`！同连接同工程内每轨仅首次分配一次 `(local_proc_id, fader_local_slot, functions)`，后续翻页**仅发 `0x006F(w15=0x0B, w16=1/0)`**，可防止翻页延迟随次数线性漂移（64 轨实测可稳定维持亚毫秒级本地分发）。
 2. **固定本机 UDP 端口 + 复用电平订阅**：实机验证 Pro Tools 在 `0x0087` 订阅活跃期间**不支持直接热切 UDP 端口**（旧端口仍继续收包，新端口可能收 0 包）。每个连接世代应固定绑定 1 个 UDP 端口，并按 `(session, track_hid, track_gen, fn)` 复用 `0x0014` 指派与 `0x0087` 订阅；若必须迁移端点，须严格执行「`0x0087` 退订 → 等 `0x008D` 移除 → `0x0013` 改 `0x62` → 重新 `0x0087` 订阅 → 等新 `0x008D` 映射」。
 3. **本地槽位池隔离与冷读必退订**：严格区分长期订阅槽（永久保留直至释放或断连）与临时冷读槽（`finally` 强制 `0x0088` 解绑；解绑失败或同连接受污染则隔离该槽永不复用），回卷分配器必须跳过活跃与隔离槽位，杜绝僵尸回调与撞轨。
-4. **拓扑变更（`0x0015`）后的长期订阅治理**：区分「同工程增删/重排轨道」与「切换工程」。收到 `0x0015` 后切勿只清空本地登记表而不处理 Pro Tools 端仍活跃的旧处理器槽（否则重注册后同一轨会收到双份自动化回调）；应按 `(guid, handle_id, handle_gen)` 迁移仍有效绑定、向失效槽发 `OFF`（必要时直接干净重连重建），且绝不用新工程连接释放旧工程句柄。
+4. **拓扑变更（`0x0015`）后的长期订阅治理**：收到 `0x0015` 突发后先防抖 `150–300 ms`，再通过 `0x000A` 与 `0x0002` 区分「同工程增删/重排轨道」与「切换工程」：若工程名/路径已变化、与旧轨 GUID 交集为空或清理旧槽失败，直接执行干净重连；若为同工程变更，切勿只清空本地登记表而不处理 Pro Tools 端仍活跃的旧处理器槽（否则重注册后同一轨会收到双份自动化回调），应按 `(guid, handle_id, handle_gen)` 迁移仍有效绑定并向已消失旧槽发 `0x006F(w15=0x0B, w16=0)`，且绝不用新工程连接释放旧工程句柄。
 5. **多维度句柄安全与多步写入提交前复核**：句柄对象绑定 `(client_id, conn_epoch, session_gen, track_hid, track_gen)`；入口在锁内先确保连接就绪再验句柄，多步写入（插件装卸、路由确认、Touch 写入）在发送最终确认帧前应二次复核 `session_gen`，中途失效立即中止不盲重放。
 6. **硬件 Touch 必须成对包裹并防悬挂**：推子/自动化/旋钮/2D-3D 声像写入必须包裹 `et=1` Touch；退出或异常时自动释放所有未松开的 Touch。
 7. **路由与录音待命兼容**：Send 分配期间必须应答 `0x0045`；若仍发生 RPC 超时，严禁盲目重发步进，应重连后回读列表。处于 Record Arm 状态时 Pro Tools 会限制自动化模式切换/上报，UI 须以实读为准。
@@ -587,7 +589,7 @@ payload = pack("!I", our_node_id)
 
 ---
 
-## 9. 全部 35 条操作码总表与 17 组参考测试向量
+## 9. 全部 35 条操作码总表与 22 组参考测试向量
 
 ### 9.1 全部 35 条已验证操作码总表
 
@@ -632,9 +634,9 @@ payload = pack("!I", our_node_id)
 | `pt → client` | 回调推送 | `0xC4BD3600` | `0x008C` | `3` | `TransportClockTick`：8B 走带时钟 tick |
 | `pt → client` | 回调推送 | `0xC4BD3600` | `0x008D` | `3` | `RemoteVisibilityChangedV2`：V2 电平槽位增量移除/新增映射（含 `MeterFormat`） |
 
-### 9.2 全链路 17 组参考测试向量索引
+### 9.2 全链路 22 组参考测试向量索引
 
-[`vectors/reference_vectors.json`](vectors/reference_vectors.json) 提供了 17 组经过代码实测校验的脱敏十六进制向量（示例节点 `pt_node_id = 0x11223344`、`our_node_id = 0x55667788`），可直接用于任意语言客户端的编解码单元测试：
+[`vectors/reference_vectors.json`](vectors/reference_vectors.json) 提供了 **22 组**经过代码实测校验的脱敏十六进制向量（示例节点 `pt_node_id = 0x11223344`、`our_node_id = 0x55667788`），可直接用于任意语言客户端的编解码单元测试（注意：每条向量均独立自洽，例如 `#16` 测 `bucket=0`、`#17` 测 `bucket=1`，二者并非配对帧）：
 
 | # | 向量 ID | 层级 / 方法 | 字节数 | 校验目标 |
 |---:|---|---|---:|---|
@@ -653,5 +655,10 @@ payload = pack("!I", our_node_id)
 | 13 | `node_attr_int_0013_meter_v4` | `0x0013` 出站 | 68 B | 节点整数属性 `0x5E = 4`（`SurfaceMeterAPIVersion`） |
 | 14 | `node_attr_str_0013_udp_addr` | `0x0013` 出站 | 98 B | 节点字符串属性 `0x62 = "127.0.0.1:49152"` |
 | 15 | `subscribe_meters_0087_request` | `0x0087` 出站 | 28 B | 订阅 1 路电平句柄 `(600, 2)` |
-| 16 | `meter_map_008d_callback` | `0x008D` 回调 | 49 B | 移除 `(500, 1)` + 新增 `(600, 2)` 槽 4、`MeterFormat=0x08001007` |
-| 17 | `eubm_single_slot_minus30dbfs` | `EUBM` UDP 包 | 57 B | 24B 小端包头 + 槽 2 `-30.0 dBFS` + `updated=1` |
+| 16 | `meter_map_008d_callback` | `0x008D` 回调 | 49 B | 独立向量：移除 `(500, 1)` + 新增 `(600, 2)` 槽 4、`bucket=0` |
+| 17 | `eubm_single_slot_minus30dbfs` | `EUBM` UDP 包 | 57 B | 独立向量：24B 小端包头 + `bucket=1`（32B/槽）槽 2 `-30.0 dBFS` |
+| 18 | `transfer_table_0007_callback` | `0x0007` 回调 | 172 B | 数值表下发（含 4B 填充 + `\x00SEQ` + 2 条 dB 映射） |
+| 19 | `enum_children_0067_reply` | `0x0067` 回复 | 114 B | 通道条子控件枚举（`Volume role=0` + `Rec role=10`，含 12B 尾部） |
+| 20 | `bind_param_block_0041_request` | `0x0041` 请求 | 474 B | Capture-21 精确 2 槽位参数块批量绑定请求 |
+| 21 | `bind_param_block_0041_reply` | `0x0041` 回复 | 409 B | 参数块回复（含 `tsil_id=42`、初值 `"5.99 kHz"`、UTF-16LE 名称与内联 Bus 列表） |
+| 22 | `assign_surface_0014_reply` | `0x0014` 回复 | 136 B | 通道条分配回复（12B 头 + 32B 句柄 + 路径 + `fn=63, meter_id=600, meter_gen=2`） |

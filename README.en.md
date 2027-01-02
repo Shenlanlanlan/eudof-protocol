@@ -75,10 +75,10 @@ This repository uses a clean **"one README + one complete master specification +
 
 | File / Directory | Description |
 |---|---|
-| **[`PROTOCOL.en.md`](PROTOCOL.en.md)** ([简体中文](PROTOCOL.md)) | **Single complete master specification**: structured bottom-up from Architecture & Object Tree → Discovery & Primitives → Handshake & 7 Mandatory Callbacks → Tree Enumeration → Controls & `0x0046`/`TSIL` Events → Dynamic Subblocks (Plugins/Routing/3D Pan) → Standalone Activation & `EUBM` Metering → 8 Production Invariants → 35-Opcode Registry & 17-Vector Index |
+| **[`PROTOCOL.en.md`](PROTOCOL.en.md)** ([简体中文](PROTOCOL.md)) | **Single complete master specification**: structured bottom-up from Architecture & Object Tree → Discovery & Primitives → Handshake & 7 Mandatory Callbacks → Tree Enumeration → Controls & `0x0046`/`TSIL` Events → Dynamic Subblocks (Plugins/Routing/3D Pan) → Standalone Activation & `EUBM` Metering → 8 Production Invariants → 35-Opcode Registry & 22-Vector Index |
 | [`schema/constants.json`](schema/constants.json) · [`schema/opcodes.csv`](schema/opcodes.csv) | All 35 verified opcodes, interface constants, attribute IDs, `p23`/`0x0067` role tables, and the 32-entry `EUBM` bucket table |
 | [`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json) · [`.csv`](catalog/global_commands_pt2026_4.csv) | Complete **1,211** Pro Tools Studio 2026.4 global commands across 24 root categories |
-| [`vectors/reference_vectors.json`](vectors/reference_vectors.json) | **17** code-verified, sanitized end-to-end hex wire vectors (handshake, PropertyBag, bind/cold-read, fader, subblock, TSIL, visibility, meter map, and `EUBM` UDP) for unit-testing encoders/decoders in any language |
+| [`vectors/reference_vectors.json`](vectors/reference_vectors.json) | **22** code-verified, sanitized end-to-end hex wire vectors (handshake, value table, PropertyBag, child enumeration, bind/cold-read, fader, subblock & `0x0041` param-block/inline I/O lists, TSIL, strip assignment, visibility, meter map, and `EUBM` UDP) for unit-testing encoders/decoders in any language |
 
 ---
 

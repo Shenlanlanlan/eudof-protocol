@@ -18,7 +18,7 @@
 6. [Dynamic Subblocks: AAX Plugins, I/O & Send Routing, 5.1 / Atmos Panning](#6-dynamic-subblocks-aax-plugins-io--send-routing-51--atmos-panning)
 7. [Standalone Activation, Four-Layer Focus & EUBM UDP Metering](#7-standalone-activation-four-layer-focus--eubm-udp-metering)
 8. [Production Client Invariants & Capability Scope](#8-production-client-invariants--capability-scope)
-9. [Complete 35-Opcode Registry & 17 Reference Wire Vectors](#9-complete-35-opcode-registry--17-reference-wire-vectors)
+9. [Complete 35-Opcode Registry & 22 Reference Wire Vectors](#9-complete-35-opcode-registry--22-reference-wire-vectors)
 
 ---
 
@@ -115,7 +115,7 @@ Pro Tools Node (pt_node_id, retrieved via 0x0001)
   2. Pick a 32-bit `our_node_id` (**rotate to a fresh `our_node_id` on every reconnect**!) and compute `node_num = 990000 + (our_node_id & 0x3FFF)`.
   3. Instance name: `svc_name = "EUCON_Node_Browser <Host_ID> <node_num>"`.
   4. Register via Bonjour (`_EuDOF-<CleanHost>._tcp`, `local.`, `<cb_port>`) with all 6 TXT records:
-     `EuCon_BE_Ver=2`, `Host_ID=<Host_ID>`, `IP_Address=127.0.0.1`, `NET_ADDR=127.0.0.1:<cb_port>`, `ORB=<node_num>`, `RP=<cb_port + 1>`.
+     `EuCon_BE_Ver=2`, `Host_ID=<Host_ID>`, `IP_Address=127.0.0.1`, `NET_ADDR=127.0.0.1:<cb_port>`, `ORB=<node_num>`, `RP=<cb_port + 1>` (`RP` is a TXT compatibility placeholder only — **no `listen()` is required** on `cb_port + 1`; Pro Tools connects only to `<cb_port>`).
   5. Wait ~`0.5 s` for mDNS propagation before sending `0x000B AttachToNode`.
 
 ### 2.2 20-Byte Big-Endian TCP Frame Header (`EuDOF`)
@@ -161,6 +161,7 @@ Payloads use big-endian outer containers with specific little-endian inner struc
      - `ptype ∈ {1, 5}`: `nchars (u32 LE)` + `utf16le_bytes[nchars * 2]` (strip trailing NUL)
      - `ptype ∈ {3, 7}`: `val (u32 LE)`
      - `ptype == 4`: `val (f32 LE)`
+     - **Unknown `ptype` fallback**: Entries carry no per-entry byte length; if an unknown `ptype` appears, **stop parsing the remaining entries safely and return all properties parsed so far** (never guess a skip width; all core keys `0x03`/`0x1E`/`0x2C`/`0x2D` use the known types above).
 
 ---
 
@@ -176,7 +177,7 @@ Payloads use big-endian outer containers with specific little-endian inner struc
    pack_utf16be(surf_guid)        # Random uppercase 36-char UUID
    pack_utf16be(surf_guid)        # Repeated identical UUID
    pack("!I", our_node_id)        # Client 32-bit node ID
-   pack_ascii(surface_class)      # e.g. "Artist" or "S6"
+   pack_ascii(surface_class)      # e.g. "Artist" or "S6" (both behave identically for standalone pushback & EUBM; "Artist" recommended)
    pack_ascii("Any")              # Target host filter
    ```
    Pro Tools connects back to `<cb_port>`, runs `0x0012` + 17× `0x0007` table transfers, then completes the `0x000B` reply (`reply[-8:-4]` also carries `pt_node_id`). Verify the reverse TCP socket accepted before marking attached.
@@ -198,7 +199,7 @@ Echo `(obj, iface, flags, meth, kind)` on the callback socket with the exact req
 ### 3.3 `0x0007` Value Table Decoding (Dynamic GUID Rule)
 
 Each inbound `ENGINE : 0x0007` payload is big-endian:
-`guid_utf16be` → seek `\x00SEQ` → `count (u32 BE)` → `count` entries of `(int_val u32 BE, float_val f32 BE, 3 × UTF-16BE labels)`.
+`guid_utf16be` → forward-scan `find(b"\x00SEQ", 4 + guid_byte_len)` (skipping any 0+ header/padding bytes) → `count (u32 BE)` → `count` entries of `(int_val u32 BE, float_val f32 BE, 3 × UTF-16BE labels)` (see vector `transfer_table_0007_callback`).
 
 - **Critical Rule — Never Hardcode the Volume Table GUID**: Pro Tools randomizes the 1,024-entry Volume table GUID on every launch! Detect it dynamically by matching **`len(entries) == 1024` and `entries[-1].label_long.strip() in ("12.0 dB", "+12.0 dB")`** (`index 767 = 0.0 dB`, `1023 = +12.0 dB`), and keep its live `vol_guid` for `0x002F` fader cold-reads.
 - **Automation Mode Table**: Pro Tools sends both an 11-entry and a 12-entry table containing `{"off", "read", "touch", "latch"}`; `role=19` `0x002F` uses the **`len == 12`** table (`0=Off, 1=Read, 2=Write, 3=Touch, 4=Latch, 5=Touch/Latch`, `6..11` Trim variants).
@@ -220,9 +221,9 @@ Send one-way `NODE : 0x0018` with `pack("!I", our_node_id)` every **`4.0 s`** on
 
 ### 4.2 Child Controls (`ENGINE : 0x0067`) & Command Leaves (`ENGINE : 0x002A`)
 
-- **`ENGINE : 0x0067`**: Request `parent_h (16B) + \x00SEQ(0)`. Reply `\x00SEQ + count` items, each: `name_utf16be` + 40 bytes where `[0:28]` unpacks `!IIIIiII (nid, hid, gen, role, pad, nt, p23)` + 12B tail. Child handle = `!IIII(nid, hid, gen, 0)`.
+- **`ENGINE : 0x0067`**: Request `parent_h (16B) + \x00SEQ(0)`. Reply `\x00SEQ + count` items, each: `name_utf16be` + 40 bytes where `[0:28]` unpacks `!IIIIiII (nid, hid, gen, role, pad, nt, p23)` + 12B opaque reserved tail (always advance 40B; see vector `enum_children_0067_reply`). Child handle = `!IIII(nid, hid, gen, 0)`.
   - For `nt == 15` and `p23 ∈ {1..5}`, temporarily `0x002F`-bind and decode the UTF-16LE label (§5.2) to obtain **name (1), input (2), output (3), track number (4), channel format (5)**, then immediately `0x0088`-unbind.
-- **`ENGINE : 0x002A`**: Used on command folder nodes (`nt == 0x0E`) when `0x0067` is empty. Identical item layout (`name_utf16be + 40B`, handle at `[0:16]`, `nt` at `[20:24]`), plus skip an optional trailing `\x00SEQ` (`8 + blen` bytes) per item. Recursive walk yields all **1,211 Pro Tools 2026.4 commands** ([`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json)).
+- **`ENGINE : 0x002A`**: Used on command folder nodes (`nt == 0x0E`) when `0x0067` is empty. Identical item layout (`name_utf16be + 40B`, handle at `[0:16]`, `nt` at `[20:24]`), plus if the next 4 bytes equal `\x00SEQ`, read `blen (u32 BE)` (**byte length**, not item count) and skip `8 + blen` bytes. Recursive walk yields all **1,211 Pro Tools 2026.4 commands** ([`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json)).
 
 ### 4.3 `p23` Function IDs & `0x0067` Strip Slot Roles
 
@@ -248,7 +249,7 @@ Send one-way `NODE : 0x0018` with `pack("!I", our_node_id)` every **`4.0 s`** on
 ### 5.1 `BindControl (0x002F)` & `UnbindControl (0x0088)`
 
 - **`ENGINE : 0x002F` Request (182B for 2-char label)**:
-  `pt_h (16B) + !IIII(our_nid, slot, 1, 0) + pack_utf16be(f"{slot:02d}"[-2:]) + !IIII(our_nid, slot, 1, slot & 0xFF) + !IIIII(0xFFFFFFFF, nt, p23, 0xFFFFFFFF, 0xFFFFFFFF) + b"01000" + (101 × 0x00)`.
+  `pt_h (16B) + !IIII(our_nid, slot, 1, 0) + pack_utf16be(f"{slot:02d}"[-2:]) + !IIII(our_nid, slot, 1, slot & 0xFF) + !IIIII(0xFFFFFFFF, nt, p23, 0xFFFFFFFF, 0xFFFFFFFF) + b"01000" + (101 × 0x00)` (where `lbl` is any 2-char short label, `slot & 0xFF` is an opaque sub-slot tag in word 3 of `our_h2`, and `b"01000" + 101×0x00` is a fixed 106B observed capability flag block sent verbatim).
 - **`ENGINE : 0x0088` One-Way Unbind (32B)**:
   `pt_h[:16] + !IIII(our_nid, slot, 1, 0)`.
   - **Rule**: Every temporary cold-read MUST send `0x0088` in `finally` to prevent zombie callbacks and slot-pool exhaustion.
@@ -262,23 +263,23 @@ Send one-way `NODE : 0x0018` with `pack("!I", our_node_id)` every **`4.0 s`** on
 
 ### 5.3 `ENGINE : 0x0046` Control & Surface Attribute Frame (116B = `!29I`)
 
-- **Outbound Control Event**: `w[0..2]=pt_nid,hid,gen`, `w[3]=our_nid`, `w[4]=component` (`1`=absolute/button/touch, `2`=signed delta), `w[6]=event_type`, `w[7]=val & 0xFFFFFFFF`, `w[18]=seq`:
+- **Outbound Control Event**: `w[0..2]=pt_nid,hid,gen`, `w[3]=our_nid`, `w[4]=component` (`1`=absolute/button/touch, `2`=signed `int32` delta — typically `±1` for stepped menus/enums, `±5..±20` for continuous plugin knobs, read back via TSIL), `w[6]=event_type`, `w[7]=val & 0xFFFFFFFF`, `w[18]=seq`:
   - `et=0`: Fader (`0..1023`), AutoMode (`0..5`), 2D pan (`y*101+x`), RecordArm (`0/1`), relative knob (`comp=2`), Solo/Select/Command (`1→0` pulse).
   - `et=1`: **Hardware Touch** (`1`=press, `0`=release; hold ~15 ms after final value before releasing).
   - `et=2`: Insert assign menu confirm (`1` → 40 ms → `0`).
   - `et=7`: **Mute pulse** on `volume_fader` handle (`1` → 20 ms → `0`).
   - `et=8`: Send assign confirm / Insert slot bypass pulse (`1` → 50 ms → `0`).
-- **Outbound Surface Attribute**: `w[0..2]=target_h`, `w[3]=our_nid`, `w[4]=3`, `w[7]=4`, `w[10]=our_nid`, `w[11]=1`, `w[14]=1`, `w[15]=attr_id` (`0x0C`=activate subblock TSIL flood, `80`=plugin window open/close), `w[16]=val (1/0)`, `w[17]=local_slot_or_base`, `w[18]=1`.
+- **Outbound Surface Attribute**: `w[0..2]=target_h`, `w[3]=our_nid`, `w[4]=3`, `w[7]=4`, `w[9]` optional correlation tag (`0` or `0x2B00 + (seq & 0xFF)` both work), `w[10]=our_nid`, `w[11]=1`, `w[14]=1`, `w[15]=attr_id` (`0x0C`=activate subblock TSIL flood, `80`=plugin window open/close), `w[16]=val (1/0)`, `w[17]=local_slot_or_base`, `w[18]=1`.
 - **Inbound `0x0046` Push (116B = `!29I`)**: `w[1]=local_slot`, `w[4]=comp`, `w[6]=prim` (`0`=fader `0..1023`, `8`=insert active `1`/bypassed `0`), `w[7]=val`.
 
 ### 5.4 Other Inbound Real-Time Push Callbacks
 
 1. **`ENGINE : 0x0000` (`TSIL` / `leanhean` Knob & Plugin Updates)**:
-   - Seek `b"leanhean"` + 8 bytes → `tail`. `count = unpack("<I", tail[8:12])[0]`, iterate from `p=12` (all LE):
+   - Seek `b"leanhean"` + 8 bytes → `tail`. `tail[0:8]` is an 8-byte reserved sub-header; `count = unpack("<I", tail[8:12])[0]`. Iterate from `p=12` (all LE) using **strict `if / elif / else` precedence**:
    - Read 20B `<IIIII (param_id, flag, val_u32, extra1, extra2)`:
-     - If `val_u32 == 0x0BADF00D`: normalized `float32` at `tail[p+20:p+24]`, advance `28`.
-     - Else if `1 <= extra2 <= 6`: `extra2` inline UTF-16LE strings (`<I nchars + nchars*2`, e.g., long/med/short `"5.99 kHz"`), advance past strings.
-     - Else: integer `val_u32`, advance `20`.
+     - **Priority 1**: If `val_u32 == 0x0BADF00D` and `p + 28 <= len(tail)`: normalized `float32` at `tail[p+20:p+24]` (`tail[p+24:p+28]` is 4B reserved padding), advance `28`.
+     - **Priority 2**: Else if `1 <= extra2 <= 6`: parse `extra2` inline UTF-16LE strings (`<I nchars + nchars*2`, `nchars <= 256`, e.g., long/med/short `"5.99 kHz"`); if bounds-check succeeds advance past strings, otherwise fall back to Priority 3 (`p += 20`).
+     - **Priority 3**: Else integer `val_u32`, advance `20`.
    - Ignore system IDs `param_id ∈ {13, 561}` for knob state caching.
 2. **`ENGINE : 0x007D` (Track Color, 116B = `!29I`)**: `w[1]=slot`, `w[15]=attr`, `w[16]=argb`, `w[17]=track_hid`.
 3. **`ENGINE : 0x008C` (Transport Clock, 8B)**: `tick = unpack("!Q", pay)[0]`.
@@ -299,9 +300,9 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 
 ### 6.2 `BindParamBlock (0x0041)` Exact Layout & Parsing
 
-- **Request**: `pt_blk_h[:12] + !I(our_nid) + !IIII(our_nid, slot_base, 1, 8) + pack_utf16be(base_path) + \x00SEQ + !I(num_slots)` + `num_slots` entries of `pack_utf16be(f"{base_path}/{10910+i}") + !IIIIIII(0,0,7,0,0xFFFFFFFF,0,our_nid) + !II(slot_base+1+i, 1) + b"0000"` + `20×0x00 + 2×\x00SEQ(0)`.
-- **Reply**: Split on `pack("!I", pt_node_id)` with valid `(hid, gen)` and `chunk[12] ∈ {'0','1'}`:
-  - `tsil_id`: trailing `/(\d+)$` of the `"ProTools ..."` UTF-16BE string;
+- **Request** (see vector `bind_param_block_0041_request`): `pt_blk_h[:12] + !I(our_nid) + !IIII(our_nid, slot_base, 1, 8) + pack_utf16be(base_path) + \x00SEQ + !I(num_slots)` + `num_slots` entries of `pack_utf16be(f"{base_path}/{10910+i}") + !IIIIIII(0,0,7,0,0xFFFFFFFF,0,our_nid) + !II(slot_base+1+i, 1) + b"0000"` + `20×0x00 + 2×\x00SEQ(0)` (`base_path` is any unique client-chosen virtual path such as `"2ED111B9-B4E6-41C1-8D87-984079537185/6849/10909"` — `6849/10909` and `/10910+i` are arbitrary virtual node IDs, not magic constants).
+- **Reply** (see vector `bind_param_block_0041_reply`): Because outer per-slot prefix framing varies across plugin/panner/routing subblocks, scanning from offset `16` for `pack("!I", pt_node_id)` validated by `0 < hid < 0x10000000`, `1 <= gen <= 100000`, and `chunk[12] ∈ {'0','1'}` is the proven cross-version framing method:
+  - `tsil_id`: trailing `/(\d+)$` of the `"ProTools ..."` UTF-16BE string (match substring `ProTools [^\x00]*/(\d+)$` rather than bare `startswith` so short paths whose length prefix falls in printable ASCII cannot skew matching);
   - `name`: first UTF-16LE label after `00 ff ff 00 00 00 00 00 00` (empty insert slot is bare letter `"b"`; inactive plugin starts with `"@"`);
   - `initial_display`: UTF-16BE string appearing before the first `\x00\xff\xff` marker;
   - **Inline I/O Choice Lists**: Scan `00 11 00 00 00 00 + cnt (u16 BE) + 00 ff ff + 9×0x00`, then `cnt` items of 3 × `(u16 BE nchars + 2B pad + UTF-16BE)` (+ optional 4B zero) — list 0 = physical I/O, list 1 = buses.
@@ -326,20 +327,21 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
           + !i(signed32(our_nid)) + !IIII(pt_nid, tr.hid, tr.gen, 0) + !IIII(our_nid, loc_proc, loc_gen, 0)
           + \x00SEQ + !I(1) + !i(fn) + ncd + \x00SEQ(0) + !I(0)
   ```
-- **`0x0014` Reply (`meter_id, meter_gen` Extraction)**: Start at `p=44` → skip `UTF-16BE` (`4 + u32BE`) → skip optional `\x00SEQ` (`8 + u32BE`) → if `\x00SEQ` with `count >= 1`, `r_fn = !i` at `p+8` and `(_,_,_,_, meter_id, meter_gen, _, _) = !8i` at `p+12..p+44`.
+- **Local ID Allocation**: Allocate `loc_proc_id` and each `loc_slot` from the **same non-overlapping client permanent slot pool** (isolated from temporary `0x002F` cold-reads), with `loc_proc_gen = 1`. Multiple functions (`6`/`63`/`73`) on the same track share one `loc_proc_id` with distinct `loc_slot` values.
+- **`0x0014` Reply (`meter_id, meter_gen` Extraction & Failure Criteria — see vector `assign_surface_0014_reply`)**: `[0:12]` = 12B response header, `[12:44]` = echoed `pt_track_handle (16B) + our_proc_handle (16B)`. From `p=44` → skip echoed `UTF-16BE` path (`4 + u32BE`) → skip optional `\x00SEQ` (`8 + u32BE`) → if `\x00SEQ` with `count >= 1`, `r_fn = !i` at `p+8` and `(_,_,_,_, meter_id, meter_gen, _, _) = !8i` at `p+12..p+44`. Treat `len(rep) < 56`, missing `\x00SEQ`, `count == 0`, or (for meter functions `63`/`73`) `meter_id <= 0` as assignment failure.
 - **`ENGINE : 0x006F` (116B = `!29I`)**: `w[0..2]=pt_nid,tr.hid,tr.gen`, `w[3]=our_nid, w[4]=1, w[7]=3`, `w[10]=our_nid, w[11]=1, w[14]=1`, **`w[15]=0x0B`**, **`w[16]=1 (ON) / 0 (OFF)`**, `w[17]=loc_proc`, `w[18]=loc_gen`.
 
 ### 7.2 Node/Processor Attributes & Four-Layer Focus
 
 - **Write Node Int Attr (`NODE : 0x0013`, 68B)**: `!IIIII(0x0A,0x0A,1,0,0) + \x00SEQ + !III(2,0,0) + \x00SEQ + !III(2, attr_id, val) + 2×\x00SEQ(0)` (use `0x5E=4`, `0x5F=4` for V2 meters).
 - **Write Node String Attr (`NODE : 0x0013`)**: `!IIIII(0x0A,0x0A,1,0,1) + \x00SEQ + !I(2) + pack_utf16be("") + pack_utf16be(str_val) + \x00SEQ + !III(2, attr_id, 0) + 2×\x00SEQ(0)` (use `0x62` for `"127.0.0.1:<udp_port>"`, `0x4D` for Attention PID).
-- **Read RPCs**: Node str `ATTR:0x0001(!I attr_id)`; Node int `ATTR:0x0004(!I attr_id)`; Session RIFF `ATTR:0x000A(\x00SEQ(0)+!I(1))`; Proc str `ENGINE:0x0018(h+!I attr_id)` (`3=UID, 4=PID, 5=UserName`); Proc int `ENGINE:0x001B(h+!I attr_id)` → `!Ii(val, status)`.
+- **Read RPCs**: Node str `ATTR:0x0001(!I attr_id)`; Node int `ATTR:0x0004(!I attr_id)`; Session RIFF `ATTR:0x000A(\x00SEQ(0)+!I(1))` (scan printable UTF-16BE runs of `(0x00, 0x20..0x7E)` with length `>= 2` chars — entries containing `/` or ending in `.ptx` give the session path, and the remaining short stem or `.ptx` basename gives the session name); Proc str `ENGINE:0x0018(h+!I attr_id)` (`3=UID, 4=PID, 5=UserName`); Proc int `ENGINE:0x001B(h+!I attr_id)` → `!Ii(val, status)`.
 - **Four Separate Focus Layers**: (1) Session metadata `ATTR:0x000A`; (2) Track selection `role=8` LED; (3) Attention `0x4D` (independent of selection); (4) DAW click focus `0x7F` + proc `0x80` (`0x01000000` = pan/output area; `0x71` = leftmost banked track PID).
 
 ### 7.3 `EUBM` UDP Metering (`0x0087` + `0x008D` + `MeterFormat` + 24B UDP)
 
 - **`ENGINE : 0x0087` Subscribe/Unsubscribe**: `!I(our_nid) + \x00SEQ(unsub_pairs as !II) + \x00SEQ(sub_pairs as !II)`.
-- **`ENGINE : 0x008D` (`RemoteVisibilityChangedV2`)**: `\x00SEQ(rem_cnt × !II mid,gen)` + `\x00SEQ(add_cnt × (!IIII mid,gen,vis_raw,fmt_raw + \x00SEQ ch_map))`. Reject `vis_raw==0xFFFFFFFF` (and evict any prior slot mapping for that handle!). `slot_index = vis_raw & 0xFFFF`.
+- **`ENGINE : 0x008D` (`RemoteVisibilityChangedV2`)**: `\x00SEQ(rem_cnt × !II mid,gen)` + `\x00SEQ(add_cnt × (!IIII mid,gen,vis_raw,fmt_raw + \x00SEQ + seq_len u32BE + ch_map uint8[seq_len]))` (1 byte per channel index). Reject `vis_raw==0xFFFFFFFF` (and evict any prior slot mapping for that handle!). `slot_index = vis_raw & 0xFFFF`.
 - **`MeterFormat` Bitfield & 32-Bucket Table**:
   - `legs = (fmt >> 27) & 0x1F` (`* 2` if bit 16 set); `leg_params = popcount(fmt & 0xFF)`; `meter_params = popcount((fmt >> 12) & 0x0F)`; `total = meter_params + leg_params * legs`; `bucket` = smallest index `b` where `METER_BUCKET_SIZES[b] >= total`.
   - **`METER_BUCKET_SIZES[32]`**: `[4, 8, 13, 17, 21, 25, 29, 33, 37, 42, 46, 50, 54, 58, 62, 66, 70, 74, 78, 82, 86, 90, 94, 98, 102, 106, 110, 114, 118, 122, 126, 130]`.
@@ -357,7 +359,7 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 1. **Persistently Reuse `0x0014` Strip Processors**: Assign `(local_proc_id, fader_local_slot, functions)` once per track per session and toggle only `0x006F(w15=0x0B, w16=1/0)` on bank switches (prevents linear bank-switch latency drift).
 2. **Fixed Local UDP Port + Reused Meter Subscriptions**: Pro Tools does not seamlessly hot-swap UDP ports while `0x0087` is subscribed. Bind one fixed UDP port per connection epoch and reuse `(session, track_hid, track_gen, fn)` assignments; migration requires full `0x0087` unsub → wait `0x008D` removal → `0x0013` `0x62` → re-sub → wait new `0x008D`.
 3. **Slot-Pool Isolation & Mandatory Cold-Read `0x0088`**: Keep long-lived slots permanently reserved, always `0x0088`-unbind temporary cold-reads in `finally`, quarantine failed unbinds, and skip reserved/quarantined slots on wrap-around.
-4. **Long-Lived Subscription Governance Across `0x0015` Topology Changes**: Distinguish in-session track edits from session switches. Never clear local strip tables without migrating valid bindings or releasing/rebuilding stale server-side processors (prevents duplicate automation callbacks on the same track), and never release old-session handles over a new session.
+4. **Long-Lived Subscription Governance Across `0x0015` Topology Changes**: Debounce `0x0015` bursts for `150–300 ms`, then re-read `0x000A` session metadata and `0x0002` roots to distinguish in-session track edits from session switches. If the session name/path changed, track GUID overlap is empty, or stale strip release fails, perform a clean reconnect; otherwise migrate still-valid `(guid, hid, gen)` bindings and send `0x006F(w15=0x0B, w16=0)` to vanished strips (never clear local strip tables while leaving server-side processors active, and never release old-session handles over a new session).
 5. **Multi-Layer Handle Validation & Pre-Commit Recheck**: Stamp handles with `(client_id, conn_epoch, session_gen, hid, gen)`; verify inside the connection lock after `ensure_connected()`, and recheck `session_gen` immediately before final commit frames of multi-step writes.
 6. **Paired Hardware Touch**: Wrap fader, automation, knob, and 2D/3D panner writes in `et=1` Touch and release all active Touches on teardown/error.
 7. **Routing & Record-Arm Hygiene**: ACK `0x0045`; never blind-retry mutating Send deltas on timeout (reconnect and read back); rely on live readback rather than write caches when Record Arm restricts automation modes.
@@ -370,7 +372,7 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 
 ---
 
-## 9. Complete 35-Opcode Registry & 17 Reference Wire Vectors
+## 9. Complete 35-Opcode Registry & 22 Reference Wire Vectors
 
 ### 9.1 All 35 Verified Opcodes
 
@@ -415,6 +417,6 @@ Machine-readable tables: [`schema/constants.json`](schema/constants.json) · [`s
 | `pt → c` | CB Push | `0xC4BD3600` | `0x008C` | `3` | `TransportClockTick` (8B monotonic tick) |
 | `pt → c` | CB Push | `0xC4BD3600` | `0x008D` | `3` | `RemoteVisibilityChangedV2` (delta meter slot map & `MeterFormat`) |
 
-### 9.2 17 End-to-End Reference Wire Vectors
+### 9.2 22 End-to-End Reference Wire Vectors
 
-All 17 code-verified, sanitized hex vectors live in [`vectors/reference_vectors.json`](vectors/reference_vectors.json) (synthetic `pt_node_id = 0x11223344`, `our_node_id = 0x55667788`), covering: `0x0018` full TCP frame, `0x000B` attach request, `0x0012` 56B reply, `0x0021` PropertyBag, `0x002F` bind request, `0x0088` unbind, `0x002F` transport lamp record, `0x0046` unity fader write, `0x0057` resolve subblock, `0x0000` TSIL float+text push, `0x0014` assign surface, `0x006F` visibility ON, `0x0013` int (`0x5E=4`) & string (`0x62` UDP addr), `0x0087` subscribe, `0x008D` delta map, and `EUBM` 57B `-30.0 dBFS` UDP datagram.
+All **22** code-verified, sanitized hex vectors live in [`vectors/reference_vectors.json`](vectors/reference_vectors.json) (synthetic `pt_node_id = 0x11223344`, `our_node_id = 0x55667788`; note that each vector is an independent unit test — e.g. `meter_map_008d_callback` tests `bucket=0` while `eubm_single_slot_minus30dbfs` independently tests `bucket=1`), covering: `0x0018` full TCP frame, `0x000B` attach request, `0x0012` 56B reply, `0x0021` PropertyBag, `0x002F` bind request, `0x0088` unbind, `0x002F` transport lamp record, `0x0046` unity fader write, `0x0057` resolve subblock, `0x0000` TSIL float+text push, `0x0014` assign surface request & reply, `0x006F` visibility ON, `0x0013` int (`0x5E=4`) & string (`0x62` UDP addr), `0x0087` subscribe, `0x008D` delta map, `EUBM` 57B `-30.0 dBFS` UDP datagram, `0x0007` value table callback, `0x0067` children reply, and `0x0041` param-block request & reply (with `tsil_id` and inline I/O choice list).
