@@ -113,9 +113,9 @@ Pro Tools 节点 (pt_node_id，由 0x0001 获取)
 - **获取 `Host_ID`（MAC 标识）**：从 `_EuDOF-<CleanHost>._tcp` 浏览输出中提取大写连字符分隔的 6 字节标识 `XX-XX-XX-XX-XX-XX`（格式示例：`AA-BB-CC-DD-EE-FF`）。
 - **注册客户端回调服务**：
   1. 在 `127.0.0.1:<cb_port>` 监听 TCP（如随机端口 `59200..59850`）。
-  2. 生成唯一客户端节点 ID `our_node_id`（32 位无符号整数，建议高位固定特征前缀 + 随机低 16 位；**每次重连必须轮换新的 `our_node_id`**）与整数 `node_num = 990000 + (our_node_id & 0x3FFF)`。
+  2. 生成唯一客户端节点 ID `our_node_id`（32 位无符号整数，建议高位固定特征前缀 + 随机低 16 位；**每次重连必须轮换新的 `our_node_id`**）与整数 `node_num = 2000000 + (our_node_id & 0x7FFFF)`（**与官方共存必避坑**：Avid `EuControl` / `MC_Client` 使用 `pid * 10`（通常 `< 1,000,000`），第三方客户端应落在 `>= 2,000,000` 的独立高段，避免与 Avid S1/EuControl 抢占实例名）。
   3. 服务实例名：`svc_name = "EUCON_Node_Browser <Host_ID> <node_num>"`。
-  4. 通过 Bonjour 注册（如 `dns-sd -R "<svc_name>" "_EuDOF-<CleanHost>._tcp" local. <cb_port>`），TXT 记录必须包含全部 6 个键值：
+  4. **强烈推荐使用系统原生进程内 Bonjour API 注册**（macOS 系统库 `<dns_sd.h>` 的 `DNSServiceRegister()` + `DNSServiceBrowse()`，零外部子进程）；**切勿在生产环境 `fork/exec` 外部 `dns-sd -R` 子进程**——若客户端异常退出或被 `SIGKILL`，孤儿 `dns-sd` 会继续向 Pro Tools 广播已关闭的死端口，导致 Pro Tools 反复连回失败、**EUCON 指示灯持续闪红并阻塞后续新连接**！使用进程内 `DNSServiceRegister()` 后，哪怕进程强杀，内核也会在 `< 1 ms` 内关闭 `mDNSResponder` 套接字并瞬时撤销广播。TXT 记录必须包含全部 6 个键值：
      - `EuCon_BE_Ver=2`
      - `Host_ID=<Host_ID>`
      - `IP_Address=127.0.0.1`
@@ -234,6 +234,7 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
 
 **极其关键的实战陷阱（切勿写死 GUID）**：
 - **音量推子表（1,024 级，`0..1023`，`767 = 0.0 dB`，`1023 = +12.0 dB`）**：Pro Tools **每次重启都会为其生成全新的随机 GUID**！切勿硬编码某个 GUID，必须动态扫描已收到的 `0x0007` 数值表，匹配 **`len(entries) == 1024` 且末项 `label_long.strip() in ("12.0 dB", "+12.0 dB")`**，并记录该次运行的动态 `vol_guid`（用于 `0x002F` 推子冷读匹配）。
+  - **冷读竞态注意**：新连接握手完成后，Pro Tools 可能在收到第一条推子 `0x002F` 绑定请求后才完成下发 1,024 级音量表；客户端批量冷读前 8 轨前应先确认 `vol_guid` 已就绪（必要时先对首轨做一次探测 `0x002F` 并短等 `<= 500 ms`），否则首页推子会因 GUID 尚未缓存而误判为 `-inf dB`。
 - **自动化模式表**：Pro Tools 会同时下发 11 项和 12 项两张含 `{"off", "read", "touch", "latch"}` 的表；`role=19` 的 `0x002F` 绑定使用 **`len(entries) == 12`** 那张表（`0=Off, 1=Read, 2=Write, 3=Touch, 4=Latch, 5=Touch/Latch`，`6..11` 为对应 Trim 模式）。
 
 ### 3.4 客户端主动保活与心跳
@@ -257,6 +258,7 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
        - `track_type = bag.get(0x2C)`（如 `"Audio"`, `"Aux"`, `"Master"`, `"BasicFolder"`）
        - `argb = bag.get(0x2D)`（`#RRGGBB = argb & 0xFFFFFF`）
      - **全局命令根判定**：其余根节点，`bag.get(0x03)` 为顶层菜单/命令类别名（共 24 个根分类）。
+   - **轨道视觉排序（关键实测纠正）**：`NODE : 0x0002` 返回的是 Pro Tools **内部对象创建顺序**，并非 Mix/Edit 窗口中的可见轨道顺序！客户端应冷读每条轨道的 **`p23=4`（`track_number`）** 并按其数值稳定排序，才能与 Pro Tools 混音台从左到右的真实顺序一致。
 
 ### 4.2 枚举通道条子控件（`ENGINE : 0x0067`）与命令叶子（`ENGINE : 0x002A`）
 
@@ -434,7 +436,8 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
    - `mode_map = {input: 1, output: 7, send: 4}`；`sub_slot = 10 + send_idx`（Send）或 `0`（Input/Output）。
    - `0x0057(fn_router, mode)` → `0x0041(20)` → `0x0057(rh_m, sub_slot)` → `0x0041(8)` + 激活 `0x0C` 找到分类句柄（如 `"Bus"`）→ 发送 `0x0046(et=0, comp=2, val=delta)` 步进 → 停 `120 ms` → 发送 `0x0046(et=8, comp=1)` `1→0` 确认（注意回调通道必须应答 `0x0045` 防卡死！）。
 3. **5.1 / 7.1.2 环绕声与 Atmos 3D 声像**：
-   - **2D XY（`p23=56`）**：编码公式 `val = clamp(y, 0, 100) * 101 + clamp(x, 0, 100)`。**必须先打开模式 5（Pan）子块取得真实的 `Front` 与 `Front/Rear` 轴句柄并同时按下 `et=1` Touch**，再向 `p23=56` 写入 `val` 并释放 Touch！若未 Touch 模式 5 轴句柄，Pro Tools 虽会回显但声像器与音频不会实际移动。
+   - **单声道 2D XY（`p23=56`）— Y 轴反转实测纠偏**：`p23=56` 内部的 Y 轴与直觉**前后相反**（`0 = 前方 Front`，`100 = 后方 Rear`；X 轴 `0 = 左 Left`，`100 = 右 Right`）！若上层使用「`y_front=100` 为正前方、`0` 为正后方」的常规声场坐标，必须执行 **`pt_y = 100 - clamp(y_front, 0, 100)`**，编码公式为 `val = pt_y * 101 + clamp(x, 0, 100)`。**必须先打开模式 5（Pan）子块取得真实的 `Front` 与 `Front/Rear` 轴句柄并同时按下 `et=1` Touch**，再向 `p23=56` 写入 `val` 并释放 Touch！若未 Touch 模式 5 轴句柄，Pro Tools 虽会回显但声像器与音频不会实际移动。
+   - **立体声环绕/Atmos 轨道（双声像球）**：`p23=56` 仅为单声道 2D 复合入口，直接写入立体声轨道会导致声像轴错乱！立体声环绕/Atmos 轨**必须直接写入模式 5 子块中的独立声道轴句柄**（`Left Front`、`Left Front/Rear`、`Right Front`、`Right Front/Rear`、`Left Height`、`Right Height`），且注意模式 5 的 `Front/Rear` 轴采用正向编码（`0 = Rear`，`100 = Front`，与 `p23=56` 恰好相反）。
    - **单轴写入（Height / LFE / Size / Divergence）**：向模式 5 对应参数句柄包裹 `et=1` Touch 写入 `et=0, comp=1`。**互锁规则**：当 `Size > 0` 时，Pro Tools 会禁用全部 3 个 `Divergence` 轴，客户端不可静默清零 `Size`。
 
 ---
@@ -502,6 +505,11 @@ guid_bytes_len (u32 BE) | guid_utf16be[guid_bytes_len]
 3. 控台 Attention 轨：节点字符串属性 **`0x4D (77)`**（写入轨道 PID `"ProTools <id>/{GUID}"` 或 `""`，不改变轨道选中状态）。
 4. Pro Tools 界面最近点击聚焦：节点字符串属性 **`0x7F (127)`**（最近点击的轨道 PID）+ 处理器整数属性 **`0x80 (128)`**（区域位掩码，如 `0x01000000` 为声像/输出窗口区域；`0x71 (113)` 为最左侧 Bank 轨道 PID）。
 
+**与官方 `EuControl` / Avid S1 共存实测（Pro Tools 2026.4）**：
+- Pro Tools 内置 `libEuCon2` 原生支持多个 EUCON 控制面节点同时在线（官方 `EuControl.app` + `MC_Client` + 物理 Avid S1 + 第三方 EuDOF 客户端可零冲突并发运行）。
+- **单向跟随 S1 翻页（读 `0x71`）**：轮询读取节点属性 `0x71`（`LeftmostBankTrack`）可实时准确跟踪 Avid S1 当前最左侧 Bank/Nudge 轨，第三方控台可据此实现 `S1 + 8` 无缝右拼。
+- **共存防抢页（抑写 `0x71`）**：检测到本机存在 `EuControl` 运行时，第三方客户端默认应**抑制向 `0x71` 写入**，避免与 S1 互相抢页；实测 `EuControl` 也不会因第三方写 `0x71` 而反向驱动 S1 翻页。
+
 ### 7.3 `EUBM` UDP 电平完整协议（`0x0087` + `0x008D` + `MeterFormat` + 24B UDP）
 
 #### (A) 订阅与退订（`ENGINE : 0x0087`，单向帧）
@@ -564,7 +572,7 @@ payload = pack("!I", our_node_id)
 
 ## 8. 生产级客户端工程铁律与能力边界
 
-### 8.1 八条生产级长跑铁律（避坑指南）
+### 8.1 十条生产级长跑铁律（避坑指南）
 
 1. **每轨持久化复用 `0x0014` 处理器**：切勿在每次 Bank 翻页时重复调用 `0x0014`！同连接同工程内每轨仅首次分配一次 `(local_proc_id, fader_local_slot, functions)`，后续翻页**仅发 `0x006F(w15=0x0B, w16=1/0)`**，可防止翻页延迟随次数线性漂移（64 轨实测可稳定维持亚毫秒级本地分发）。
 2. **固定本机 UDP 端口 + 复用电平订阅**：实机验证 Pro Tools 在 `0x0087` 订阅活跃期间**不支持直接热切 UDP 端口**（旧端口仍继续收包，新端口可能收 0 包）。每个连接世代应固定绑定 1 个 UDP 端口，并按 `(session, track_hid, track_gen, fn)` 复用 `0x0014` 指派与 `0x0087` 订阅；若必须迁移端点，须严格执行「`0x0087` 退订 → 等 `0x008D` 移除 → `0x0013` 改 `0x62` → 重新 `0x0087` 订阅 → 等新 `0x008D` 映射」。
@@ -574,6 +582,8 @@ payload = pack("!I", our_node_id)
 6. **硬件 Touch 必须成对包裹并防悬挂**：推子/自动化/旋钮/2D-3D 声像写入必须包裹 `et=1` Touch；退出或异常时自动释放所有未松开的 Touch。
 7. **路由与录音待命兼容**：Send 分配期间必须应答 `0x0045`；若仍发生 RPC 超时，严禁盲目重发步进，应重连后回读列表。处于 Record Arm 状态时 Pro Tools 会限制自动化模式切换/上报，UI 须以实读为准。
 8. **重连轮换节点 ID**：同一客户端重连时轮换 `our_node_id`，避免 Pro Tools 将新连接与正在关闭的旧 mDNS 节点混淆。
+9. **原生进程内 mDNS 与多节点共存**：优先使用操作系统原生进程内 Bonjour API（如 macOS `<dns_sd.h>` `DNSServiceRegister`），杜绝外部 `dns-sd` 孤儿进程残留导致 Pro Tools EUCON 闪红灯；`node_num` 避开 Avid 官方 `pid * 10` 区间，并在检测到 `EuControl` 时默认抑制 `0x71` 写入。
+10. **回调线程与端口轮换防死锁**：Pro Tools 重启时会更换本地 EuDOF 监听端口；断线重建时须用独立原子状态标志（如 `conn_active`）通知回调/保活/UDP 线程退出，并在 `poll()` 循环中显式处理 `POLLNVAL | POLLERR | POLLHUP`，防止关闭监听套接字后 `join()` 永久卡死。
 
 ### 8.2 能力全景与版本边界（Pro Tools Studio 2026.4 实测）
 

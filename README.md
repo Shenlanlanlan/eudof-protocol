@@ -75,7 +75,8 @@
 
 | 文件 / 目录 | 说明 |
 |---|---|
-| **[`PROTOCOL.md`](PROTOCOL.md)**（[English](PROTOCOL.en.md)） | **唯一完整技术主规范**：按「架构与对象树 → 服务发现与二进制原语 → 握手与 7 类必答回调 → 对象树枚举 → 控件冷读与 `0x0046`/`TSIL` 事件 → 插件/路由/3D 声像子块 → 独立激活与 `EUBM` 实时电平 → 8 条生产级工程铁律 → 35 操作码总表与 22 组向量索引」自底向上编排 |
+| **[`PROTOCOL.md`](PROTOCOL.md)**（[English](PROTOCOL.en.md)） | **唯一完整技术主规范**：按「架构与对象树 → 服务发现与二进制原语 → 握手与 7 类必答回调 → 对象树枚举 → 控件冷读与 `0x0046`/`TSIL` 事件 → 插件/路由/3D 声像子块 → 独立激活与 `EUBM` 实时电平 → 10 条生产级工程铁律 → 35 操作码总表与 22 组向量索引」自底向上编排 |
+| **参考实现：[`open-ptcon`](https://github.com/Shenlanlanlan/open-ptcon)** | 基于本协议规范的零依赖 C++20 生产级桥接引擎（支持 OSC / Web 3D 声像器 / Open MCU MIDI 控台与 Avid S1 官方共存） |
 | [`schema/constants.json`](schema/constants.json) · [`schema/opcodes.csv`](schema/opcodes.csv) | 全部 35 个已验证操作码、接口常量、属性 ID、`p23`/`0x0067` 角色映射与 32 档 `EUBM` Bucket 表 |
 | [`catalog/global_commands_pt2026_4.json`](catalog/global_commands_pt2026_4.json) · [`.csv`](catalog/global_commands_pt2026_4.csv) | Pro Tools Studio 2026.4 全量 **1,211 条**全局命令（24 个顶层分类路径与节点类型） |
 | [`vectors/reference_vectors.json`](vectors/reference_vectors.json) | **22 组**经代码校验的脱敏全链路字节向量（覆盖握手、数值表、属性包、子控件枚举、绑定/冷读、推子、子块与 `0x0041` 参数块/I/O 列表、TSIL、通道条分配、可见性、电平映射与 `EUBM` UDP 包），用于单元测试任意语言编解码器 |

@@ -112,9 +112,9 @@ Pro Tools Node (pt_node_id, retrieved via 0x0001)
 - **Discovering `Host_ID` (MAC)**: Extract the uppercase hyphenated 6-byte `XX-XX-XX-XX-XX-XX` identifier from `_EuDOF-<CleanHost>._tcp` browse results.
 - **Advertising the Client Callback Listener**:
   1. Listen on `127.0.0.1:<cb_port>` (e.g., `59200..59850`).
-  2. Pick a 32-bit `our_node_id` (**rotate to a fresh `our_node_id` on every reconnect**!) and compute `node_num = 990000 + (our_node_id & 0x3FFF)`.
+  2. Pick a 32-bit `our_node_id` (**rotate to a fresh `our_node_id` on every reconnect**!) and compute `node_num = 2000000 + (our_node_id & 0x7FFFF)` (**EuControl coexistence rule**: official Avid `EuControl` / `MC_Client` uses `pid * 10` (`< 1,000,000`), so third-party clients MUST stay in a disjoint high range `>= 2,000,000` to avoid Bonjour name collisions).
   3. Instance name: `svc_name = "EUCON_Node_Browser <Host_ID> <node_num>"`.
-  4. Register via Bonjour (`_EuDOF-<CleanHost>._tcp`, `local.`, `<cb_port>`) with all 6 TXT records:
+  4. **Use native in-process Bonjour APIs in production** (e.g., macOS `<dns_sd.h>` `DNSServiceRegister()` / `DNSServiceBrowse()`, zero child processes). **Never spawn an external `dns-sd -R` subprocess in production**: if the client crashes or receives `SIGKILL`, an orphaned `dns-sd` continues advertising a dead callback port, causing Pro Tools to hit repeated `ECONNREFUSED`, **flash RED on its EUCON indicator**, and stall new attachments! With in-process `DNSServiceRegister()`, the OS kernel closes the `mDNSResponder` socket and unregisters the node in `< 1 ms` even on `SIGKILL`. Register on `_EuDOF-<CleanHost>._tcp`, `local.`, `<cb_port>` with all 6 TXT records:
      `EuCon_BE_Ver=2`, `Host_ID=<Host_ID>`, `IP_Address=127.0.0.1`, `NET_ADDR=127.0.0.1:<cb_port>`, `ORB=<node_num>`, `RP=<cb_port + 1>` (`RP` is a TXT compatibility placeholder only — **no `listen()` is required** on `cb_port + 1`; Pro Tools connects only to `<cb_port>`).
   5. Wait ~`0.5 s` for mDNS propagation before sending `0x000B AttachToNode`.
 
@@ -202,6 +202,7 @@ Each inbound `ENGINE : 0x0007` payload is big-endian:
 `guid_utf16be` → forward-scan `find(b"\x00SEQ", 4 + guid_byte_len)` (skipping any 0+ header/padding bytes) → `count (u32 BE)` → `count` entries of `(int_val u32 BE, float_val f32 BE, 3 × UTF-16BE labels)` (see vector `transfer_table_0007_callback`).
 
 - **Critical Rule — Never Hardcode the Volume Table GUID**: Pro Tools randomizes the 1,024-entry Volume table GUID on every launch! Detect it dynamically by matching **`len(entries) == 1024` and `entries[-1].label_long.strip() in ("12.0 dB", "+12.0 dB")`** (`index 767 = 0.0 dB`, `1023 = +12.0 dB`), and keep its live `vol_guid` for `0x002F` fader cold-reads.
+  - **Cold-Read Startup Race**: On fresh attach, Pro Tools may not deliver the 1,024-entry Volume table until the first fader `0x002F` bind is sent. Wait for `vol_guid` to populate (issuing one probe `0x002F` and waiting up to `500 ms` if needed) before batch cold-reading tracks `#1..#8`, otherwise early tracks fail GUID lookup and report `-inf dB`.
 - **Automation Mode Table**: Pro Tools sends both an 11-entry and a 12-entry table containing `{"off", "read", "touch", "latch"}`; `role=19` `0x002F` uses the **`len == 12`** table (`0=Off, 1=Read, 2=Write, 3=Touch, 4=Latch, 5=Touch/Latch`, `6..11` Trim variants).
 
 ### 3.4 Active Keepalive
@@ -218,6 +219,7 @@ Send one-way `NODE : 0x0018` with `pack("!I", our_node_id)` every **`4.0 s`** on
 2. For each root `rh`, call `ENGINE : 0x0021` with `rh (16B) + \x00SEQ(0) (8B) + pack("!I", 1) (4B)` and parse `PropertyBag` (§2.4):
    - **Track Root**: `0x2C` is non-empty OR `str(bag.get(0x03, "")).startswith("{")`. Keys: `0x03/0x1E = GUID`, `0x2C = track_type`, `0x2D = ARGB color`.
    - **Global Command Root**: Otherwise (`0x03` is one of the 24 top-level menu/command categories).
+   - **Visual Track Ordering (Live Erratum)**: `NODE : 0x0002` returns tracks in Pro Tools' **internal creation/object-table order**, NOT visual Mix/Edit window order! Clients MUST cold-read **`p23=4` (`track_number`)** on each track and numerically sort by `p23=4` to match Pro Tools' true left-to-right track layout.
 
 ### 4.2 Child Controls (`ENGINE : 0x0067`) & Command Leaves (`ENGINE : 0x002A`)
 
@@ -312,7 +314,10 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 - **AAX Plugin Mount/Replace/Unmount**: `0x0057(fn_router, 0)` → `0x0041(20)` → `0x0057(rh_ins, 10+slot_idx)` → `0x0041(16)` (`top[0]` = `no insert`) → traverse branch/category via `0x0057`+`0x0041` → confirm handle with `0x0046(et=2, comp=1)` `1→0`.
 - **Plugin Parameter Nudge / Bypass / Window**: Parameter nudge via `et=1` Touch + `0x0046(et=0, comp=2, delta)` correlated by `tsil_id`; bypass via temporary `0x002F` + `0x0046(et=8)` `1→0` (read `prim=8`) + `0x0088`; window via temporary `0x002F` + `0x0046(Attr=80, val=1/0)` + `0x0088`.
 - **Input / Output / Send A–J Routing**: `mode ∈ {1,7,4}`, `sub_slot = 10+send_idx` (Send) or `0` (In/Out) → `0x0041(8)` + activate `0x0C` → pick category handle → `0x0046(et=0, comp=2, delta)` → 120 ms → `0x0046(et=8, comp=1)` `1→0` (callback loop MUST ACK `0x0045`!).
-- **5.1 / 7.1.2 Panning**: 2D `p23=56` (`y*101+x`) MUST wrap mode-5 `Front` and `Front/Rear` axis handles in `et=1` Touch. Single-axis writes wrap that axis in Touch. Never silently zero `Size` when `Size > 0` disables `Divergence`.
+- **5.1 / 7.1.2 & Atmos Panning**:
+  - **Mono 2D XY (`p23=56`) — Inverted Y-Axis Erratum**: `p23=56` uses an **inverted front/rear Y-axis** (`0 = Front`, `100 = Rear`; `x`: `0 = Left`, `100 = Right`)! When converting from conventional `y_front` (`100 = Front`, `0 = Rear`), compute **`pt_y = 100 - clamp(y_front, 0, 100)`** and encode `pt_y * 101 + clamp(x, 0, 100)`. MUST wrap mode-5 `Front` and `Front/Rear` axis handles in `et=1` Touch.
+  - **Stereo Surround/Atmos Tracks (Dual Pucks)**: `p23=56` is mono-only and misbehaves on stereo surround tracks. Clients MUST write Mode-5 channel axis handles directly (`Left Front`, `Left Front/Rear`, `Right Front`, `Right Front/Rear`, `Left Height`, `Right Height`) wrapped in `et=1` Touch; note Mode-5 `Front/Rear` uses `0 = Rear, 100 = Front` (opposite of `p23=56`).
+  - **Single-Axis Writes & Interlock**: Wrap each axis in Touch. Never silently zero `Size` when `Size > 0` disables `Divergence`.
 
 ---
 
@@ -337,6 +342,10 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 - **Write Node String Attr (`NODE : 0x0013`)**: `!IIIII(0x0A,0x0A,1,0,1) + \x00SEQ + !I(2) + pack_utf16be("") + pack_utf16be(str_val) + \x00SEQ + !III(2, attr_id, 0) + 2×\x00SEQ(0)` (use `0x62` for `"127.0.0.1:<udp_port>"`, `0x4D` for Attention PID).
 - **Read RPCs**: Node str `ATTR:0x0001(!I attr_id)`; Node int `ATTR:0x0004(!I attr_id)`; Session RIFF `ATTR:0x000A(\x00SEQ(0)+!I(1))` (scan printable UTF-16BE runs of `(0x00, 0x20..0x7E)` with length `>= 2` chars — entries containing `/` or ending in `.ptx` give the session path, and the remaining short stem or `.ptx` basename gives the session name); Proc str `ENGINE:0x0018(h+!I attr_id)` (`3=UID, 4=PID, 5=UserName`); Proc int `ENGINE:0x001B(h+!I attr_id)` → `!Ii(val, status)`.
 - **Four Separate Focus Layers**: (1) Session metadata `ATTR:0x000A`; (2) Track selection `role=8` LED; (3) Attention `0x4D` (independent of selection); (4) DAW click focus `0x7F` + proc `0x80` (`0x01000000` = pan/output area; `0x71` = leftmost banked track PID).
+- **Coexistence with Official `EuControl` / Avid S1 (Live-Verified on Pro Tools 2026.4)**:
+  - Pro Tools `libEuCon2` natively supports multiple simultaneous EUCON surface nodes (`EuControl.app` + `MC_Client` + physical Avid S1 + third-party EuDOF clients run concurrently with zero unsafe slots).
+  - Polling `0x71` (`LeftmostBankTrack`) accurately tracks Avid S1's live bank/nudge leftmost track (enabling seamless `S1 + 8` bank locking).
+  - When `EuControl` is present, third-party clients MUST suppress outbound `0x71` writes by default to avoid bank-stealing conflicts; note that `EuControl` does not follow third-party `0x71` writes back onto S1.
 
 ### 7.3 `EUBM` UDP Metering (`0x0087` + `0x008D` + `MeterFormat` + 24B UDP)
 
@@ -354,7 +363,7 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 
 ## 8. Production Client Invariants & Capability Scope
 
-### 8.1 Eight Production Long-Run Invariants
+### 8.1 Ten Production Long-Run Invariants
 
 1. **Persistently Reuse `0x0014` Strip Processors**: Assign `(local_proc_id, fader_local_slot, functions)` once per track per session and toggle only `0x006F(w15=0x0B, w16=1/0)` on bank switches (prevents linear bank-switch latency drift).
 2. **Fixed Local UDP Port + Reused Meter Subscriptions**: Pro Tools does not seamlessly hot-swap UDP ports while `0x0087` is subscribed. Bind one fixed UDP port per connection epoch and reuse `(session, track_hid, track_gen, fn)` assignments; migration requires full `0x0087` unsub → wait `0x008D` removal → `0x0013` `0x62` → re-sub → wait new `0x008D`.
@@ -364,6 +373,8 @@ All dynamic features live under `function_router` (`p23=21`) and follow **`0x005
 6. **Paired Hardware Touch**: Wrap fader, automation, knob, and 2D/3D panner writes in `et=1` Touch and release all active Touches on teardown/error.
 7. **Routing & Record-Arm Hygiene**: ACK `0x0045`; never blind-retry mutating Send deltas on timeout (reconnect and read back); rely on live readback rather than write caches when Record Arm restricts automation modes.
 8. **Rotate `our_node_id` on Reconnect**: Prevent Pro Tools from conflating a new attachment with a tearing-down mDNS registration.
+9. **Native In-Process mDNS & Multi-Client Coexistence**: Use OS-native in-process Bonjour registration (e.g., macOS `<dns_sd.h>` `DNSServiceRegister`) to prevent orphaned `dns-sd` processes from making Pro Tools flash red on EUCON; keep `node_num >= 2,000,000` disjoint from Avid's `pid * 10`, and suppress `0x71` writes when `EuControl` is running.
+10. **Deadlock-Free Callback Teardown on Port Rotation**: Pro Tools rotates its loopback EuDOF port on relaunch; guard callback/keepalive/UDP loops with an explicit atomic `conn_active` flag and exit on `POLLNVAL | POLLERR | POLLHUP` so closing sockets during reconnect never deadlocks thread joins.
 
 ### 8.2 Capability Scope Summary (Pro Tools Studio 2026.4)
 

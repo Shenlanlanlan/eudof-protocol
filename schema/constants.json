@@ -17,6 +17,8 @@
     "service_type_template": "_EuDOF-<AlphanumericLocalHostName>._tcp.local.",
     "host_name_rule": "Read macOS LocalHostName (scutil --get LocalHostName) and strip all non-alphanumeric characters matching [^A-Za-z0-9]",
     "client_instance_name_template": "EUCON_Node_Browser <Host_ID> <node_num>",
+    "coexistence_node_num_rule": "2000000 + (our_node_id & 0x7FFFF) (avoids collision with Avid EuControl pid*10)",
+    "native_api_recommended": "Use in-process DNSServiceRegister (<dns_sd.h> on macOS) instead of spawning dns-sd subprocesses to prevent ghost callback ports on crash/SIGKILL",
     "ptsl_port_to_exclude": 31416,
     "txt_required": [
       "EuCon_BE_Ver=2",
@@ -516,7 +518,7 @@
     "39": "inserts_bypass_category",
     "40": "dynamics_bypass_category",
     "41": "eq_bypass_category",
-    "56": "panner_2d_xy",
+    "56": "panner_2d_xy (mono only; inverted Y: (100 - y_front)*101 + x_left0_right100; stereo surround uses Mode-5 axis handles directly)",
     "60": "fader_active",
     "63": "meter_main",
     "73": "meter_gr",
